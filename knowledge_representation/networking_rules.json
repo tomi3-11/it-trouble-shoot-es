@@ -1,0 +1,452 @@
+[
+  {
+    "rule_id": "R-NW001",
+    "category": "Networking",
+    "conditions": [
+      "no_ip_assigned_apipa_address_169_254",
+      "dhcp_server_unreachable_or_pool_exhausted"
+    ],
+    "conclusion": {
+      "cause": "DHCP server unreachable, exhausted IP address pool, or local network adapter binding failure",
+      "recommendation": "Check physical cabling/Wi-Fi connection, restart DHCP client service, or release/renew IP address via ipconfig /renew."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW001"
+  },
+  {
+    "rule_id": "R-NW002",
+    "category": "Networking",
+    "conditions": [
+      "ip_address_conflict_error_prompt",
+      "duplicate_static_ip_on_subnet"
+    ],
+    "conclusion": {
+      "cause": "Two network devices statically assigned the same IP address on the same local subnet",
+      "recommendation": "Reconfigure affected devices to use DHCP or assign a unique static IP address."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW002"
+  },
+  {
+    "rule_id": "R-NW003",
+    "category": "Networking",
+    "conditions": [
+      "ping_ip_succeeds_domain_name_fails",
+      "dns_resolver_failure_or_corrupt_cache"
+    ],
+    "conclusion": {
+      "cause": "Unreachable or misconfigured DNS server, or corrupt local DNS resolver cache",
+      "recommendation": "Flush local DNS cache (ipconfig /flushdns) and switch DNS server addresses to valid upstream resolvers."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW003"
+  },
+  {
+    "rule_id": "R-NW004",
+    "category": "Networking",
+    "conditions": [
+      "can_ping_gateway_cannot_reach_internet",
+      "traceroute_fails_past_default_gateway"
+    ],
+    "conclusion": {
+      "cause": "Upstream router ISP gateway outage, missing default route, or WAN interface failure",
+      "recommendation": "Verify WAN interface status on default gateway/router and check ISP connection status."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW004"
+  },
+  {
+    "rule_id": "R-NW005",
+    "category": "Networking",
+    "conditions": [
+      "wifi_drops_frequently_when_moving",
+      "rssi_below_75_dbm_before_handoff"
+    ],
+    "conclusion": {
+      "cause": "Insufficient Access Point (AP) signal overlap, rogue AP interference, or misconfigured roaming thresholds",
+      "recommendation": "Adjust AP transmit power levels, enable 802.11r/k/v fast roaming standards, and optimize channel selection."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW005"
+  },
+  {
+    "rule_id": "R-NW006",
+    "category": "Networking",
+    "conditions": [
+      "excessive_latency_packet_loss_transfers",
+      "interface_reports_crc_or_late_collisions"
+    ],
+    "conclusion": {
+      "cause": "Network interface speed/duplex mismatch or overloaded switch backplane",
+      "recommendation": "Configure both ends of the Ethernet link to Auto-Negotiation or hardcode matching speed and full-duplex settings."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW006"
+  },
+  {
+    "rule_id": "R-NW007",
+    "category": "Networking",
+    "conditions": [
+      "switch_slows_to_crawl_rapid_flashing_lights",
+      "spanning_tree_protocol_disabled"
+    ],
+    "conclusion": {
+      "cause": "Broadcast storm caused by a physical switching loop without Spanning Tree Protocol (STP)",
+      "recommendation": "Enable STP (802.1D / 802.1w) on all switches and disconnect redundant unmanaged loops."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW007"
+  },
+  {
+    "rule_id": "R-NW008",
+    "category": "Networking",
+    "conditions": [
+      "vpn_connected_cannot_reach_internal_subnets",
+      "missing_split_tunnel_routes"
+    ],
+    "conclusion": {
+      "cause": "Missing split-tunnel routing entries or firewall blocking IPsec/SSL VPN traffic",
+      "recommendation": "Update VPN gateway configuration to push corporate route tables to connecting clients."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW008"
+  },
+  {
+    "rule_id": "R-NW009",
+    "category": "Networking",
+    "conditions": [
+      "high_packet_fragmentation_large_payloads",
+      "ping_df_flag_fails"
+    ],
+    "conclusion": {
+      "cause": "Maximum Transmission Unit (MTU) size misconfiguration along path",
+      "recommendation": "Adjust network interface MTU size or enable Path MTU Discovery (PMTUD) on intermediate routers."
+    },
+    "priority": 2,
+    "confidence": "Medium",
+    "source_reference": "NW009"
+  },
+  {
+    "rule_id": "R-NW010",
+    "category": "Networking",
+    "conditions": [
+      "wifi_visible_authentication_fails",
+      "radius_logs_show_access_reject"
+    ],
+    "conclusion": {
+      "cause": "RADIUS server certificate expiration, shared key mismatch, or 802.1X EAP configuration failure",
+      "recommendation": "Renew RADIUS server SSL/TLS certificates and re-align client EAP settings."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW010"
+  },
+  {
+    "rule_id": "R-NW011",
+    "category": "Networking",
+    "conditions": [
+      "port_forwarding_fails_from_public_internet",
+      "router_wan_ip_not_publicly_routable"
+    ],
+    "conclusion": {
+      "cause": "Double NAT situation, firewall blocking destination port, or missing NAT forwarding rule",
+      "recommendation": "Remove secondary NAT router or set ISP modem to Bridge Mode, and confirm port forwarding rules."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW011"
+  },
+  {
+    "rule_id": "R-NW012",
+    "category": "Networking",
+    "conditions": [
+      "slow_wifi_in_high_density_area",
+      "aps_operating_on_overlapping_2_4ghz_channels"
+    ],
+    "conclusion": {
+      "cause": "Co-Channel Interference (CCI) on overlapping 2.4GHz channels",
+      "recommendation": "Migrate clients to 5GHz/6GHz bands and enforce channel plan restricted to non-overlapping channels."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW012"
+  },
+  {
+    "rule_id": "R-NW013",
+    "category": "Networking",
+    "conditions": [
+      "network_active_cannot_resolve_ad_domain_names",
+      "nic_primary_dns_set_to_external_resolver"
+    ],
+    "conclusion": {
+      "cause": "Primary DNS client setting pointing to external DNS (e.g., 8.8.8.8) instead of internal Domain Controller",
+      "recommendation": "Reconfigure client DNS settings to point exclusively to internal Domain Controller DNS servers."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW013"
+  },
+  {
+    "rule_id": "R-NW014",
+    "category": "Networking",
+    "conditions": [
+      "scanner_flags_unencrypted_wan_management",
+      "telnet_port_23_or_http_port_80_open"
+    ],
+    "conclusion": {
+      "cause": "Insecure management protocols enabled on network infrastructure hardware",
+      "recommendation": "Disable Telnet and HTTP, and enforce SSHv2 and HTTPS for device administration."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW014"
+  },
+  {
+    "rule_id": "R-NW015",
+    "category": "Networking",
+    "conditions": [
+      "poe_device_fails_to_power_on",
+      "switch_reports_poe_power_allocation_error"
+    ],
+    "conclusion": {
+      "cause": "PoE power budget exceeded on switch port or mismatched PoE standard (802.3af vs 802.3at)",
+      "recommendation": "Verify switch total power budget, upgrade to an 802.3at (PoE+) port, or add a dedicated PoE injector."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW015"
+  },
+  {
+    "rule_id": "R-NW016",
+    "category": "Networking",
+    "conditions": [
+      "devices_on_vlan_10_cannot_reach_vlan_20",
+      "missing_inter_vlan_routing_or_svi"
+    ],
+    "conclusion": {
+      "cause": "Missing Inter-VLAN routing configuration or trunk link misconfigured on router/switch",
+      "recommendation": "Configure Inter-VLAN routing on Layer 3 switch or router, and ensure 802.1Q trunking is allowed across switches."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW016"
+  },
+  {
+    "rule_id": "R-NW017",
+    "category": "Networking",
+    "conditions": [
+      "intermittent_packet_drops_long_cable_runs",
+      "tdr_test_reports_length_exceeds_100m"
+    ],
+    "conclusion": {
+      "cause": "Ethernet cable run exceeds 100-meter (328 ft) Category 5e/6 distance limitation",
+      "recommendation": "Install an intermediate network switch, signal repeater, or replace long copper run with fiber optic cabling."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW017"
+  },
+  {
+    "rule_id": "R-NW018",
+    "category": "Networking",
+    "conditions": [
+      "voip_call_jitter_and_robotic_audio",
+      "qos_priority_tags_stripped_or_ignored"
+    ],
+    "conclusion": {
+      "cause": "Lack of Quality of Service (QoS) prioritization causing RTP packet queuing delays",
+      "recommendation": "Implement QoS policy mapping (Low Latency Queuing) to prioritize voice traffic (RTP) over data traffic."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW018"
+  },
+  {
+    "rule_id": "R-NW019",
+    "category": "Networking",
+    "conditions": [
+      "bgp_routing_instability_circuit_flapping",
+      "bgp_neighbor_down_hold_timer_expired"
+    ],
+    "conclusion": {
+      "cause": "BGP Keepalive timer expiration or unstable WAN physical circuit link",
+      "recommendation": "Stabilize physical WAN line, clear flapping routes, or adjust BGP holddown and keepalive timers."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW019"
+  },
+  {
+    "rule_id": "R-NW020",
+    "category": "Networking",
+    "conditions": [
+      "serial_console_shows_garbage_characters",
+      "baud_rate_mismatch"
+    ],
+    "conclusion": {
+      "cause": "Baud rate mismatch between terminal emulator software and serial port interface",
+      "recommendation": "Adjust terminal emulator serial connection settings to match switch console specifications."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "NW020"
+  },
+  {
+    "rule_id": "R-NW021",
+    "category": "Networking",
+    "conditions": [
+      "fiber_link_fails_to_initiate_light_status",
+      "tx_rx_reversed_or_sfp_type_mismatch"
+    ],
+    "conclusion": {
+      "cause": "Tx/Rx optical strand reversal or mismatched SFP transceiver types (Single-Mode vs Multi-Mode)",
+      "recommendation": "Swap Tx and Rx fiber connectors on one patch cable end and verify matching SFP optical wavelengths."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW021"
+  },
+  {
+    "rule_id": "R-NW022",
+    "category": "Networking",
+    "conditions": [
+      "sudden_loss_connectivity_traffic_redirected",
+      "duplicate_mac_mapped_to_different_ips"
+    ],
+    "conclusion": {
+      "cause": "ARP Poisoning / ARP Spoofing attack on the local subnet broadcast domain",
+      "recommendation": "Enable Dynamic ARP Inspection (DAI) and DHCP Snooping on local managed network switches."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW022"
+  },
+  {
+    "rule_id": "R-NW023",
+    "category": "Networking",
+    "conditions": [
+      "high_latency_due_to_asymmetrical_routing",
+      "outbound_inbound_traceroutes_differ"
+    ],
+    "conclusion": {
+      "cause": "Traffic taking one path to destination and returning via a completely different path",
+      "recommendation": "Re-align IGP metrics (OSPF/EIGRP) or BGP local preference attributes to force symmetric pathing."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW023"
+  },
+  {
+    "rule_id": "R-NW024",
+    "category": "Networking",
+    "conditions": [
+      "browser_err_too_many_redirects",
+      "load_balancer_stripping_x_forwarded_proto"
+    ],
+    "conclusion": {
+      "cause": "Infinite HTTP to HTTPS redirection loop caused by SSL offloading misconfiguration on load balancer",
+      "recommendation": "Configure load balancer to pass X-Forwarded-Proto headers and update application host redirection rules."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW024"
+  },
+  {
+    "rule_id": "R-NW025",
+    "category": "Networking",
+    "conditions": [
+      "routing_protocol_fails_neighbor_adjacency",
+      "ospf_hello_dead_timer_or_mtu_mismatch"
+    ],
+    "conclusion": {
+      "cause": "OSPF Hello/Dead interval mismatch or MTU mismatch between adjacent router interfaces",
+      "recommendation": "Align OSPF Hello/Dead intervals and interface MTU settings on adjacent router interfaces."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "NW025"
+  },
+  {
+    "rule_id": "R-NW026",
+    "category": "Networking",
+    "conditions": [
+      "ssh_session_drops_after_inactivity",
+      "firewall_dropping_idle_tcp_mapping"
+    ],
+    "conclusion": {
+      "cause": "Stateful firewall or NAT gateway dropping idle TCP session state mappings",
+      "recommendation": "Configure ClientAliveInterval on SSH daemon or ServerAliveInterval in SSH client configuration."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "NW026"
+  },
+  {
+    "rule_id": "R-NW027",
+    "category": "Networking",
+    "conditions": [
+      "trunk_fails_to_carry_new_vlan_traffic",
+      "vlan_missing_from_trunk_allowed_list"
+    ],
+    "conclusion": {
+      "cause": "VLAN not added to trunk allowed list or missing creation in global switch VLAN database",
+      "recommendation": "Create the VLAN in the global switch database and add the VLAN ID to the trunk allowed list."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW027"
+  },
+  {
+    "rule_id": "R-NW028",
+    "category": "Networking",
+    "conditions": [
+      "snmp_monitoring_missing_telemetry",
+      "snmp_community_mismatch_or_udp_161_blocked"
+    ],
+    "conclusion": {
+      "cause": "SNMP community string mismatch, ACL blocking UDP port 161, or wrong SNMP version configured",
+      "recommendation": "Update SNMP community string/credentials and update access control lists on target device."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "NW028"
+  },
+  {
+    "rule_id": "R-NW029",
+    "category": "Networking",
+    "conditions": [
+      "dhcp_static_reservation_fails",
+      "client_using_randomized_mac_address"
+    ],
+    "conclusion": {
+      "cause": "Client MAC address misconfigured on DHCP server reservation table or client using randomized MAC address",
+      "recommendation": "Disable Private/Randomized MAC address setting on client or update DHCP reservation entry."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW029"
+  },
+  {
+    "rule_id": "R-NW030",
+    "category": "Networking",
+    "conditions": [
+      "multicast_video_stream_drops",
+      "igmp_snooping_enabled_without_active_querier"
+    ],
+    "conclusion": {
+      "cause": "IGMP Snooping enabled on switch without an active IGMP querier on the subnet",
+      "recommendation": "Enable IGMP Querier functionality on the subnet router/switch or configure static multicast joins."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "NW030"
+  }
+]

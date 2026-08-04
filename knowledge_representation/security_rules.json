@@ -1,0 +1,452 @@
+[
+  {
+    "rule_id": "R-SEC001",
+    "category": "Security",
+    "conditions": [
+      "files_encrypted_unfamiliar_extensions",
+      "ransom_note_placed_on_desktop"
+    ],
+    "conclusion": {
+      "cause": "Ransomware infection via malicious email attachment, compromised credentials, or unpatched vulnerability",
+      "recommendation": "Isolate the host immediately by disconnecting from the network, identify the ransomware strain, and restore files from clean offsite backups."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC001"
+  },
+  {
+    "rule_id": "R-SEC002",
+    "category": "Security",
+    "conditions": [
+      "unauthorized_login_attempts_external_ips",
+      "rapid_repeated_authentication_failures"
+    ],
+    "conclusion": {
+      "cause": "Brute-force attack or credential stuffing targeting exposed authentication endpoints",
+      "recommendation": "Implement account lockout policies, block source IP addresses on the firewall, and enforce Multi-Factor Authentication (MFA)."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC002"
+  },
+  {
+    "rule_id": "R-SEC003",
+    "category": "Security",
+    "conditions": [
+      "browser_redirects_unwanted_search_popups",
+      "malicious_extension_or_browser_hijacker"
+    ],
+    "conclusion": {
+      "cause": "Malicious browser extension, ad-injecting trojan, or compromised browser home page setting",
+      "recommendation": "Remove unrecognized extensions, reset browser settings to default, and run a full antimalware scan."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "SEC003"
+  },
+  {
+    "rule_id": "R-SEC004",
+    "category": "Security",
+    "conditions": [
+      "browser_connection_not_private_cert_invalid",
+      "unknown_intermediate_ca_or_system_time_mismatch"
+    ],
+    "conclusion": {
+      "cause": "Man-in-the-Middle (MitM) inspection proxy, expired SSL/TLS certificate, or incorrect system clock",
+      "recommendation": "Correct local system time, verify domain certificate validity, or install required corporate root CA certificates."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC004"
+  },
+  {
+    "rule_id": "R-SEC005",
+    "category": "Security",
+    "conditions": [
+      "outbound_connection_to_c2_ip_alert",
+      "persistent_outbound_beacons_to_untrusted_ip"
+    ],
+    "conclusion": {
+      "cause": "Active Trojan or RAT (Remote Access Trojan) infection establishing outbound beacons",
+      "recommendation": "Disconnect host from network, analyze process memory, terminate malicious parent processes, and re-image the machine."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC005"
+  },
+  {
+    "rule_id": "R-SEC006",
+    "category": "Security",
+    "conditions": [
+      "user_account_locked_out_automatically",
+      "stale_saved_credentials_or_background_service"
+    ],
+    "conclusion": {
+      "cause": "Stale saved credentials in Windows Credential Manager or a background service running under an old password",
+      "recommendation": "Clear outdated saved credentials from Credential Manager and update service account credentials."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "SEC006"
+  },
+  {
+    "rule_id": "R-SEC007",
+    "category": "Security",
+    "conditions": [
+      "unauthorized_hosts_file_modification_alert",
+      "hosts_file_contains_custom_domain_mappings"
+    ],
+    "conclusion": {
+      "cause": "Malware attempting DNS redirection by mapping legitimate domain names to malicious IP addresses",
+      "recommendation": "Reset the HOSTS file to default, scan system for malware, and change stored domain passwords."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC007"
+  },
+  {
+    "rule_id": "R-SEC008",
+    "category": "Security",
+    "conditions": [
+      "unexpected_mfa_push_notifications",
+      "unprompted_authentication_requests_rapid_succession"
+    ],
+    "conclusion": {
+      "cause": "MFA Fatigue Attack (Prompt Bombing) following stolen primary credentials",
+      "recommendation": "Reject the authentication prompts immediately, change the primary user password, and notify security teams."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC008"
+  },
+  {
+    "rule_id": "R-SEC009",
+    "category": "Security",
+    "conditions": [
+      "unauthorized_hidden_admin_user_account",
+      "unrecognized_account_in_local_users_or_ad"
+    ],
+    "conclusion": {
+      "cause": "Persistence mechanism established by an attacker following initial system compromise",
+      "recommendation": "Disable and delete the unauthorized accounts, audit local administrator groups, and initiate incident response."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC009"
+  },
+  {
+    "rule_id": "R-SEC010",
+    "category": "Security",
+    "conditions": [
+      "db_error_details_on_single_quote_input",
+      "special_characters_trigger_sql_syntax_dump"
+    ],
+    "conclusion": {
+      "cause": "SQL Injection (SQLi) vulnerability due to improper input sanitization",
+      "recommendation": "Use parameterized queries/prepared statements in backend code and enforce strict input validation."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC010"
+  },
+  {
+    "rule_id": "R-SEC011",
+    "category": "Security",
+    "conditions": [
+      "executive_impersonation_gift_card_request",
+      "email_sender_mismatch_internal_domain"
+    ],
+    "conclusion": {
+      "cause": "Business Email Compromise (BEC) / CEO Phishing Campaign using domain spoofing",
+      "recommendation": "Flag email as phishing, enforce SPF, DKIM, and DMARC record verification, and educate employees."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC011"
+  },
+  {
+    "rule_id": "R-SEC012",
+    "category": "Security",
+    "conditions": [
+      "unauthorized_lsass_memory_read_alert",
+      "untrusted_binary_opening_lsass_handle"
+    ],
+    "conclusion": {
+      "cause": "Credential dumping attack attempting to extract plain-text passwords or NTLM hashes (e.g., Mimikatz)",
+      "recommendation": "Enable Windows Defender Credential Guard, isolate the endpoint, and force user password resets."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC012"
+  },
+  {
+    "rule_id": "R-SEC013",
+    "category": "Security",
+    "conditions": [
+      "clients_connecting_to_rogue_ap_corporate_ssid",
+      "multiple_aps_same_ssid_conflicting_bssid"
+    ],
+    "conclusion": {
+      "cause": "Evil Twin Access Point deployment designed to intercept encrypted wireless traffic",
+      "recommendation": "Deploy Wireless Intrusion Prevention Systems (WIPS) and enforce 802.1X certificate authentication."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC013"
+  },
+  {
+    "rule_id": "R-SEC014",
+    "category": "Security",
+    "conditions": [
+      "arbitrary_javascript_executed_in_browser",
+      "script_tags_rendered_as_executable_code"
+    ],
+    "conclusion": {
+      "cause": "Stored Cross-Site Scripting (XSS) vulnerability due to un-escaped output rendering",
+      "recommendation": "Implement contextual output encoding, sanitize user input, and set strong Content Security Policy (CSP) headers."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC014"
+  },
+  {
+    "rule_id": "R-SEC015",
+    "category": "Security",
+    "conditions": [
+      "high_volume_outbound_dns_alphanumeric_domains",
+      "excessive_requests_for_nonexistent_subdomains"
+    ],
+    "conclusion": {
+      "cause": "DNS Exfiltration or DNS Tunneling data theft technique in progress",
+      "recommendation": "Block offending domains on DNS firewall, isolate host, and inspect active processes sending packet data."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC015"
+  },
+  {
+    "rule_id": "R-SEC016",
+    "category": "Security",
+    "conditions": [
+      "web_server_unresponsive_high_syn_packets",
+      "thousands_of_connections_in_syn_recv_state"
+    ],
+    "conclusion": {
+      "cause": "SYN Flood Distributed Denial of Service (DDoS) attack exhausting connection state tables",
+      "recommendation": "Enable SYN cookies on server, deploy DDoS mitigation services, and apply rate-limiting firewall rules."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC016"
+  },
+  {
+    "rule_id": "R-SEC017",
+    "category": "Security",
+    "conditions": [
+      "unauthorized_app_installed_from_downloads",
+      "software_lacks_valid_digital_signature"
+    ],
+    "conclusion": {
+      "cause": "Drive-by download or user execution of untrusted third-party software lacking digital signature",
+      "recommendation": "Uninstall application, run full antimalware scan, and enforce Application Control / AppLocker policies."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "SEC017"
+  },
+  {
+    "rule_id": "R-SEC018",
+    "category": "Security",
+    "conditions": [
+      "stolen_kerberos_tickets_accessing_resources",
+      "tgs_requests_with_abnormal_lifespan_or_privilege"
+    ],
+    "conclusion": {
+      "cause": "Pass-the-Ticket or Golden Ticket attack via compromised Active Directory Krbtgt account",
+      "recommendation": "Reset the krbtgt account password twice, purge Kerberos tickets, and audit Domain Controller security."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC018"
+  },
+  {
+    "rule_id": "R-SEC019",
+    "category": "Security",
+    "conditions": [
+      "unauthorized_modification_system_binaries",
+      "system_binaries_fail_sha256_integrity_checks"
+    ],
+    "conclusion": {
+      "cause": "Rootkit installation attempting to hide deep system compromises or hook system calls",
+      "recommendation": "Perform offline system scan using a bootable clean OS disk or wipe host and restore from verified backup."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC019"
+  },
+  {
+    "rule_id": "R-SEC020",
+    "category": "Security",
+    "conditions": [
+      "plain_text_credentials_on_port_80_or_21",
+      "packet_capture_reveals_unencrypted_passwords"
+    ],
+    "conclusion": {
+      "cause": "Use of unencrypted legacy protocols (HTTP, FTP, Telnet) susceptible to packet sniffing",
+      "recommendation": "Migrate services to secure encrypted protocols (HTTPS, SFTP, SSH) and enforce TLS encryption."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC020"
+  },
+  {
+    "rule_id": "R-SEC021",
+    "category": "Security",
+    "conditions": [
+      "scareware_popup_demanding_payment",
+      "warning_generated_by_fullscreen_browser_tab"
+    ],
+    "conclusion": {
+      "cause": "Malicious browser script or tech support scam adware executable running locally",
+      "recommendation": "Close web browser via Task Manager, clear browser cache, and run antimalware scans."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "SEC021"
+  },
+  {
+    "rule_id": "R-SEC022",
+    "category": "Security",
+    "conditions": [
+      "unknown_usb_triggers_powershell_script",
+      "rapid_automatic_command_prompt_opening"
+    ],
+    "conclusion": {
+      "cause": "BadUSB / Keystroke Injection (Rubber Ducky) hardware device attack",
+      "recommendation": "Remove USB device immediately, isolate computer, and block unauthorized USB Human Interface Devices (HID)."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC022"
+  },
+  {
+    "rule_id": "R-SEC023",
+    "category": "Security",
+    "conditions": [
+      "valid_user_session_redirected_to_unauthorized_profile",
+      "session_cookies_lacking_httponly_and_samesite"
+    ],
+    "conclusion": {
+      "cause": "Session Hijacking via stolen Session Cookie or Cross-Site Request Forgery (CSRF)",
+      "recommendation": "Configure web application cookies with HttpOnly, Secure, and SameSite attributes, and implement CSRF tokens."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC023"
+  },
+  {
+    "rule_id": "R-SEC024",
+    "category": "Security",
+    "conditions": [
+      "obfuscated_powershell_command_base64",
+      "event_id_4104_contains_encodedcommand_flags"
+    ],
+    "conclusion": {
+      "cause": "Fileless malware execution using legitimate living-off-the-land binaries (LOLBins)",
+      "recommendation": "Enable PowerShell Script Block Logging, constrain PowerShell execution mode, and terminate malicious child processes."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC024"
+  },
+  {
+    "rule_id": "R-SEC025",
+    "category": "Security",
+    "conditions": [
+      "cloud_storage_bucket_exposed_publicly",
+      "cspm_reports_public_read_permissions"
+    ],
+    "conclusion": {
+      "cause": "Misconfigured cloud access control list (ACL) or public read access policy",
+      "recommendation": "Remove public access permissions immediately, enforce 'Block Public Access' policies, and rotate access keys."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC025"
+  },
+  {
+    "rule_id": "R-SEC026",
+    "category": "Security",
+    "conditions": [
+      "mobile_device_battery_drain_high_data_usage",
+      "unknown_apps_with_accessibility_or_admin_permissions"
+    ],
+    "conclusion": {
+      "cause": "Mobile spyware or unauthorized stalkerware operating in the background",
+      "recommendation": "Revoke suspicious app permissions, uninstall unknown applications, or perform a factory system reset."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC026"
+  },
+  {
+    "rule_id": "R-SEC027",
+    "category": "Security",
+    "conditions": [
+      "nac_bypassed_by_cloning_printer_mac",
+      "duplicate_mac_addresses_across_switch_ports"
+    ],
+    "conclusion": {
+      "cause": "MAC Address Spoofing on a network port relying solely on unauthenticated MAC filtering",
+      "recommendation": "Implement 802.1X port-based authentication instead of relying exclusively on MAC address whitelist filtering."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "SEC027"
+  },
+  {
+    "rule_id": "R-SEC028",
+    "category": "Security",
+    "conditions": [
+      "scanner_flags_vulnerable_log4j_library",
+      "java_archives_contain_vulnerable_log4j_core"
+    ],
+    "conclusion": {
+      "cause": "Unpatched zero-day remote code execution vulnerability (Log4Shell / CVE-2021-44228)",
+      "recommendation": "Patch Log4j library to latest release or set formatMsgNoLookups JVM flag to true."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC028"
+  },
+  {
+    "rule_id": "R-SEC029",
+    "category": "Security",
+    "conditions": [
+      "hardcoded_api_keys_pushed_to_public_github",
+      "private_api_tokens_visible_in_commit_history"
+    ],
+    "conclusion": {
+      "cause": "Missing pre-commit secret scanning hooks in development workflow",
+      "recommendation": "Revoke and rotate the exposed API keys immediately, and purge sensitive commits from git history."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC029"
+  },
+  {
+    "rule_id": "R-SEC030",
+    "category": "Security",
+    "conditions": [
+      "unauthorized_shadow_copy_deletion_vssadmin",
+      "process_attempted_delete_shadows_quiet"
+    ],
+    "conclusion": {
+      "cause": "Pre-ransomware defense evasion technique attempting to delete Volume Shadow Copies",
+      "recommendation": "Isolate the endpoint from the network immediately and initiate active incident response procedures."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "SEC030"
+  }
+]

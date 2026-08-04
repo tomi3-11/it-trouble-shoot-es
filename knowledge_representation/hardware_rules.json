@@ -1,0 +1,455 @@
+[
+  {
+    "rule_id": "R-HW001",
+    "category": "Hardware",
+    "conditions": [
+      "computer_does_not_power_on",
+      "power_cable_disconnected_or_faulty"
+    ],
+    "conclusion": {
+      "cause": "Power cable disconnected or faulty power outlet",
+      "recommendation": "Reconnect or replace the power cable, or test with a known working outlet."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "HW001"
+  },
+  {
+    "rule_id": "R-HW002",
+    "category": "Hardware",
+    "conditions": [
+      "system_turns_on",
+      "blank_screen_no_display",
+      "display_cable_loose_or_incorrect_input"
+    ],
+    "conclusion": {
+      "cause": "Loose or faulty display cable or incorrect display input source",
+      "recommendation": "Reseat video cables, ensure connection to dedicated GPU if present, and verify monitor input settings."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "HW002"
+  },
+  {
+    "rule_id": "R-HW003",
+    "category": "Hardware",
+    "conditions": [
+      "continuous_reboot_loop_during_post",
+      "reboots_before_os_loading"
+    ],
+    "conclusion": {
+      "cause": "Failing Power Supply Unit (PSU) or unstable RAM modules",
+      "recommendation": "Test RAM sticks individually in different slots and swap out the PSU to check power delivery stability."
+    },
+    "priority": 1,
+    "confidence": "Medium",
+    "source_reference": "HW003"
+  },
+  {
+    "rule_id": "R-HW004",
+    "category": "Hardware",
+    "conditions": [
+      "continuous_beep_sound_on_startup",
+      "unseated_or_faulty_ram"
+    ],
+    "conclusion": {
+      "cause": "Unseated or faulty RAM memory module",
+      "recommendation": "Consult motherboard manual for POST beep codes; reseat or replace memory modules."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "HW004"
+  },
+  {
+    "rule_id": "R-HW005",
+    "category": "Hardware",
+    "conditions": [
+      "unexpected_shutdown_under_heavy_load",
+      "cpu_thermal_throttling"
+    ],
+    "conclusion": {
+      "cause": "CPU thermal throttling due to overheating or dried thermal paste",
+      "recommendation": "Clean dust buildup from heat sinks, replace thermal paste, and ensure CPU fan is functioning."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "HW005"
+  },
+  {
+    "rule_id": "R-HW006",
+    "category": "Hardware",
+    "conditions": [
+      "loud_grinding_or_clicking_noise",
+      "mechanical_component_distress"
+    ],
+    "conclusion": {
+      "cause": "Mechanical failure in traditional Hard Disk Drive (HDD) or failing cooling fan bearing",
+      "recommendation": "Immediately back up data if clicking is from HDD; replace drive or obstructing/failing cooling fan."
+    },
+    "priority": 1,
+    "confidence": "Medium",
+    "source_reference": "HW006"
+  },
+  {
+    "rule_id": "R-HW007",
+    "category": "Hardware",
+    "conditions": [
+      "system_date_time_reset_after_power_loss",
+      "cmos_checksum_error"
+    ],
+    "conclusion": {
+      "cause": "Depleted CMOS coin-cell battery (CR2032) on motherboard",
+      "recommendation": "Replace the CR2032 motherboard battery and reconfigure BIOS/UEFI settings."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "HW007"
+  },
+  {
+    "rule_id": "R-HW008",
+    "category": "Hardware",
+    "conditions": [
+      "no_boot_device_found_error",
+      "drive_unrecognized_or_corrupt_boot_sector"
+    ],
+    "conclusion": {
+      "cause": "Disconnected storage drive, corrupt boot sector, or dead SSD/HDD",
+      "recommendation": "Re-seat SATA/NVMe connections; verify drive presence in BIOS; re-install bootloader or replace drive."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "HW008"
+  },
+  {
+    "rule_id": "R-HW009",
+    "category": "Hardware",
+    "conditions": [
+      "usb_ports_fail_to_recognize_peripherals",
+      "usb_controller_or_port_issue"
+    ],
+    "conclusion": {
+      "cause": "Blown USB controller, disabled USB hub in BIOS, or physical port damage",
+      "recommendation": "Test devices on different ports, enable USB in BIOS, update chipset drivers, or add PCIe USB card."
+    },
+    "priority": 2,
+    "confidence": "Medium",
+    "source_reference": "HW009"
+  },
+  {
+    "rule_id": "R-HW010",
+    "category": "Hardware",
+    "conditions": [
+      "bsod_memory_management_error",
+      "memory_diagnostic_hardware_failure"
+    ],
+    "conclusion": {
+      "cause": "Faulty, degraded, or mismatched RAM modules",
+      "recommendation": "Run diagnostic tools to locate damaged RAM module and replace it."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "HW010"
+  },
+  {
+    "rule_id": "R-HW011",
+    "category": "Hardware",
+    "conditions": [
+      "visual_artifacts_or_screen_tearing",
+      "artifacts_persist_in_bios"
+    ],
+    "conclusion": {
+      "cause": "Overheating, failing Graphics Card (GPU), or unstable VRAM",
+      "recommendation": "Clean GPU fans, revert GPU overclocks, re-seat GPU in PCIe slot, or replace graphics card."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "HW011"
+  },
+  {
+    "rule_id": "R-HW012",
+    "category": "Hardware",
+    "conditions": [
+      "laptop_battery_not_holding_charge",
+      "degraded_battery_health_report"
+    ],
+    "conclusion": {
+      "cause": "Degraded lithium-ion cells due to age and high charge cycles",
+      "recommendation": "Replace the internal laptop battery pack with an OEM certified replacement."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "HW012"
+  },
+  {
+    "rule_id": "R-HW013",
+    "category": "Hardware",
+    "conditions": [
+      "laptop_keys_sticking_or_unresponsive",
+      "external_keyboard_works_normally"
+    ],
+    "conclusion": {
+      "cause": "Debris under keycaps, liquid damage, or loose internal ribbon cable",
+      "recommendation": "Clean keyboard with compressed air, re-seat ribbon cable, or replace built-in keyboard assembly."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "HW013"
+  },
+  {
+    "rule_id": "R-HW014",
+    "category": "Hardware",
+    "conditions": [
+      "ethernet_port_no_activity_lights",
+      "no_network_connection"
+    ],
+    "conclusion": {
+      "cause": "Damaged RJ-45 cable, failed Onboard NIC, or bent port pins",
+      "recommendation": "Replace Ethernet patch cable, re-install driver, or install a PCIe/USB Ethernet adapter."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "HW014"
+  },
+  {
+    "rule_id": "R-HW015",
+    "category": "Hardware",
+    "conditions": [
+      "no_sound_from_speakers_or_jack",
+      "usb_audio_works_normally"
+    ],
+    "conclusion": {
+      "cause": "Faulty 3.5mm audio jack, unseated audio header on motherboard, or dead speakers",
+      "recommendation": "Verify motherboard HD Audio header is connected; check jack for physical obstruction or damage."
+    },
+    "priority": 3,
+    "confidence": "Medium",
+    "source_reference": "HW015"
+  },
+  {
+    "rule_id": "R-HW016",
+    "category": "Hardware",
+    "conditions": [
+      "optical_drive_does_not_open_or_read",
+      "eject_mechanism_or_laser_failure"
+    ],
+    "conclusion": {
+      "cause": "Broken ejection drive belt, dirty laser lens, or disconnected SATA cable",
+      "recommendation": "Use manual paperclip force-eject pinhole, clean laser lens with isopropyl alcohol, or swap SATA cable."
+    },
+    "priority": 3,
+    "confidence": "Medium",
+    "source_reference": "HW016"
+  },
+  {
+    "rule_id": "R-HW017",
+    "category": "Hardware",
+    "conditions": [
+      "printer_prints_blank_pages",
+      "protective_tape_on_cartridge_or_clogged_nozzles"
+    ],
+    "conclusion": {
+      "cause": "Empty or clogged printhead nozzles, or protective tape left on ink cartridge",
+      "recommendation": "Remove protective tape, execute printhead cleaning cycle via printer utilities, or replace ink cartridge."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "HW017"
+  },
+  {
+    "rule_id": "R-HW018",
+    "category": "Hardware",
+    "conditions": [
+      "laser_printer_toner_smudges_or_rubs_off",
+      "fuser_not_reaching_temperature"
+    ],
+    "conclusion": {
+      "cause": "Fuser unit failing to reach required heating temperature",
+      "recommendation": "Replace the fuser assembly inside the laser printer."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "HW018"
+  },
+  {
+    "id": "R-HW019",
+    "rule_id": "R-HW019",
+    "category": "Hardware",
+    "conditions": [
+      "sata_drive_in_bios_but_missing_in_os",
+      "drive_shows_unallocated_in_disk_management"
+    ],
+    "conclusion": {
+      "cause": "Uninitialized drive or missing drive partition allocation",
+      "recommendation": "Initialize the disk using Disk Management and assign a valid file system partition (NTFS/exFAT)."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "HW019"
+  },
+  {
+    "rule_id": "R-HW020",
+    "category": "Hardware",
+    "conditions": [
+      "laptop_chassis_swelling_or_bulging",
+      "trackpad_lifting_or_seams_separating"
+    ],
+    "conclusion": {
+      "cause": "Swollen Lithium-Polymer (LiPo) battery due to gas accumulation",
+      "recommendation": "Power down device immediately, disconnect charger, and safely remove/dispose of damaged battery."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "HW020"
+  },
+  {
+    "rule_id": "R-HW021",
+    "category": "Hardware",
+    "conditions": [
+      "touchscreen_fails_to_respond_to_inputs",
+      "digitizer_controller_disconnected_or_damaged"
+    ],
+    "conclusion": {
+      "cause": "Disconnected USB digitizer cable or damaged touch layer glass",
+      "recommendation": "Ensure digitizer USB connector is securely attached to motherboard and calibrate screen touch inputs."
+    },
+    "priority": 2,
+    "confidence": "Medium",
+    "source_reference": "HW021"
+  },
+  {
+    "rule_id": "R-HW022",
+    "category": "Hardware",
+    "conditions": [
+      "electrical_shock_when_touching_case",
+      "unbonded_ground_wire_or_faulty_outlet"
+    ],
+    "conclusion": {
+      "cause": "Unbonded ground wire or improperly grounded wall power outlet",
+      "recommendation": "Discontinue use immediately and verify home wiring ground connection using an outlet tester."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "HW022"
+  },
+  {
+    "rule_id": "R-HW023",
+    "category": "Hardware",
+    "conditions": [
+      "ssd_operates_at_extremely_slow_speeds",
+      "ssd_low_spare_blocks_or_sata_ii_port"
+    ],
+    "conclusion": {
+      "cause": "Drive running low on spare blocks or connected to SATA II instead of SATA III port",
+      "recommendation": "Free up SSD storage space, ensure TRIM is enabled, and verify connection to a SATA III/NVMe interface."
+    },
+    "priority": 2,
+    "confidence": "Medium",
+    "source_reference": "HW023"
+  },
+  {
+    "rule_id": "R-HW024",
+    "category": "Hardware",
+    "conditions": [
+      "fan_runs_at_maximum_speed_continuously",
+      "cpu_fan_tachometer_wire_disconnected"
+    ],
+    "conclusion": {
+      "cause": "Disconnected CPU_FAN tachometer sensor wire or faulty motherboard thermal sensor",
+      "recommendation": "Verify 4-pin PWM header connection and check fan curves configured inside BIOS/UEFI."
+    },
+    "priority": 3,
+    "confidence": "Medium",
+    "source_reference": "HW024"
+  },
+  {
+    "rule_id": "R-HW025",
+    "category": "Hardware",
+    "conditions": [
+      "expansion_card_not_detected",
+      "unseated_pcie_card_or_slot_obstruction"
+    ],
+    "conclusion": {
+      "cause": "PCIe slot obstruction, unseated PCIe card, or insufficient PCIe lanes",
+      "recommendation": "Power down, remove GPU/obstructions, clean contact pins, and reseat PCIe card completely."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "HW025"
+  },
+  {
+    "rule_id": "R-HW026",
+    "category": "Hardware",
+    "conditions": [
+      "external_drive_repeatedly_disconnects_when_touched",
+      "wiggling_cable_breaks_connection"
+    ],
+    "conclusion": {
+      "cause": "Loose USB Micro-B or Type-C port connector on the external drive enclosure",
+      "recommendation": "Replace the USB cable or transfer internal drive into a new external drive enclosure."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "HW026"
+  },
+  {
+    "rule_id": "R-HW027",
+    "category": "Hardware",
+    "conditions": [
+      "kvm_switch_fails_to_switch_display",
+      "insufficient_kvm_bus_power"
+    ],
+    "conclusion": {
+      "cause": "Insufficient bus power to KVM switch or unsupported DisplayPort/HDMI standards",
+      "recommendation": "Attach dedicated external power supply to KVM switch and use short, certified display cables."
+    },
+    "priority": 3,
+    "confidence": "Medium",
+    "source_reference": "HW027"
+  },
+  {
+    "rule_id": "R-HW028",
+    "category": "Hardware",
+    "conditions": [
+      "psu_emits_high_pitched_coil_whine",
+      "noise_changes_under_electrical_load"
+    ],
+    "conclusion": {
+      "cause": "Vibrating electromagnetic coils inside PSU under high electrical load",
+      "recommendation": "Enable Frame Rate Limits/VSync to reduce load spikes, or replace PSU if noise exceeds tolerance."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "HW028"
+  },
+  {
+    "rule_id": "R-HW029",
+    "category": "Hardware",
+    "conditions": [
+      "ups_constantly_beeps_when_plugged_in",
+      "ups_battery_aged_or_dead"
+    ],
+    "conclusion": {
+      "cause": "Internal lead-acid battery is dead or wall outlet polarity is reversed",
+      "recommendation": "Replace the internal rechargeable battery cartridge (RBC) within the UPS unit."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "HW029"
+  },
+  {
+    "rule_id": "R-HW030",
+    "category": "Hardware",
+    "conditions": [
+      "webcam_image_entirely_black_led_on",
+      "physical_privacy_shutter_closed"
+    ],
+    "conclusion": {
+      "cause": "Physical privacy shutter closed over lens or faulty CMOS image sensor",
+      "recommendation": "Slide open physical camera shutter, check lens for obstruction, or replace webcam unit."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "HW030"
+  }
+]
+

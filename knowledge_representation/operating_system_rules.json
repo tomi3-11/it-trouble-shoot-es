@@ -1,0 +1,453 @@
+[
+  {
+    "rule_id": "R-OS001",
+    "category": "Operating System",
+    "conditions": [
+      "os_stuck_on_boot_splash_or_spinning_loader",
+      "boots_successfully_in_safe_mode"
+    ],
+    "conclusion": {
+      "cause": "Corrupted system boot files, faulty update installation, or damaged registry hive",
+      "recommendation": "Boot into Recovery Environment and run Startup Repair or system file check (sfc /scannow)."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "OS001"
+  },
+  {
+    "rule_id": "R-OS002",
+    "category": "Operating System",
+    "conditions": [
+      "kernel_panic_on_boot",
+      "selecting_older_kernel_boots_successfully"
+    ],
+    "conclusion": {
+      "cause": "Incompatible kernel module, corrupted initramfs, or missing root partition mount",
+      "recommendation": "Boot from an older kernel version via GRUB, then regenerate initramfs or remove bad kernel modules."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "OS002"
+  },
+  {
+    "rule_id": "R-OS003",
+    "category": "Operating System",
+    "conditions": [
+      "boots_directly_into_efi_uefi_shell",
+      "corrupted_efi_system_partition"
+    ],
+    "conclusion": {
+      "cause": "Corrupted EFI System Partition (ESP) or missing NVRAM boot entry",
+      "recommendation": "Rebuild the EFI boot entry using bcdboot on Windows or efibootmgr on Linux via live environment."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "OS003"
+  },
+  {
+    "rule_id": "R-OS004",
+    "category": "Operating System",
+    "conditions": [
+      "login_screen_loops_back_after_password",
+      "virtual_tty_login_succeeds"
+    ],
+    "conclusion": {
+      "cause": "Incorrect file permissions on user home directory or corrupted shell profile initialization script",
+      "recommendation": "Access TTY shell, correct ownership and permissions on ~/.Xauthority or user profile files."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "OS004"
+  },
+  {
+    "rule_id": "R-OS005",
+    "category": "Operating System",
+    "conditions": [
+      "severe_os_lag",
+      "disk_usage_constant_100_percent",
+      "disabling_sysmain_normalizes_disk_usage"
+    ],
+    "conclusion": {
+      "cause": "Corrupted Search Indexing service, Superfetch/SysMain glitch, or background telemetry loop",
+      "recommendation": "Disable SysMain/Superfetch service and rebuild the OS search index."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "OS005"
+  },
+  {
+    "rule_id": "R-OS006",
+    "category": "Operating System",
+    "conditions": [
+      "app_crashes_with_access_violation_or_segfault",
+      "event_viewer_logs_error_code"
+    ],
+    "conclusion": {
+      "cause": "Application attempting to access restricted memory space or incompatible DLL version",
+      "recommendation": "Reinstall application dependencies, repair C++ Redistributable packages, or update the binary."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "OS006"
+  },
+  {
+    "rule_id": "R-OS007",
+    "category": "Operating System",
+    "conditions": [
+      "bsod_driver_irql_not_less_or_equal",
+      "minidump_flags_sys_driver"
+    ],
+    "conclusion": {
+      "cause": "Kernel-mode driver attempting to access paged memory at an invalid IRQL level",
+      "recommendation": "Analyze dump file with WinDbg, roll back or update the flagged hardware driver."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "OS007"
+  },
+  {
+    "rule_id": "R-OS008",
+    "category": "Operating System",
+    "conditions": [
+      "os_update_fails_repeatedly",
+      "dism_reports_repairable_corruption"
+    ],
+    "conclusion": {
+      "cause": "Corrupted SoftwareDistribution update cache folder or damaged component store",
+      "recommendation": "Run DISM and SFC tools, stop Update services, rename SoftwareDistribution folder, and retry update."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "OS008"
+  },
+  {
+    "rule_id": "R-OS009",
+    "category": "Operating System",
+    "conditions": [
+      "audio_service_stops_responding",
+      "red_x_over_volume_icon"
+    ],
+    "conclusion": {
+      "cause": "Terminated Windows Audio service dependencies or crashing audio endpoint builder",
+      "recommendation": "Restart Windows Audio and Windows Audio Endpoint Builder services in system manager."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "OS009"
+  },
+  {
+    "rule_id": "R-OS010",
+    "category": "Operating System",
+    "conditions": [
+      "desktop_icons_unresponsive_and_refreshes",
+      "disabling_shell_extensions_stops_crash_loop"
+    ],
+    "conclusion": {
+      "cause": "Corrupted shell extension context menu handler or crashing File Explorer process",
+      "recommendation": "Disable third-party context menu extensions and restart the File Explorer process."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "OS010"
+  },
+  {
+    "rule_id": "R-OS011",
+    "category": "Operating System",
+    "conditions": [
+      "volume_activation_expiration_notice",
+      "kms_host_unreachable"
+    ],
+    "conclusion": {
+      "cause": "KMS host unreachable, expired license token, or changed product key architecture",
+      "recommendation": "Connect to corporate network or execute 'slmgr.vbs /ato' in elevated Command Prompt."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "OS011"
+  },
+  {
+    "rule_id": "R-OS012",
+    "category": "Operating System",
+    "conditions": [
+      "macos_spinning_rainbow_wheel",
+      "force_quit_shows_app_not_responding"
+    ],
+    "conclusion": {
+      "cause": "Unresponsive main thread process, memory exhaustion, or corrupted application state",
+      "recommendation": "Force quit the hung application or use Activity Monitor to terminate the hanging PID."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "OS012"
+  },
+  {
+    "rule_id": "R-OS013",
+    "category": "Operating System",
+    "conditions": [
+      "no_space_left_on_device_error",
+      "df_i_shows_100_percent_inode_usage"
+    ],
+    "conclusion": {
+      "cause": "Inode table exhaustion on the file system",
+      "recommendation": "Locate and delete directories containing millions of tiny files to free up file system inodes."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "OS013"
+  },
+  {
+    "rule_id": "R-OS014",
+    "category": "Operating System",
+    "conditions": [
+      "high_ram_usage_by_compressed_memory_or_system",
+      "ram_usage_remains_critical_when_apps_closed"
+    ],
+    "conclusion": {
+      "cause": "Heavy memory paging under low available RAM conditions, or memory leak in a kernel driver",
+      "recommendation": "Use PoolMon to identify non-paged pool memory leaks caused by third-party device drivers."
+    },
+    "priority": 2,
+    "confidence": "Medium",
+    "source_reference": "OS014"
+  },
+  {
+    "rule_id": "R-OS015",
+    "category": "Operating System",
+    "conditions": [
+      "group_policy_failed_to_process_alert",
+      "gpupdate_force_returns_errors"
+    ],
+    "conclusion": {
+      "cause": "Corrupted Group Policy local cache or Active Directory domain controller sync loss",
+      "recommendation": "Delete contents of GroupPolicy folder in System32 and force group policy update."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "OS015"
+  },
+  {
+    "rule_id": "R-OS016",
+    "category": "Operating System",
+    "conditions": [
+      "file_in_use_by_another_program_error",
+      "process_explorer_identifies_open_handle"
+    ],
+    "conclusion": {
+      "cause": "Active file handle retained by a background system process or orphan thread",
+      "recommendation": "Identify and close the matching process handle via Resource Monitor or Command Prompt."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "OS016"
+  },
+  {
+    "rule_id": "R-OS017",
+    "category": "Operating System",
+    "conditions": [
+      "linux_boots_into_emergency_mode",
+      "journalctl_points_to_failed_mount"
+    ],
+    "conclusion": {
+      "cause": "Corrupted file system or missing entry in /etc/fstab file during mount process",
+      "recommendation": "Run fsck manually on the affected drive partition or edit /etc/fstab to comment out missing drives."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "OS017"
+  },
+  {
+    "rule_id": "R-OS018",
+    "category": "Operating System",
+    "conditions": [
+      "system_stutters_periodically",
+      "latencymon_identifies_high_dpc_driver"
+    ],
+    "conclusion": {
+      "cause": "Misbehaving network or graphics device driver performing excessive Deferred Procedure Calls",
+      "recommendation": "Update, roll back, or reinstall the offending driver flagged by LatencyMon."
+    },
+    "priority": 2,
+    "confidence": "Medium",
+    "source_reference": "OS018"
+  },
+  {
+    "rule_id": "R-OS019",
+    "category": "Operating System",
+    "conditions": [
+      "user_profile_loads_as_temporary_profile",
+      "bak_registry_key_under_profilelist"
+    ],
+    "conclusion": {
+      "cause": "Corrupted registry keys in NTUSER.DAT or ProfileList subkeys",
+      "recommendation": "Rename registry profile keys under ProfileList path to restore original SID association."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "OS019"
+  },
+  {
+    "rule_id": "R-OS020",
+    "category": "Operating System",
+    "conditions": [
+      "macos_boots_to_flashing_question_mark_folder",
+      "internal_storage_visible_in_recovery"
+    ],
+    "conclusion": {
+      "cause": "System cannot locate a valid macOS startup disk or system folder",
+      "recommendation": "Boot into macOS Recovery (Cmd+R), select startup disk, or repair volume with Disk Utility."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "OS020"
+  },
+  {
+    "rule_id": "R-OS021",
+    "category": "Operating System",
+    "conditions": [
+      "system_clock_desynchronizes_after_reboot",
+      "dual_boot_rtc_time_conflict"
+    ],
+    "conclusion": {
+      "cause": "Windows/Linux dual-boot RTC time conflict (UTC vs Local Time) or stopped W32Time service",
+      "recommendation": "Configure OS registry to treat Real-Time Clock as UTC or enable NTP network time sync service."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "OS021"
+  },
+  {
+    "rule_id": "R-OS022",
+    "category": "Operating System",
+    "conditions": [
+      "linux_system_unresponsive_oom",
+      "dmesg_contains_out_of_memory_kill"
+    ],
+    "conclusion": {
+      "cause": "System physical memory and swap allocation fully exhausted by rogue application",
+      "recommendation": "Increase swap space, optimize application memory footprint, or adjust oom_score_adj parameters."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "OS022"
+  },
+  {
+    "rule_id": "R-OS023",
+    "category": "Operating System",
+    "conditions": [
+      "windows_defender_fails_to_start_0x80070422",
+      "security_services_disabled_and_grayed_out"
+    ],
+    "conclusion": {
+      "cause": "Security services disabled in registry or modified by malware infection",
+      "recommendation": "Restore default startup types for security services via Command Prompt or Registry and run offline malware scan."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "OS023"
+  },
+  {
+    "rule_id": "R-OS024",
+    "category": "Operating System",
+    "conditions": [
+      "unable_to_map_network_drive_path_not_found",
+      "ping_target_ip_succeeds"
+    ],
+    "conclusion": {
+      "cause": "Disabled SMB1/SMB2 protocol versions, incorrect network profile, or credentials mismatch",
+      "recommendation": "Enable required SMB protocol features, verify network sharing credentials in Credential Manager."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "OS024"
+  },
+  {
+    "rule_id": "R-OS025",
+    "category": "Operating System",
+    "conditions": [
+      "blurred_ui_or_tiny_text_high_dpi",
+      "high_dpi_scaling_override_fixes_blur"
+    ],
+    "conclusion": {
+      "cause": "Incompatible High-DPI scaling configuration within legacy Win32 executable",
+      "recommendation": "Right-click executable, select Compatibility > Change high DPI settings > Override high DPI scaling."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "OS025"
+  },
+  {
+    "rule_id": "R-OS026",
+    "category": "Operating System",
+    "conditions": [
+      "system_fails_to_sleep_or_hibernate",
+      "powercfg_requests_shows_blocking_entries"
+    ],
+    "conclusion": {
+      "cause": "Active power request from a background application, driver, or network request",
+      "recommendation": "Identify and override blocking drivers/processes using 'powercfg -requestsoverride' commands."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "OS026"
+  },
+  {
+    "rule_id": "R-OS027",
+    "category": "Operating System",
+    "conditions": [
+      "windows_sandbox_or_hyperv_fails_to_launch",
+      "virtualization_disabled_in_bios"
+    ],
+    "conclusion": {
+      "cause": "Hardware virtualization (Intel VT-x / AMD-V) disabled in system BIOS/UEFI settings",
+      "recommendation": "Enter system BIOS/UEFI, locate CPU settings, and enable VT-x or AMD-V technology."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "OS027"
+  },
+  {
+    "rule_id": "R-OS028",
+    "category": "Operating System",
+    "conditions": [
+      "linux_binary_permission_denied_as_root",
+      "filesystem_mounted_with_noexec"
+    ],
+    "conclusion": {
+      "cause": "File partition mounted with 'noexec' flag, or file lacks executable (+x) bit permissions",
+      "recommendation": "Grant execute permissions via 'chmod +x' or remount filesystem removing the 'noexec' flag."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "OS028"
+  },
+  {
+    "rule_id": "R-OS029",
+    "category": "Operating System",
+    "conditions": [
+      "bitlocker_prompts_recovery_key_every_boot",
+      "recent_hardware_or_bios_change"
+    ],
+    "conclusion": {
+      "cause": "TPM state reset, modified boot order, or altered Secure Boot configuration",
+      "recommendation": "Enter correct recovery key, suspend BitLocker protection once booted, and resume to re-bind TPM."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "OS029"
+  },
+  {
+    "rule_id": "R-OS030",
+    "category": "Operating System",
+    "conditions": [
+      "print_spooler_service_crashes_continuously",
+      "clearing_spool_printers_folder_stops_crashes"
+    ],
+    "conclusion": {
+      "cause": "Corrupted printer driver or stuck spool job files in System32 PRINTERS directory",
+      "recommendation": "Stop Print Spooler service, purge stuck files from the spool directory, and restart service."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "OS030"
+  }
+]

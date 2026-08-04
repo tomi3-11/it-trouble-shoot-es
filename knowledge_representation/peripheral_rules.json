@@ -1,0 +1,452 @@
+[
+  {
+    "rule_id": "R-PR001",
+    "category": "Peripherals",
+    "conditions": [
+      "mouse_cursor_stutters_or_jumps",
+      "reflective_surface_or_dirty_sensor"
+    ],
+    "conclusion": {
+      "cause": "Dirty optical sensor lens, reflective desktop surface, or insufficient USB bus polling power",
+      "recommendation": "Clean the optical sensor lens with compressed air/microfiber cloth and use an opaque, non-reflective mousepad."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PR001"
+  },
+  {
+    "rule_id": "R-PR002",
+    "category": "Peripherals",
+    "conditions": [
+      "wireless_mouse_or_keyboard_lags",
+      "rf_2_4ghz_interference_from_usb_3_0"
+    ],
+    "conclusion": {
+      "cause": "Radio frequency (RF) 2.4 GHz interference from nearby USB 3.0 ports or low battery charge",
+      "recommendation": "Replace device batteries and move the USB wireless dongle away from active USB 3.0 ports using an extension cable."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PR002"
+  },
+  {
+    "rule_id": "R-PR003",
+    "category": "Peripherals",
+    "conditions": [
+      "usb_microphone_low_volume_or_static",
+      "incorrect_gain_staging_or_usb_noise"
+    ],
+    "conclusion": {
+      "cause": "Incorrect gain staging in OS audio settings or USB bus electrical noise interference",
+      "recommendation": "Adjust input recording levels in OS settings, disable software auto-gain, and connect to a powered USB hub."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PR003"
+  },
+  {
+    "rule_id": "R-PR004",
+    "category": "Peripherals",
+    "conditions": [
+      "barcode_scanner_fails_to_transmit_data",
+      "scanner_set_to_usb_com_instead_of_hid"
+    ],
+    "conclusion": {
+      "cause": "Scanner set to incorrect interface mode (USB COM/Serial instead of USB HID Keyboard Emulation)",
+      "recommendation": "Scan the 'USB HID Keyboard Emulation' configuration barcode from the manufacturer manual."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PR004"
+  },
+  {
+    "rule_id": "R-PR005",
+    "category": "Peripherals",
+    "conditions": [
+      "external_drive_spins_up_and_clicks",
+      "insufficient_usb_port_power"
+    ],
+    "conclusion": {
+      "cause": "Insufficient power supplied by the host computer's USB port",
+      "recommendation": "Connect the drive directly to a high-power USB port (USB 3.0+), a powered USB hub, or use a USB Y-cable."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PR005"
+  },
+  {
+    "rule_id": "R-PR006",
+    "category": "Peripherals",
+    "conditions": [
+      "drawing_tablet_cursor_offset_no_pressure",
+      "windows_ink_conflict_or_outdated_driver"
+    ],
+    "conclusion": {
+      "cause": "Outdated digitizer driver or conflict with OS native Windows Ink settings",
+      "recommendation": "Reinstall latest OEM tablet drivers, recalibrate screen alignment, and adjust Windows Ink toggle."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PR006"
+  },
+  {
+    "rule_id": "R-PR007",
+    "category": "Peripherals",
+    "conditions": [
+      "scanner_yields_vertical_lines_on_scans",
+      "dirty_calibration_glass_strip"
+    ],
+    "conclusion": {
+      "cause": "Dust, smudge, or adhesive residue on the scanner calibration glass strip",
+      "recommendation": "Clean the calibration glass strip thoroughly using isopropyl alcohol and a lint-free cloth."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PR007"
+  },
+  {
+    "rule_id": "R-PR008",
+    "category": "Peripherals",
+    "conditions": [
+      "bluetooth_peripheral_disconnects_repeatedly",
+      "bluetooth_power_management_enabled"
+    ],
+    "conclusion": {
+      "cause": "Corrupted Bluetooth device pairing cache or aggressive power saving mode on host adapter",
+      "recommendation": "Uncheck USB/Bluetooth power management sleep options in Device Manager and re-pair the device."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PR008"
+  },
+  {
+    "rule_id": "R-PR009",
+    "category": "Peripherals",
+    "conditions": [
+      "webcam_video_flickers_under_indoor_lights",
+      "power_line_frequency_mismatch_50hz_60hz"
+    ],
+    "conclusion": {
+      "cause": "Power line frequency mismatch between camera shutter speed (50 Hz vs 60 Hz) and room light bulbs",
+      "recommendation": "Adjust anti-flicker / power-line frequency settings in the webcam control application to 50Hz or 60Hz."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PR009"
+  },
+  {
+    "rule_id": "R-PR010",
+    "category": "Peripherals",
+    "conditions": [
+      "docking_station_video_fails_usb_works",
+      "usb_c_lacks_dp_alt_mode"
+    ],
+    "conclusion": {
+      "cause": "Host USB-C port lacks support for DisplayPort Alternate Mode (DP Alt Mode)",
+      "recommendation": "Connect docking station to a dedicated USB-C port that supports DP Alt Mode or Thunderbolt."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "PR010"
+  },
+  {
+    "rule_id": "R-PR011",
+    "category": "Peripherals",
+    "conditions": [
+      "hdmi_monitor_distorted_colors_pink_tint",
+      "damaged_hdmi_cable_or_rgb_format_issue"
+    ],
+    "conclusion": {
+      "cause": "Damaged HDMI cable, bent connector pins, or incorrect RGB color format output",
+      "recommendation": "Replace HDMI cable and configure GPU driver software to correct RGB full/limited color space settings."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PR011"
+  },
+  {
+    "rule_id": "R-PR012",
+    "category": "Peripherals",
+    "conditions": [
+      "thermal_label_printer_outputs_blank_labels",
+      "labels_inserted_backwards_or_ribbon_issue"
+    ],
+    "conclusion": {
+      "cause": "Direct thermal labels inserted backwards or ribbon installed incorrectly in thermal transfer mode",
+      "recommendation": "Verify paper orientation so the heat-sensitive side faces the printhead; ensure correct thermal media mode."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PR012"
+  },
+  {
+    "rule_id": "R-PR013",
+    "category": "Peripherals",
+    "conditions": [
+      "vr_headset_black_screen_led_lit",
+      "tether_cable_loose_or_hdcp_failure"
+    ],
+    "conclusion": {
+      "cause": "DisplayPort/HDMI tether cable loose at headset connection point or HDCP handshake failure",
+      "recommendation": "Reseat tether cable at both PC GPU end and headset internal connector; update graphics card drivers."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "PR013"
+  },
+  {
+    "rule_id": "R-PR014",
+    "category": "Peripherals",
+    "conditions": [
+      "smart_card_reader_authentication_fails",
+      "smart_card_service_stopped_or_missing_driver"
+    ],
+    "conclusion": {
+      "cause": "Missing Smart Card Minidriver or stopped PC/SC (Smart Card) operating system service",
+      "recommendation": "Start and set the Smart Card service to Automatic, and install manufacturer-specific card minidriver."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "PR014"
+  },
+  {
+    "rule_id": "R-PR015",
+    "category": "Peripherals",
+    "conditions": [
+      "mechanical_keyboard_key_chatter",
+      "dust_or_oxidation_in_switch_stem"
+    ],
+    "conclusion": {
+      "cause": "Dust, oxidation, or degraded metallic contacts inside the mechanical switch stem",
+      "recommendation": "Clean mechanical switch housing with electrical contact cleaner, or replace hot-swappable key switch."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PR015"
+  },
+  {
+    "rule_id": "R-PR016",
+    "category": "Peripherals",
+    "conditions": [
+      "fingerprint_reader_fails_to_recognize",
+      "dirty_scanner_glass_or_corrupt_biometrics"
+    ],
+    "conclusion": {
+      "cause": "Dirty scanner glass element or corrupted Windows Hello biometric database",
+      "recommendation": "Clean reader surface, reset Windows Hello biometric data, and register fingerprints again."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PR016"
+  },
+  {
+    "rule_id": "R-PR017",
+    "category": "Peripherals",
+    "conditions": [
+      "usb_dac_audio_popping_and_crackling",
+      "audio_buffer_size_too_low"
+    ],
+    "conclusion": {
+      "cause": "Audio buffer size set too low in DAW/driver settings or USB latency spikes",
+      "recommendation": "Increase buffer size in device control panel and install dedicated manufacturer ASIO drivers."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PR017"
+  },
+  {
+    "rule_id": "R-PR018",
+    "category": "Peripherals",
+    "conditions": [
+      "receipt_printer_cuts_paper_mid_transaction",
+      "incorrect_auto_cutter_driver_settings"
+    ],
+    "conclusion": {
+      "cause": "Incorrect auto-cutter commands set in printer driver preferences or damaged cutting blade",
+      "recommendation": "Adjust POS software driver properties to set page boundaries and 'Cut at end of document' rules."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PR018"
+  },
+  {
+    "rule_id": "R-PR019",
+    "category": "Peripherals",
+    "conditions": [
+      "kvm_switch_keyboard_mouse_stops_responding",
+      "lack_of_usb_emulation_on_kvm"
+    ],
+    "conclusion": {
+      "cause": "Lack of USB emulation on KVM port causing OS to drop device enumeration",
+      "recommendation": "Enable USB pass-through/emulation on the KVM or connect to designated keyboard/mouse USB ports."
+    },
+    "priority": 2,
+    "confidence": "Medium",
+    "source_reference": "PR019"
+  },
+  {
+    "rule_id": "R-PR020",
+    "category": "Peripherals",
+    "conditions": [
+      "game_controller_analog_stick_drift",
+      "dirty_or_worn_potentiometer_contacts"
+    ],
+    "conclusion": {
+      "cause": "Dirty or worn-out potentiometer contacts inside analog thumbstick assembly",
+      "recommendation": "Recalibrate controller deadzones in OS/game settings, or clean potentiometer with contact cleaner."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PR020"
+  },
+  {
+    "rule_id": "R-PR021",
+    "category": "Peripherals",
+    "conditions": [
+      "ups_usb_interface_not_detected",
+      "standard_usb_cable_used_instead_of_rj45_signaling"
+    ],
+    "conclusion": {
+      "cause": "Proprietary USB RJ45-to-USB cable required instead of standard USB data cable",
+      "recommendation": "Replace standard USB cable with the original manufacturer RJ45-to-USB signaling cable."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PR021"
+  },
+  {
+    "rule_id": "R-PR022",
+    "category": "Peripherals",
+    "conditions": [
+      "usb_flash_drive_appears_read_only",
+      "controller_write_protection_locked"
+    ],
+    "conclusion": {
+      "cause": "Flash controller triggered write-protection lock due to reaching end-of-life bad block threshold",
+      "recommendation": "Back up drive contents immediately and replace the flash drive (controller protection lock is permanent)."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "PR022"
+  },
+  {
+    "rule_id": "R-PR023",
+    "category": "Peripherals",
+    "conditions": [
+      "speakers_emit_steady_60hz_humming",
+      "ground_loop_between_audio_and_ac"
+    ],
+    "conclusion": {
+      "cause": "Ground loop created between audio source and powered speaker AC connections",
+      "recommendation": "Install an inline 3.5mm ground loop noise isolator or plug all audio gear into the same outlet strip."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PR023"
+  },
+  {
+    "rule_id": "R-PR024",
+    "category": "Peripherals",
+    "conditions": [
+      "sd_card_reader_fails_to_detect_sdxc",
+      "outdated_sd_controller_driver"
+    ],
+    "conclusion": {
+      "cause": "Outdated SD host controller driver lacking exFAT file system or SDXC support",
+      "recommendation": "Update the host PCI-e/USB SD card reader driver via motherboard vendor support site."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PR024"
+  },
+  {
+    "rule_id": "R-PR025",
+    "category": "Peripherals",
+    "conditions": [
+      "interactive_whiteboard_touch_tracking_fails",
+      "dirty_bezel_sensors_or_calibration_lost"
+    ],
+    "conclusion": {
+      "cause": "Dirty optical sensors along screen bezel or lost touch orientation calibration",
+      "recommendation": "Clean frame bezels with microfiber cloth and execute hardware coordinate calibration utility."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PR025"
+  },
+  {
+    "rule_id": "R-PR026",
+    "category": "Peripherals",
+    "conditions": [
+      "usb_security_dongle_unlit_license_not_found",
+      "missing_hasp_sentinel_runtime_driver"
+    ],
+    "conclusion": {
+      "cause": "Missing USB dongle runtime driver or port blocked by endpoint protection software",
+      "recommendation": "Install updated HASP/Sentinel driver runtime and whitelist hardware key in endpoint software."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "PR026"
+  },
+  {
+    "rule_id": "R-PR027",
+    "category": "Peripherals",
+    "conditions": [
+      "capture_card_renders_black_screen",
+      "hdcp_protection_enabled_on_source"
+    ],
+    "conclusion": {
+      "cause": "HDCP content protection enabled on source input device (e.g., game console)",
+      "recommendation": "Disable HDCP in source console settings or route through an HDCP-compliant signal splitter."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PR027"
+  },
+  {
+    "rule_id": "R-PR028",
+    "category": "Peripherals",
+    "conditions": [
+      "keypad_inputs_navigation_instead_of_numbers",
+      "num_lock_disabled"
+    ],
+    "conclusion": {
+      "cause": "Num Lock state disabled on external keypad or host system",
+      "recommendation": "Press the Num Lock key on the peripheral to switch keypad mode to numeric entry."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PR028"
+  },
+  {
+    "rule_id": "R-PR029",
+    "category": "Peripherals",
+    "conditions": [
+      "document_camera_blurry_when_zoomed",
+      "autofocus_locked_or_dirty_lens"
+    ],
+    "conclusion": {
+      "cause": "Auto-focus locked or dirty camera lens element",
+      "recommendation": "Clean lens element gently and press the manual auto-focus trigger button on the device."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PR029"
+  },
+  {
+    "rule_id": "R-PR030",
+    "category": "Peripherals",
+    "conditions": [
+      "dvd_burner_buffer_underrun_error",
+      "usb_bus_bottleneck_or_high_write_speed"
+    ],
+    "conclusion": {
+      "cause": "Data transfer speed bottleneck on USB bus or background system load interrupting data stream",
+      "recommendation": "Enable Buffer Underrun Protection in software, reduce burning write speed, and disconnect other USB devices."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PR030"
+  }
+]

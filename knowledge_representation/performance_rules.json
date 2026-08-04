@@ -1,0 +1,452 @@
+[
+  {
+    "rule_id": "R-PF001",
+    "category": "Performance",
+    "conditions": [
+      "severe_system_stuttering",
+      "cpu_utilization_100_percent"
+    ],
+    "conclusion": {
+      "cause": "Rogue process executing an infinite loop, malware infection, or failing system background task",
+      "recommendation": "Identify and terminate the high-usage process, update or reinstall the affected software, and run a full malware scan."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "PF001"
+  },
+  {
+    "rule_id": "R-PF002",
+    "category": "Performance",
+    "conditions": [
+      "performance_degrades_over_time",
+      "ram_usage_steadily_increases_when_idle"
+    ],
+    "conclusion": {
+      "cause": "Application or driver failing to release allocated RAM memory back to the operating system pool",
+      "recommendation": "Identify the leaking application using RAMMap or Task Manager, install software updates, or schedule routine process restarts."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF002"
+  },
+  {
+    "rule_id": "R-PF003",
+    "category": "Performance",
+    "conditions": [
+      "cpu_clock_speed_locked_low",
+      "cpu_thermal_throttling_or_prochot_active"
+    ],
+    "conclusion": {
+      "cause": "CPU thermal throttling, triggered PROCHOT flag, or broken power plan profile",
+      "recommendation": "Clean CPU cooler heatsink, reapply thermal paste, or reset power management options to Balanced/High Performance."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "PF003"
+  },
+  {
+    "rule_id": "R-PF004",
+    "category": "Performance",
+    "conditions": [
+      "slow_app_boot_and_file_open_times",
+      "hdd_fragmentation_or_ssd_lacking_trim"
+    ],
+    "conclusion": {
+      "cause": "High file system fragmentation on mechanical hard drive or degraded SSD TRIM operations",
+      "recommendation": "Run disk defragmentation on HDDs or execute re-trim optimization on SSDs via OS drive optimizer."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF004"
+  },
+  {
+    "rule_id": "R-PF005",
+    "category": "Performance",
+    "conditions": [
+      "low_fps_in_3d_applications",
+      "outdated_gpu_drivers_or_igpu_active"
+    ],
+    "conclusion": {
+      "cause": "Outdated GPU drivers, active integrated GPU instead of discrete GPU, or excessive VRAM usage",
+      "recommendation": "Update GPU display drivers, set high-performance GPU preference in graphics settings, and lower render resolutions."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF005"
+  },
+  {
+    "rule_id": "R-PF006",
+    "category": "Performance",
+    "conditions": [
+      "system_freezes_when_switching_apps",
+      "high_virtual_memory_pagefile_thrashing"
+    ],
+    "conclusion": {
+      "cause": "Excessive disk thrashing caused by low physical RAM forcing heavy Virtual Memory pagefile usage",
+      "recommendation": "Close background applications, increase pagefile size, or install additional physical RAM modules."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "PF006"
+  },
+  {
+    "rule_id": "R-PF007",
+    "category": "Performance",
+    "conditions": [
+      "excessive_boot_time_to_desktop",
+      "too_many_startup_apps_and_services"
+    ],
+    "conclusion": {
+      "cause": "Too many startup applications, third-party services, or corrupted user profile startup scripts",
+      "recommendation": "Disable unnecessary startup programs in Task Manager and delay non-critical system services."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF007"
+  },
+  {
+    "rule_id": "R-PF008",
+    "category": "Performance",
+    "conditions": [
+      "browser_freezes_and_bloats_memory",
+      "conflicting_extensions_or_hardware_accel"
+    ],
+    "conclusion": {
+      "cause": "Conflicting browser extensions, hardware acceleration glitches, or open tab memory bloat",
+      "recommendation": "Disable faulty browser extensions, clear cache/cookies, and toggle hardware acceleration settings."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF008"
+  },
+  {
+    "rule_id": "R-PF009",
+    "category": "Performance",
+    "conditions": [
+      "high_system_interrupts_cpu_usage",
+      "mouse_input_lag_or_dpc_spikes"
+    ],
+    "conclusion": {
+      "cause": "Failing hardware device emitting excessive Deferred Procedure Calls (DPCs) or interrupt requests",
+      "recommendation": "Update device drivers, disable non-essential integrated peripherals, or replace failing expansion cards."
+    },
+    "priority": 1,
+    "confidence": "Medium",
+    "source_reference": "PF009"
+  },
+  {
+    "rule_id": "R-PF010",
+    "category": "Performance",
+    "conditions": [
+      "virtual_machine_sluggish_and_lags_host",
+      "vm_overallocated_or_missing_guest_tools"
+    ],
+    "conclusion": {
+      "cause": "Over-allocation of CPU cores/RAM to guest OS or missing VM guest integration tools",
+      "recommendation": "Install VM Guest Additions/Tools and re-allocate resources within physical host constraints."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF010"
+  },
+  {
+    "rule_id": "R-PF011",
+    "category": "Performance",
+    "conditions": [
+      "ssd_write_speed_drops_drastically",
+      "ssd_capacity_exceeds_80_percent"
+    ],
+    "conclusion": {
+      "cause": "Exhaustion of SLC cache space and lack of free blocks for garbage collection",
+      "recommendation": "Delete unneeded files or upgrade to a larger SSD to maintain at least 15-20% free space for garbage collection."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF011"
+  },
+  {
+    "rule_id": "R-PF012",
+    "category": "Performance",
+    "conditions": [
+      "database_queries_unusually_slow",
+      "execution_plan_shows_full_table_scans"
+    ],
+    "conclusion": {
+      "cause": "Missing database table indexes or outdated query execution plan stats",
+      "recommendation": "Rebuild database indexes, update table statistics, and optimize slow query structures."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "PF012"
+  },
+  {
+    "rule_id": "R-PF013",
+    "category": "Performance",
+    "conditions": [
+      "file_copy_starts_fast_then_stalls",
+      "ram_write_cache_filling_faster_than_disk"
+    ],
+    "conclusion": {
+      "cause": "RAM write cache filling faster than target disk write throughput capacity",
+      "recommendation": "Enable write caching on destination drive (if supported by power backup) or upgrade target storage controller."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PF013"
+  },
+  {
+    "rule_id": "R-PF014",
+    "category": "Performance",
+    "conditions": [
+      "laptop_sluggish_on_battery_power",
+      "connecting_ac_adapter_restores_performance"
+    ],
+    "conclusion": {
+      "cause": "Aggressive OS battery-saver profile enforcing CPU frequency limits and bus power downs",
+      "recommendation": "Adjust OS power plan settings to 'Best Performance' while on battery power."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PF014"
+  },
+  {
+    "rule_id": "R-PF015",
+    "category": "Performance",
+    "conditions": [
+      "antivirus_causes_code_compilation_delay",
+      "exclusions_fix_file_system_lag"
+    ],
+    "conclusion": {
+      "cause": "Real-time file system scanner inspecting every temporary development file creation",
+      "recommendation": "Configure real-time antivirus exclusions for trusted development build directories and process binaries."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF015"
+  },
+  {
+    "rule_id": "R-PF016",
+    "category": "Performance",
+    "conditions": [
+      "daw_audio_drops_samples_dsp_overload",
+      "increasing_buffer_size_stabilitzes_audio"
+    ],
+    "conclusion": {
+      "cause": "Audio buffer size set too low for CPU capability or active background DPC latency interruptions",
+      "recommendation": "Increase audio buffer size and optimize OS power settings for real-time media processing."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF016"
+  },
+  {
+    "rule_id": "R-PF017",
+    "category": "Performance",
+    "conditions": [
+      "ram_running_at_jedec_baseline_speed",
+      "xmp_expo_profile_disabled_in_bios"
+    ],
+    "conclusion": {
+      "cause": "XMP (Extreme Memory Profile) or EXPO not enabled in motherboard BIOS/UEFI settings",
+      "recommendation": "Enter BIOS/UEFI settings and enable the appropriate XMP/EXPO memory profile."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PF017"
+  },
+  {
+    "rule_id": "R-PF018",
+    "category": "Performance",
+    "conditions": [
+      "micro_stuttering_despite_high_average_fps",
+      "irregular_frame_time_spikes"
+    ],
+    "conclusion": {
+      "cause": "Inconsistent 1% and 0.1% low frame times caused by VRAM swapping or background CPU spikes",
+      "recommendation": "Cap maximum frame rates using RTSS/driver controls, enable Frame Sync (G-Sync/FreeSync), and close background tasks."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PF018"
+  },
+  {
+    "rule_id": "R-PF019",
+    "category": "Performance",
+    "conditions": [
+      "multi_window_performance_drop_single_channel",
+      "ram_sticks_in_improper_dimm_slots"
+    ],
+    "conclusion": {
+      "cause": "RAM modules installed in improper motherboard DIMM slots, disabling Dual-Channel mode",
+      "recommendation": "Consult motherboard manual and re-seat memory sticks into recommended dual-channel slot configurations."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF019"
+  },
+  {
+    "rule_id": "R-PF020",
+    "category": "Performance",
+    "conditions": [
+      "high_linux_load_average_low_cpu_usage",
+      "processes_stuck_in_uninterruptible_sleep_d_state"
+    ],
+    "conclusion": {
+      "cause": "Multiple processes stuck in Uninterruptible Sleep state (D state) waiting for I/O operations",
+      "recommendation": "Troubleshoot hanging NFS mounts or failing storage drives causing blocked I/O threads."
+    },
+    "priority": 1,
+    "confidence": "High",
+    "source_reference": "PF020"
+  },
+  {
+    "rule_id": "R-PF021",
+    "category": "Performance",
+    "conditions": [
+      "encoding_rendering_unusually_slow",
+      "hardware_acceleration_disabled_cpu_fallback"
+    ],
+    "conclusion": {
+      "cause": "Software compiling or rendering using software CPU fallback instead of hardware acceleration",
+      "recommendation": "Enable hardware acceleration (NVENC, QuickSync, or AMF) inside processing app configurations."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF021"
+  },
+  {
+    "rule_id": "R-PF022",
+    "category": "Performance",
+    "conditions": [
+      "pcie_4_5_nvme_running_at_pcie_3_speeds",
+      "ssd_installed_in_chipset_attached_m2_slot"
+    ],
+    "conclusion": {
+      "cause": "SSD installed in a motherboard slot wired directly to chipset with lower PCIe generation support",
+      "recommendation": "Relocate SSD to primary CPU-attached M.2 slot supporting maximum PCIe generation bandwidth."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF022"
+  },
+  {
+    "rule_id": "R-PF023",
+    "category": "Performance",
+    "conditions": [
+      "web_page_loading_lags_on_high_spec_pc",
+      "flushing_dns_cache_reduces_delay"
+    ],
+    "conclusion": {
+      "cause": "Corrupted local DNS resolver cache or slow responding primary DNS resolver server",
+      "recommendation": "Flush local DNS cache and set DNS servers to high-performance public resolvers."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PF023"
+  },
+  {
+    "rule_id": "R-PF024",
+    "category": "Performance",
+    "conditions": [
+      "performance_drop_after_in_place_os_upgrade",
+      "windows_old_directory_and_driver_residue"
+    ],
+    "conclusion": {
+      "cause": "Accumulated legacy system files, old driver residue, or Windows.old directory overhead",
+      "recommendation": "Run Disk Cleanup to remove previous Windows installations and perform driver cleanup."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF024"
+  },
+  {
+    "rule_id": "R-PF025",
+    "category": "Performance",
+    "conditions": [
+      "multithreaded_app_poor_performance_hybrid_cpu",
+      "thread_scheduler_assigns_p_core_tasks_to_e_cores"
+    ],
+    "conclusion": {
+      "cause": "Thread Scheduler placing heavy foreground threads onto Efficiency Cores (E-Cores) instead of Performance Cores (P-Cores)",
+      "recommendation": "Update OS to latest build and set application power plan profile to High Performance."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF025"
+  },
+  {
+    "rule_id": "R-PF026",
+    "category": "Performance",
+    "conditions": [
+      "frame_drops_during_software_video_encoding",
+      "switching_to_gpu_encoding_resolves_issue"
+    ],
+    "conclusion": {
+      "cause": "CPU bottlenecked by simultaneously running game engine and software video encoder",
+      "recommendation": "Change video recording/streaming encoder setting from software (x264) to hardware GPU encoder."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF026"
+  },
+  {
+    "rule_id": "R-PF027",
+    "category": "Performance",
+    "conditions": [
+      "explorer_lags_opening_large_media_folders",
+      "dynamic_thumbnail_generation_unindexed_folder"
+    ],
+    "conclusion": {
+      "cause": "Windows Explorer generating thumbnail previews dynamically on unindexed folders",
+      "recommendation": "Change folder properties optimization to 'General Items' and disable thumbnail caching over network/local drives."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PF027"
+  },
+  {
+    "rule_id": "R-PF028",
+    "category": "Performance",
+    "conditions": [
+      "performance_drops_during_background_antivirus_scan",
+      "scheduled_scan_running_at_max_priority"
+    ],
+    "conclusion": {
+      "cause": "Antivirus scheduled scan set to run at maximum priority without CPU throttling limits",
+      "recommendation": "Reschedule full scans to off-peak hours and enable CPU usage limits for background tasks."
+    },
+    "priority": 3,
+    "confidence": "High",
+    "source_reference": "PF028"
+  },
+  {
+    "rule_id": "R-PF029",
+    "category": "Performance",
+    "conditions": [
+      "rdp_session_input_lag_and_redraw_latency",
+      "rdp_operating_over_tcp_instead_of_udp"
+    ],
+    "conclusion": {
+      "cause": "High network round-trip time (RTT), lack of UDP transport protocol support, or high compression load",
+      "recommendation": "Enable UDP transport for RDP, reduce color depth/visual styles, and optimize network connectivity."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF029"
+  },
+  {
+    "rule_id": "R-PF030",
+    "category": "Performance",
+    "conditions": [
+      "high_linux_io_latency_swappiness",
+      "vm_swappiness_set_to_default_high_value"
+    ],
+    "conclusion": {
+      "cause": "Linux kernel swapping memory pages to disk early despite available RAM",
+      "recommendation": "Reduce vm.swappiness value (e.g., to 10) in /etc/sysctl.conf to prefer physical RAM usage."
+    },
+    "priority": 2,
+    "confidence": "High",
+    "source_reference": "PF030"
+  }
+]
