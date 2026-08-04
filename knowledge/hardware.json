@@ -1,0 +1,692 @@
+[
+  {
+    "id": "HW001",
+    "category": "Hardware",
+    "symptom": "Computer does not power on",
+    "possible_cause": "Power cable disconnected or faulty power outlet",
+    "diagnostic_question": "Is the power cable securely connected and functional?",
+    "recommended_solution": "Reconnect or replace the power cable, or test with a known working outlet.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Dell Support - Desktop Does Not Power On",
+        "type": "Vendor Documentation",
+        "publisher": "Dell Technologies",
+        "url": "https://www.dell.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "HW002",
+    "category": "Hardware",
+    "symptom": "System turns on but displays a blank screen (No Display)",
+    "possible_cause": "Loose or faulty display cable or incorrect display input source",
+    "diagnostic_question": "Is the video cable connected to the active GPU port and the monitor set to the correct input channel?",
+    "recommended_solution": "Reseat video cables, ensure connection to dedicated GPU if present, and verify monitor input settings.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "HP Customer Support - Computer Starts but Screen Remains Blank",
+        "type": "Vendor Documentation",
+        "publisher": "HP Inc.",
+        "url": "https://support.hp.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "HW003",
+    "category": "Hardware",
+    "symptom": "Computer continuously reboots in a loop during POST",
+    "possible_cause": "Failing Power Supply Unit (PSU) or unstable RAM modules",
+    "diagnostic_question": "Does the system reboot before reaching the operating system loading screen?",
+    "recommended_solution": "Test RAM sticks individually in different slots and swap out the PSU to check power delivery stability.",
+    "severity": "High",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "Intel Support - Troubleshooting System Boot Issues",
+        "type": "Vendor Documentation",
+        "publisher": "Intel",
+        "url": "https://www.intel.com/content/www/us/en/support.html"
+      },
+      {
+        "title": "Upgrading and Repairing PCs",
+        "type": "Textbook",
+        "publisher": "Que Publishing"
+      }
+    ]
+  },
+  {
+    "id": "HW004",
+    "category": "Hardware",
+    "symptom": "Continuous beep sound from motherboard on startup",
+    "possible_cause": "Unseated or unseated RAM memory module",
+    "diagnostic_question": "What is the beep code pattern generated during boot?",
+    "recommended_solution": "Consult motherboard manual for POST beep codes; reseat or replace memory modules.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "ASUS Motherboard Troubleshooting POST Beep Codes",
+        "type": "Vendor Documentation",
+        "publisher": "ASUS",
+        "url": "https://www.asus.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "HW005",
+    "category": "Hardware",
+    "symptom": "Computer shuts down unexpectedly during heavy usage",
+    "possible_cause": "CPU thermal throttling due to overheating or dried thermal paste",
+    "diagnostic_question": "Are system fans spinning correctly and core temperatures exceeding safe operational thresholds?",
+    "recommended_solution": "Clean dust buildup from heat sinks, replace thermal paste, and ensure CPU fan is functioning.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "AMD Technical Support - Processor Thermal Guidelines",
+        "type": "Vendor Documentation",
+        "publisher": "AMD",
+        "url": "https://www.amd.com/en/support"
+      },
+      {
+        "title": "Modern Computer Hardware Architecture",
+        "type": "Textbook",
+        "publisher": "Packt Publishing"
+      }
+    ]
+  },
+  {
+    "id": "HW006",
+    "category": "Hardware",
+    "symptom": "Loud grinding or clicking noise from computer chassis",
+    "possible_cause": "Mechanical failure in traditional Hard Disk Drive (HDD) or failing cooling fan bearing",
+    "diagnostic_question": "Does the noise originate from a mechanical storage drive or a cooling fan blade contact?",
+    "recommended_solution": "Immediately back up data if clicking is from HDD; replace drive or obstructing/failing cooling fan.",
+    "severity": "High",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "Seagate Support - Identifying Noise Drives",
+        "type": "Vendor Documentation",
+        "publisher": "Seagate",
+        "url": "https://www.seagate.com/support"
+      },
+      {
+        "title": "CompTIA A+ Certification All-in-One Exam Guide",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "HW007",
+    "category": "Hardware",
+    "symptom": "System date and time reset to default after total power loss",
+    "possible_cause": "Depleted CMOS coin-cell battery (CR2032) on motherboard",
+    "diagnostic_question": "Does the system display a CMOS checksum error on bootup?",
+    "recommended_solution": "Replace the CR2032 motherboard battery and reconfigure BIOS/UEFI settings.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Lenovo Support - CMOS Battery Replacement Procedures",
+        "type": "Vendor Documentation",
+        "publisher": "Lenovo",
+        "url": "https://support.lenovo.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "HW008",
+    "category": "Hardware",
+    "symptom": "Operating system displays 'No Boot Device Found' on boot",
+    "possible_cause": "Disconnected storage drive, corrupt boot sector, or dead SSD/HDD",
+    "diagnostic_question": "Is the internal drive recognized inside the BIOS/UEFI configuration menu?",
+    "recommended_solution": "Re-seat SATA/NVMe connections; verify drive presence in BIOS; re-install bootloader or replace drive.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Fix boot errors in Windows",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "HW009",
+    "category": "Hardware",
+    "symptom": "USB ports fail to recognize inserted peripherals",
+    "possible_cause": "Blown USB controller, disabled USB hub in BIOS, or physical port damage",
+    "diagnostic_question": "Do connected USB devices receive power, and are they visible in Device Manager?",
+    "recommended_solution": "Test devices on different ports, enable USB in BIOS, update chipset drivers, or add PCIe USB card.",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "Intel Support - USB Port Troubleshooting",
+        "type": "Vendor Documentation",
+        "publisher": "Intel",
+        "url": "https://www.intel.com/content/www/us/en/support.html"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "HW010",
+    "category": "Hardware",
+    "symptom": "Blue Screen of Death (BSOD) with MEMORY_MANAGEMENT error",
+    "possible_cause": "Faulty, degraded, or mismatched RAM modules",
+    "diagnostic_question": "Does Windows Memory Diagnostic or MemTest86 report hardware errors?",
+    "recommended_solution": "Run diagnostic tools to locate damaged RAM module and replace it.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Resolving BSOD Errors",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "Upgrading and Repairing PCs",
+        "type": "Textbook",
+        "publisher": "Que Publishing"
+      }
+    ]
+  },
+  {
+    "id": "HW011",
+    "category": "Hardware",
+    "symptom": "Monitor displays visual artifacts, strange colors, or screen tearing",
+    "possible_cause": "Overheating, failing Graphics Card (GPU), or unstable VRAM",
+    "diagnostic_question": "Do visual artifacts persist when entering the BIOS settings screen?",
+    "recommended_solution": "Clean GPU fans, revert GPU overclocks, re-seat GPU in PCIe slot, or replace graphics card.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "NVIDIA Support - Display Artifact Identification",
+        "type": "Vendor Documentation",
+        "publisher": "NVIDIA",
+        "url": "https://www.nvidia.com/en-us/support"
+      },
+      {
+        "title": "CompTIA A+ Certification All-in-One Exam Guide",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "HW012",
+    "category": "Hardware",
+    "symptom": "Laptop battery does not hold charge or drops percentage rapidly",
+    "possible_cause": "Degraded lithium-ion cells due to age and high charge cycles",
+    "diagnostic_question": "What is the health status reported in the system OS battery health report?",
+    "recommended_solution": "Replace the internal laptop battery pack with an OEM certified replacement.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Apple Support - About Mac Laptop Batteries",
+        "type": "Vendor Documentation",
+        "publisher": "Apple Inc.",
+        "url": "https://support.apple.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "HW013",
+    "category": "Hardware",
+    "symptom": "Laptop keyboard keys missing, sticking, or not registering keypresses",
+    "possible_cause": "Debris under keycaps, liquid damage, or loose internal ribbon cable",
+    "diagnostic_question": "Does an external USB keyboard function properly when attached?",
+    "recommended_solution": "Clean keyboard with compressed air, re-seat ribbon cable, or replace built-in keyboard assembly.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Dell Support - Keyboard Usage and Troubleshooting Guide",
+        "type": "Vendor Documentation",
+        "publisher": "Dell Technologies",
+        "url": "https://www.dell.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "HW014",
+    "category": "Hardware",
+    "symptom": "Wired Ethernet network port lacks light activity and reports no connection",
+    "possible_cause": "Damaged RJ-45 cable, failed Onboard NIC, or bent port pins",
+    "diagnostic_question": "Are the link LED lights on the Network Interface Card (NIC) illuminated?",
+    "recommended_solution": "Replace Ethernet patch cable, re-install driver, or install a PCIe/USB Ethernet adapter.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Troubleshooting Physical Layer Ethernet",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "HW015",
+    "category": "Hardware",
+    "symptom": "No sound coming from built-in speakers or connected audio jack",
+    "possible_cause": "Faulty 3.5mm audio jack, unseated audio header on motherboard, or dead speakers",
+    "diagnostic_question": "Do headphones output audio correctly when plugged into a USB audio interface?",
+    "recommended_solution": "Verify motherboard HD Audio header is connected; check jack for physical obstruction or damage.",
+    "severity": "Low",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "Realtek Audio Hardware Troubleshooting Guide",
+        "type": "Vendor Documentation",
+        "publisher": "Realtek",
+        "url": "https://www.realtek.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "HW016",
+    "category": "Hardware",
+    "symptom": "Optical drive does not open or read discs",
+    "possible_cause": "Broken ejection drive belt, dirty laser lens, or disconnected SATA cable",
+    "diagnostic_question": "Does the optical drive light blink when attempting to open or load a media disc?",
+    "recommended_solution": "Use manual paperclip force-eject pinhole, clean laser lens with isopropyl alcohol, or swap SATA cable.",
+    "severity": "Low",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "HP Customer Support - Optical Drive Troubleshooting",
+        "type": "Vendor Documentation",
+        "publisher": "HP Inc.",
+        "url": "https://support.hp.com"
+      },
+      {
+        "title": "Upgrading and Repairing PCs",
+        "type": "Textbook",
+        "publisher": "Que Publishing"
+      }
+    ]
+  },
+  {
+    "id": "HW017",
+    "category": "Hardware",
+    "symptom": "Printer prints blank pages continuously",
+    "possible_cause": "Empty or clogged printhead nozzles, or protective tape left on ink cartridge",
+    "diagnostic_question": "Is there protective tape covering the metal contacts/nozzles on the cartridge?",
+    "recommended_solution": "Remove protective tape, execute printhead cleaning cycle via printer utilities, or replace ink cartridge.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Epson Support - Print Head Nozzle Check and Cleaning",
+        "type": "Vendor Documentation",
+        "publisher": "Epson",
+        "url": "https://epson.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "HW018",
+    "category": "Hardware",
+    "symptom": "Laser printer output smudges or rubs off page easily",
+    "possible_cause": "Fuser unit failing to reach required heating temperature",
+    "diagnostic_question": "Is the output paper cool and toner powder un-melted upon exiting the printer?",
+    "recommended_solution": "Replace the fuser assembly inside the laser printer.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Brother Support - Toner Image Smudges or Rubs Off",
+        "type": "Vendor Documentation",
+        "publisher": "Brother Industries",
+        "url": "https://support.brother.com"
+      },
+      {
+        "title": "CompTIA A+ Certification All-in-One Exam Guide",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "HW019",
+    "category": "Hardware",
+    "symptom": "SATA Hard Drive detected in BIOS but missing from Operating System",
+    "possible_cause": "Uninitialized drive or missing drive partition allocation",
+    "diagnostic_question": "Does the drive show as 'Unallocated' within Disk Management or Disk Utility?",
+    "recommended_solution": "Initialize the disk using Disk Management and assign a valid file system partition (NTFS/exFAT).",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Western Digital Support - My Drive is Not Detected in Windows",
+        "type": "Vendor Documentation",
+        "publisher": "Western Digital",
+        "url": "https://support-en.wd.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "HW020",
+    "category": "Hardware",
+    "symptom": "Laptop chassis swelling or bulging around trackpad",
+    "possible_cause": "Swollen Lithium-Polymer (LiPo) battery due to gas accumulation",
+    "diagnostic_question": "Is the trackpad lifting or casing seam separating near the battery location?",
+    "recommended_solution": "Power down device immediately, disconnect charger, and safely remove/dispose of damaged battery.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Dell Support - Swollen Battery Information and Handling",
+        "type": "Vendor Documentation",
+        "publisher": "Dell Technologies",
+        "url": "https://www.dell.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "HW021",
+    "category": "Hardware",
+    "symptom": "Touchscreen monitor fails to respond to finger inputs",
+    "possible_cause": "Disconnected USB digitizer cable or damaged touch layer glass",
+    "diagnostic_question": "Is the digitizer controller USB connection recognized in Device Manager?",
+    "recommended_solution": "Ensure digitizer USB connector is securely attached to motherboard and calibrate screen touch inputs.",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "Microsoft Support - Touchscreen Calibration and Repair",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Certification All-in-One Exam Guide",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "HW022",
+    "category": "Hardware",
+    "symptom": "Computer experiences electrical shock when touching the metallic case",
+    "possible_cause": "Unbonded ground wire or improperly grounded wall power outlet",
+    "diagnostic_question": "Is the wall outlet correctly wired with an active ground pin?",
+    "recommended_solution": "Discontinue use immediately and verify home wiring ground connection using an outlet tester.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Schneider Electric - Grounding and System Protection",
+        "type": "Vendor Documentation",
+        "publisher": "Schneider Electric",
+        "url": "https://www.se.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "HW023",
+    "category": "Hardware",
+    "symptom": "Solid State Drive (SSD) operates at extremely slow read/write speeds",
+    "possible_cause": "Drive running low on spare blocks or connected to SATA II instead of SATA III port",
+    "diagnostic_question": "Is the SSD attached to a SATA 6Gbps (SATA III) port or running near 100% capacity?",
+    "recommended_solution": "Free up SSD storage space, ensure TRIM is enabled, and verify connection to a SATA III/NVMe interface.",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "Samsung Semiconductor - SSD Performance Optimization",
+        "type": "Vendor Documentation",
+        "publisher": "Samsung",
+        "url": "https://semiconductor.samsung.com/consumer-storage/support/"
+      },
+      {
+        "title": "Upgrading and Repairing PCs",
+        "type": "Textbook",
+        "publisher": "Que Publishing"
+      }
+    ]
+  },
+  {
+    "id": "HW024",
+    "category": "Hardware",
+    "symptom": "Computer fan runs at maximum speed continuously upon turning on",
+    "possible_cause": "Disconnected CPU_FAN tachometer sensor wire or faulty motherboard thermal sensor",
+    "diagnostic_question": "Is the fan cable plugged directly into the designated CPU_FAN header on the motherboard?",
+    "recommended_solution": "Verify 4-pin PWM header connection and check fan curves configured inside BIOS/UEFI.",
+    "severity": "Low",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "Corsair Support - Managing Fan Curves and PWM Controls",
+        "type": "Vendor Documentation",
+        "publisher": "Corsair",
+        "url": "https://www.corsair.com/us/en/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "HW025",
+    "category": "Hardware",
+    "symptom": "Expansion card (e.g., Wi-Fi card) not detected by system",
+    "possible_cause": "PCIe slot obstruction, unseated PCIe card, or insufficient PCIe lanes",
+    "diagnostic_question": "Is the card seated flush with the PCIe slot retaining clip locked?",
+    "recommended_solution": "Power down, remove GPU/obstructions, clean contact pins, and reseat PCIe card completely.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "TP-Link Support - PCIe Adapter Installation and Detection",
+        "type": "Vendor Documentation",
+        "publisher": "TP-Link",
+        "url": "https://www.tp-link.com/us/support/"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "HW026",
+    "category": "Hardware",
+    "symptom": "External hard drive repeatedly disconnects and reconnects when touched",
+    "possible_cause": "Loose USB Micro-B or Type-C port connector on the external drive enclosure",
+    "diagnostic_question": "Does moving or wiggling the cable at the connector break the data connection?",
+    "recommended_solution": "Replace the USB cable or transfer internal drive into a new external drive enclosure.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "SanDisk Support - External Drive Connection Issues",
+        "type": "Vendor Documentation",
+        "publisher": "Western Digital",
+        "url": "https://support-en.wd.com"
+      },
+      {
+        "title": "CompTIA A+ Certification All-in-One Exam Guide",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "HW027",
+    "category": "Hardware",
+    "symptom": "KVM switch fails to switch display output between two connected PCs",
+    "possible_cause": "Insufficient bus power to KVM switch or unsupported DisplayPort/HDMI standards",
+    "diagnostic_question": "Is the external power adapter connected to the KVM switch unit?",
+    "recommended_solution": "Attach dedicated external power supply to KVM switch and use short, certified display cables.",
+    "severity": "Low",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "StarTech Support - KVM Switch Troubleshooting",
+        "type": "Vendor Documentation",
+        "publisher": "StarTech.com",
+        "url": "https://www.startech.com/en-us/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "HW028",
+    "category": "Hardware",
+    "symptom": "Power Supply Unit emits a high-pitched whining sound (Coil Whine)",
+    "possible_cause": "Vibrating electromagnetic coils inside PSU under high electrical load",
+    "diagnostic_question": "Does the noise change pitch when the GPU or CPU enters load states?",
+    "recommended_solution": "Enable Frame Rate Limits/VSync to reduce load spikes, or replace PSU if noise exceeds tolerance.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "EVGA Technical Support - Understanding Graphics and PSU Coil Whine",
+        "type": "Vendor Documentation",
+        "publisher": "EVGA",
+        "url": "https://www.evga.com/support"
+      },
+      {
+        "title": "Upgrading and Repairing PCs",
+        "type": "Textbook",
+        "publisher": "Que Publishing"
+      }
+    ]
+  },
+  {
+    "id": "HW029",
+    "category": "Hardware",
+    "symptom": "Uninterrupted Power Supply (UPS) constantly beeps when plugged into wall",
+    "possible_cause": "Internal lead-acid battery is dead or wall outlet polarity is reversed",
+    "diagnostic_question": "How many years has the current UPS battery pack been in operation?",
+    "recommended_solution": "Replace the internal rechargeable battery cartridge (RBC) within the UPS unit.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "APC by Schneider Electric - UPS Status Lights and Beep Codes",
+        "type": "Vendor Documentation",
+        "publisher": "APC",
+        "url": "https://www.apc.com/us/en/support/"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "HW030",
+    "category": "Hardware",
+    "symptom": "Webcam image is entirely black while indicator LED is turned on",
+    "possible_cause": "Physical privacy shutter closed over lens or faulty CMOS image sensor",
+    "diagnostic_question": "Is the physical privacy slider or camera shutter mechanism slid open?",
+    "recommended_solution": "Slide open physical camera shutter, check lens for obstruction, or replace webcam unit.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Logitech Support - Webcam Hardware Diagnostics",
+        "type": "Vendor Documentation",
+        "publisher": "Logitech",
+        "url": "https://support.logi.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  }
+]

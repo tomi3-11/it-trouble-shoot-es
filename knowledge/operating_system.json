@@ -1,0 +1,692 @@
+[
+  {
+    "id": "OS001",
+    "category": "Operating System",
+    "symptom": "Operating system stuck on boot splash screen or spinning loading indicator",
+    "possible_cause": "Corrupted system boot files, faulty update installation, or damaged registry hive",
+    "diagnostic_question": "Does the system successfully boot when launched in Safe Mode?",
+    "recommended_solution": "Boot into Recovery Environment and run Startup Repair or system file check (sfc /scannow).",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Advanced troubleshooting for Windows boot problems",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com/en-us/windows/troubleshoot/advanced-troubleshooting-boot-problems"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "OS002",
+    "category": "Operating System",
+    "symptom": "Kernel Panic error screen upon system boot",
+    "possible_cause": "Incompatible kernel module, corrupted initramfs, or missing root partition mount",
+    "diagnostic_question": "Does selecting an older kernel entry from the GRUB bootloader menu allow the system to boot?",
+    "recommended_solution": "Boot from an older kernel version via GRUB, then regenerate initramfs or remove bad kernel modules.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Red Hat Enterprise Linux - Troubleshooting Kernel Panics",
+        "type": "Vendor Documentation",
+        "publisher": "Red Hat",
+        "url": "https://access.redhat.com/documentation"
+      },
+      {
+        "title": "Linux Kernel Architecture",
+        "type": "Textbook",
+        "publisher": "Apress"
+      }
+    ]
+  },
+  {
+    "id": "OS003",
+    "category": "Operating System",
+    "symptom": "Operating system boots directly into EFI/UEFI Shell instead of OS loader",
+    "possible_cause": "Corrupted EFI System Partition (ESP) or missing NVRAM boot entry",
+    "diagnostic_question": "Is the EFI boot file path visible and executable within the EFI Shell environment?",
+    "recommended_solution": "Rebuild the EFI boot entry using bcdboot on Windows or efibootmgr on Linux via live environment.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "ArchWiki - Unified Extensible Firmware Interface",
+        "type": "Documentation",
+        "publisher": "Arch Linux",
+        "url": "https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "OS004",
+    "category": "Operating System",
+    "symptom": "User login screen repeatedly loops back to login prompt after entering correct password",
+    "possible_cause": "Incorrect file permissions on user home directory or corrupted shell profile initialization script",
+    "diagnostic_question": "Can the user log in successfully using a virtual TTY terminal or alternate account?",
+    "recommended_solution": "Access TTY shell, correct ownership and permissions on ~/.Xauthority or user profile files.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Ubuntu Documentation - LightDM Troubleshooting and Login Loops",
+        "type": "Vendor Documentation",
+        "publisher": "Canonical",
+        "url": "https://help.ubuntu.com"
+      },
+      {
+        "title": "Linux System Administration Handbook",
+        "type": "Textbook",
+        "publisher": "Prentice Hall"
+      }
+    ]
+  },
+  {
+    "id": "OS005",
+    "category": "Operating System",
+    "symptom": "Operating system exhibits severe lag and disk usage sits at constant 100%",
+    "possible_cause": "Corrupted Search Indexing service, Superfetch/SysMain glitch, or background telemetry loop",
+    "diagnostic_question": "Does disabling the SysMain service temporarily return disk activity to normal baseline levels?",
+    "recommended_solution": "Disable SysMain/Superfetch service and rebuild the OS search index.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - High Disk Usage in Windows",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "OS006",
+    "category": "Operating System",
+    "symptom": "Application crashes immediately with 'Access Violation' or 'Segmentation Fault' error",
+    "possible_cause": "Application attempting to access restricted memory space or incompatible DLL version",
+    "diagnostic_question": "Is an error code generated in the Event Viewer or system journal logs at the exact time of crash?",
+    "recommended_solution": "Reinstall application dependencies, repair C++ Redistributable packages, or update the binary.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Event Viewer Application Error Analysis",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "Windows Internals, Part 1",
+        "type": "Textbook",
+        "publisher": "Microsoft Press"
+      }
+    ]
+  },
+  {
+    "id": "OS007",
+    "category": "Operating System",
+    "symptom": "Blue Screen of Death showing DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+    "possible_cause": "Kernel-mode driver attempting to access paged memory at an invalid IRQL level",
+    "diagnostic_question": "Does the minidump file identify a specific .sys driver file as the crash source?",
+    "recommended_solution": "Analyze dump file with WinDbg, roll back or update the flagged hardware driver.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Bug Check 0xD1 DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xd1--driver-irql-not-less-or-equal"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "OS008",
+    "category": "Operating System",
+    "symptom": "Operating system update fails repeatedly with specific error code (e.g., 0x800f081f)",
+    "possible_cause": "Corrupted SoftwareDistribution update cache folder or damaged component store",
+    "diagnostic_question": "Does running the DISM /Online /Cleanup-Image /RestoreHealth command report repairable corruption?",
+    "recommended_solution": "Run DISM and SFC tools, stop Update services, rename SoftwareDistribution folder, and retry update.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Windows Update Resources and Error Fixing",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 2 Guide to Operating Systems and Security",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "OS009",
+    "category": "Operating System",
+    "symptom": "System audio service stops responding and shows red 'X' over volume icon",
+    "possible_cause": "Terminated Windows Audio service dependencies or crashing audio endpoint builder",
+    "diagnostic_question": "Is the 'Windows Audio' service set to Automatic and running in Services.msc?",
+    "recommended_solution": "Restart Windows Audio and Windows Audio Endpoint Builder services in system manager.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Fix Sound or Audio Problems in Windows",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "OS010",
+    "category": "Operating System",
+    "symptom": "System files or desktop icons become unresponsive and desktop continuously refreshes",
+    "possible_cause": "Corrupted shell extension context menu handler or crashing File Explorer process",
+    "diagnostic_question": "Does the crash loop cease if third-party shell extensions are disabled via ShellExView?",
+    "recommended_solution": "Disable third-party context menu extensions and restart the File Explorer process.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - File Explorer crashes or stops responding",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "Windows Internals, Part 1",
+        "type": "Textbook",
+        "publisher": "Microsoft Press"
+      }
+    ]
+  },
+  {
+    "id": "OS011",
+    "category": "Operating System",
+    "symptom": "Operating system shows 'Operating system activated with a volume service' notification expiration",
+    "possible_cause": "KMS host unreachable, expired license token, or changed product key architecture",
+    "diagnostic_question": "Is the device connected to the organization's corporate network or VPN to reach the KMS server?",
+    "recommended_solution": "Connect to corporate network or execute 'slmgr.vbs /ato' in elevated Command Prompt.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Troubleshooting Volume Activation",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/troubleshoot-volume-activation"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "OS012",
+    "category": "Operating System",
+    "symptom": "macOS displays spinning rainbow wheel (Beachball) indefinitely when executing actions",
+    "possible_cause": "Unresponsive main thread process, memory exhaustion, or corrupted application state",
+    "diagnostic_question": "Does Force Quit (Option-Command-Escape) identify an application as 'Not Responding'?",
+    "recommended_solution": "Force quit the hung application or use Activity Monitor to terminate the hanging PID.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Apple Support - If an app freezes or quits unexpectedly on Mac",
+        "type": "Vendor Documentation",
+        "publisher": "Apple Inc.",
+        "url": "https://support.apple.com"
+      },
+      {
+        "title": "macOS Support Essentials",
+        "type": "Textbook",
+        "publisher": "Peachpit Press"
+      }
+    ]
+  },
+  {
+    "id": "OS013",
+    "category": "Operating System",
+    "symptom": "Linux system displays 'No space left on device' despite available disk space according to df -h",
+    "possible_cause": "Inode table exhaustion on the file system",
+    "diagnostic_question": "Does running 'df -i' display 100% usage on any mounted file system partition?",
+    "recommended_solution": "Locate and delete directories containing millions of tiny files to free up file system inodes.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Red Hat Enterprise Linux - Understanding File System Inodes",
+        "type": "Vendor Documentation",
+        "publisher": "Red Hat",
+        "url": "https://access.redhat.com"
+      },
+      {
+        "title": "UNIX and Linux System Administration Handbook",
+        "type": "Textbook",
+        "publisher": "Addison-Wesley"
+      }
+    ]
+  },
+  {
+    "id": "OS014",
+    "category": "Operating System",
+    "symptom": "Windows Task Manager shows high RAM consumption by 'Compressed Memory' or 'System'",
+    "possible_cause": "Heavy memory paging under low available RAM conditions, or memory leak in a kernel driver",
+    "diagnostic_question": "Does RAM usage remain critical after closing all open user applications?",
+    "recommended_solution": "Use PoolMon to identify non-paged pool memory leaks caused by third-party device drivers.",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Memory Pool Leak Troubleshooting",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "Windows Internals, Part 2",
+        "type": "Textbook",
+        "publisher": "Microsoft Press"
+      }
+    ]
+  },
+  {
+    "id": "OS015",
+    "category": "Operating System",
+    "symptom": "System security alert reports 'Group Policy failed to process'",
+    "possible_cause": "Corrupted Group Policy local cache or Active Directory domain controller sync loss",
+    "diagnostic_question": "Does running 'gpupdate /force' in command line return error codes?",
+    "recommended_solution": "Delete contents of GroupPolicy folder in System32 and force group policy update.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Troubleshooting Group Policy Processing",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/troubleshoot-group-policy"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "OS016",
+    "category": "Operating System",
+    "symptom": "Cannot modify or delete a file, OS reports 'File in use by another program'",
+    "possible_cause": "Active file handle retained by a background system process or orphan thread",
+    "diagnostic_question": "Does Process Explorer or Resource Monitor identify the process holding open the file handle?",
+    "recommended_solution": "Identify and close the matching process handle via Resource Monitor or Command Prompt.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Sysinternals - Process Explorer Documentation",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "OS017",
+    "category": "Operating System",
+    "symptom": "Linux system prompts for password on boot and drops into Emergency Mode",
+    "possible_cause": "Corrupted file system or missing entry in /etc/fstab file during mount process",
+    "diagnostic_question": "Does journalctl -xe point to a failed mount operation for a specific UUID partition?",
+    "recommended_solution": "Run fsck manually on the affected drive partition or edit /etc/fstab to comment out missing drives.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Debian Administrator's Handbook - System Boot and fstab",
+        "type": "Documentation",
+        "publisher": "Debian Project",
+        "url": "https://debian-handbook.info"
+      },
+      {
+        "title": "Linux Administration: A Beginner's Guide",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "OS018",
+    "category": "Operating System",
+    "symptom": "Operating system hangs or stutters every few seconds (DPC Latency Spikes)",
+    "possible_cause": "Misbehaving network or graphics device driver performing excessive Deferred Procedure Calls",
+    "diagnostic_question": "Does LatencyMon identify a specific driver (e.g., ndis.sys) causing high execution times?",
+    "recommended_solution": "Update, roll back, or reinstall the offending driver flagged by LatencyMon.",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Analyzing DPC Latency in Windows",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "Windows Internals, Part 1",
+        "type": "Textbook",
+        "publisher": "Microsoft Press"
+      }
+    ]
+  },
+  {
+    "id": "OS019",
+    "category": "Operating System",
+    "symptom": "User profile loads as a 'Temporary Profile' upon login",
+    "possible_cause": "Corrupted registry keys in NTUSER.DAT or ProfileList subkeys",
+    "diagnostic_question": "Is a key ending with '.bak' present under ProfileList in the Windows Registry?",
+    "recommended_solution": "Rename registry profile keys under ProfileList path to restore original SID association.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Corrupted User Profile Fix in Windows",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "OS020",
+    "category": "Operating System",
+    "symptom": "macOS fails to boot and displays folder icon with a flashing question mark",
+    "possible_cause": "System cannot locate a valid macOS startup disk or system folder",
+    "diagnostic_question": "Is the internal storage volume visible inside macOS Recovery Disk Utility?",
+    "recommended_solution": "Boot into macOS Recovery (Cmd+R), select startup disk, or repair volume with Disk Utility.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Apple Support - If your Mac boots to a question mark",
+        "type": "Vendor Documentation",
+        "publisher": "Apple Inc.",
+        "url": "https://support.apple.com/en-us/HT204156"
+      },
+      {
+        "title": "macOS Support Essentials",
+        "type": "Textbook",
+        "publisher": "Peachpit Press"
+      }
+    ]
+  },
+  {
+    "id": "OS021",
+    "category": "Operating System",
+    "symptom": "Operating system clock desynchronizes completely from local time after reboot",
+    "possible_cause": "Windows/Linux dual-boot RTC time conflict (UTC vs Local Time) or stopped W32Time service",
+    "diagnostic_question": "Does the machine dual-boot another OS that writes time in UTC to hardware clock?",
+    "recommended_solution": "Configure OS registry to treat Real-Time Clock as UTC or enable NTP network time sync service.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Time Service Technical Reference",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "UNIX and Linux System Administration Handbook",
+        "type": "Textbook",
+        "publisher": "Addison-Wesley"
+      }
+    ]
+  },
+  {
+    "id": "OS022",
+    "category": "Operating System",
+    "symptom": "Linux system becomes unresponsive due to Out-Of-Memory (OOM) Killer execution",
+    "possible_cause": "System physical memory and swap allocation fully exhausted by rogue application",
+    "diagnostic_question": "Does dmesg log contain entries showing 'Out of memory: Kill process'?",
+    "recommended_solution": "Increase swap space, optimize application memory footprint, or adjust oom_score_adj parameters.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Kernel.org Documentation - Linux Memory Management and OOM",
+        "type": "Documentation",
+        "publisher": "Linux Kernel Organization",
+        "url": "https://www.kernel.org/doc/html/latest/"
+      },
+      {
+        "title": "Understanding the Linux Kernel",
+        "type": "Textbook",
+        "publisher": "O'Reilly Media"
+      }
+    ]
+  },
+  {
+    "id": "OS023",
+    "category": "Operating System",
+    "symptom": "Windows Defender or Security Center service fails to start with Error 0x80070422",
+    "possible_cause": "Security services disabled in registry or modified by malware infection",
+    "diagnostic_question": "Are the security services disabled in services.msc and grayed out from modification?",
+    "recommended_solution": "Restore default startup types for security services via Command Prompt or Registry and run offline malware scan.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Troubleshooting Windows Defender Antivirus",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "OS024",
+    "category": "Operating System",
+    "symptom": "Operating system unable to map network drive, returning error 'Path not found'",
+    "possible_cause": "Disabled SMB1/SMB2 protocol versions, incorrect network profile, or credentials mismatch",
+    "diagnostic_question": "Can the target host IP address be pinged successfully from command prompt?",
+    "recommended_solution": "Enable required SMB protocol features, verify network sharing credentials in Credential Manager.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Troubleshoot SMB File Sharing",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/troubleshoot-smb"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "OS025",
+    "category": "Operating System",
+    "symptom": "Applications render with tiny text or blurred UI on High-DPI display",
+    "possible_cause": "Incompatible High-DPI scaling configuration within legacy Win32 executable",
+    "diagnostic_question": "Does overriding the high DPI scaling behavior in file properties fix the blurriness?",
+    "recommended_solution": "Right-click executable, select Compatibility > Change high DPI settings > Override high DPI scaling.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - High DPI Desktop Application Development",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "OS026",
+    "category": "Operating System",
+    "symptom": "System fails to enter Sleep or Hibernation state",
+    "possible_cause": "Active power request from a background application, driver, or network request",
+    "diagnostic_question": "Does running 'powercfg /requests' display blocking process or driver entries?",
+    "recommended_solution": "Identify and override blocking drivers/processes using 'powercfg -requestsoverride' commands.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Powercfg Command-Line Options",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options"
+      },
+      {
+        "title": "CompTIA A+ Core 2 Guide to Operating Systems and Security",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "OS027",
+    "category": "Operating System",
+    "symptom": "Windows Sandbox or Hyper-V virtual machine fails to launch",
+    "possible_cause": "Hardware virtualization (Intel VT-x / AMD-V) disabled in system BIOS/UEFI settings",
+    "diagnostic_question": "Is Virtualization listed as 'Enabled' on the Performance tab in Task Manager?",
+    "recommended_solution": "Enter system BIOS/UEFI, locate CPU settings, and enable VT-x or AMD-V technology.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Hyper-V System Requirements and Setup",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "OS028",
+    "category": "Operating System",
+    "symptom": "Linux system binary execution fails with 'Permission denied' despite root access",
+    "possible_cause": "File partition mounted with 'noexec' flag, or file lacks executable (+x) bit permissions",
+    "diagnostic_question": "Is the target filesystem mounted with the 'noexec' flag in /etc/fstab or mount command?",
+    "recommended_solution": "Grant execute permissions via 'chmod +x' or remount filesystem removing the 'noexec' flag.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Red Hat Enterprise Linux - File Permissions and Mount Options",
+        "type": "Vendor Documentation",
+        "publisher": "Red Hat",
+        "url": "https://access.redhat.com"
+      },
+      {
+        "title": "UNIX and Linux System Administration Handbook",
+        "type": "Textbook",
+        "publisher": "Addison-Wesley"
+      }
+    ]
+  },
+  {
+    "id": "OS029",
+    "category": "Operating System",
+    "symptom": "Operating system prompts for BitLocker recovery key on every boot",
+    "possible_cause": "TPM state reset, modified boot order, or altered Secure Boot configuration",
+    "diagnostic_question": "Was a hardware change or firmware/BIOS update performed recently?",
+    "recommended_solution": "Enter correct recovery key, suspend BitLocker protection once booted, and resume to re-bind TPM.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - BitLocker Recovery Guide",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/bitlocker-recovery-guide"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "OS030",
+    "category": "Operating System",
+    "symptom": "Print Spooler service crashes continuously when trying to print",
+    "possible_cause": "Corrupted printer driver or stuck spool job files in System32 PRINTERS directory",
+    "diagnostic_question": "Does clearing files inside C:\\Windows\\System32\\spool\\PRINTERS stop the service crashes?",
+    "recommended_solution": "Stop Print Spooler service, purge stuck files from the spool directory, and restart service.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Fix printer connection and printing problems",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  }
+]

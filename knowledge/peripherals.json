@@ -1,0 +1,692 @@
+[
+  {
+    "id": "PR001",
+    "category": "Peripherals",
+    "symptom": "USB optical mouse cursor stutters or jumps erratically across screen",
+    "possible_cause": "Dirty optical sensor lens, reflective desktop surface, or insufficient USB bus polling power",
+    "diagnostic_question": "Does the cursor tracking stabilize when using a non-reflective, dark mousepad?",
+    "recommended_solution": "Clean the optical sensor lens with compressed air/microfiber cloth and use an opaque, non-reflective mousepad.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Logitech Support - Mouse Pointer and Cursor Tracking Issues",
+        "type": "Vendor Documentation",
+        "publisher": "Logitech",
+        "url": "https://support.logi.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR002",
+    "category": "Peripherals",
+    "symptom": "Wireless mouse or keyboard lags, drops keystrokes, or acts intermittently",
+    "possible_cause": "Radio frequency (RF) 2.4 GHz interference from nearby USB 3.0 ports or low battery charge",
+    "diagnostic_question": "Does moving the 2.4 GHz USB receiver closer to the device via an extension cable eliminate the latency?",
+    "recommended_solution": "Replace device batteries and move the USB wireless dongle away from active USB 3.0 ports using an extension cable.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Intel White Paper - USB 3.0 Radio Frequency Interference Impact on 2.4 GHz Wireless Devices",
+        "type": "Documentation",
+        "publisher": "Intel",
+        "url": "https://www.intel.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR003",
+    "category": "Peripherals",
+    "symptom": "External USB microphone records low audio volume or excessive background static",
+    "possible_cause": "Incorrect gain staging in OS audio settings or USB bus electrical noise interference",
+    "diagnostic_question": "Is the input gain set appropriately in sound control settings, and is AGC (Auto Gain Control) disabled?",
+    "recommended_solution": "Adjust input recording levels in OS settings, disable software auto-gain, and connect to a powered USB hub.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Blue Microphones Support - Troubleshooting USB Microphone Audio Noise and Low Gain",
+        "type": "Vendor Documentation",
+        "publisher": "Logitech / Blue",
+        "url": "https://support.logi.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "PR004",
+    "category": "Peripherals",
+    "symptom": "USB barcode scanner fails to transmit scanned data to computer text fields",
+    "possible_cause": "Scanner set to incorrect interface mode (USB COM/Serial instead of USB HID Keyboard Emulation)",
+    "diagnostic_question": "Does the scanner emit a success beep when scanning, but output no text into Notepad?",
+    "recommended_solution": "Scan the 'USB HID Keyboard Emulation' configuration barcode from the manufacturer manual.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Honeywell Scanning & Mobility - Setting Barcode Scanners to USB Keyboard Mode",
+        "type": "Vendor Documentation",
+        "publisher": "Honeywell",
+        "url": "https://sps.honeywell.com/us/en/support"
+      },
+      {
+        "title": "CompTIA A+ Certification All-in-One Exam Guide",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "PR005",
+    "category": "Peripherals",
+    "symptom": "External USB hard drive repeatedly spins up and shuts down with a clicking sound",
+    "possible_cause": "Insufficient power supplied by the host computer's USB port",
+    "diagnostic_question": "Does the external drive function normally when connected using a Y-cable or a powered USB hub?",
+    "recommended_solution": "Connect the drive directly to a high-power USB port (USB 3.0+), a powered USB hub, or use a USB Y-cable.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Seagate Support - Power Requirements for External Portable Drives",
+        "type": "Vendor Documentation",
+        "publisher": "Seagate",
+        "url": "https://www.seagate.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR006",
+    "category": "Peripherals",
+    "symptom": "Drawing tablet display/stylus exhibits cursor offset and pressure sensitivity failure",
+    "possible_cause": "Outdated digitizer driver or conflict with OS native Windows Ink settings",
+    "diagnostic_question": "Does disabling 'Use Windows Ink' in the digitizer control panel restore proper pressure mapping?",
+    "recommended_solution": "Reinstall latest OEM tablet drivers, recalibrate screen alignment, and adjust Windows Ink toggle.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Wacom Support - Troubleshooting Pressure Sensitivity and Driver Errors",
+        "type": "Vendor Documentation",
+        "publisher": "Wacom",
+        "url": "https://www.wacom.com/en-us/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "PR007",
+    "category": "Peripherals",
+    "symptom": "Document flatbed scanner yields vertical lines running across scanned images",
+    "possible_cause": "Dust, smudge, or adhesive residue on the scanner calibration glass strip",
+    "diagnostic_question": "Is there visible debris or dirt on the narrow calibration glass window next to the main platen?",
+    "recommended_solution": "Clean the calibration glass strip thoroughly using isopropyl alcohol and a lint-free cloth.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Fujitsu / Ricoh Scansnap Support - Clearing Vertical Lines on Scans",
+        "type": "Vendor Documentation",
+        "publisher": "Ricoh Imaging",
+        "url": "https://pfu-us.ricoh.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR008",
+    "category": "Peripherals",
+    "symptom": "Bluetooth peripheral repeatedly disconnects and requires unpairing to reconnect",
+    "possible_cause": "Corrupted Bluetooth device pairing cache or aggressive aggressive power saving mode on host adapter",
+    "diagnostic_question": "Is the 'Allow the computer to turn off this device to save power' setting checked in Device Manager?",
+    "recommended_solution": "Uncheck USB/Bluetooth power management sleep options in Device Manager and re-pair the device.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Fix Bluetooth problems in Windows",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR009",
+    "category": "Peripherals",
+    "symptom": "USB web camera video feeds flicker or display horizontal lines under indoor lighting",
+    "possible_cause": "Power line frequency mismatch between camera shutter speed (50 Hz vs 60 Hz) and room light bulbs",
+    "diagnostic_question": "Is the camera software set to the anti-flicker frequency matching the regional power grid (60Hz N. America / 50Hz EU)?",
+    "recommended_solution": "Adjust anti-flicker / power-line frequency settings in the webcam control application to 50Hz or 60Hz.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Logitech Support - Resolving Camera Video Flickering and Light Interference",
+        "type": "Vendor Documentation",
+        "publisher": "Logitech",
+        "url": "https://support.logi.com"
+      },
+      {
+        "title": "CompTIA A+ Certification All-in-One Exam Guide",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "PR010",
+    "category": "Peripherals",
+    "symptom": "USB-C multi-port docking station video outputs fail while USB data ports function",
+    "possible_cause": "Host USB-C port lacks support for DisplayPort Alternate Mode (DP Alt Mode)",
+    "diagnostic_question": "Does the host computer's USB-C port display a DisplayPort (DP) or Thunderbolt logo beside it?",
+    "recommended_solution": "Connect docking station to a dedicated USB-C port that supports DP Alt Mode or Thunderbolt.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Dell Support - Guide to USB-C and DisplayPort Alternate Mode Compatibility",
+        "type": "Vendor Documentation",
+        "publisher": "Dell Technologies",
+        "url": "https://www.dell.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR011",
+    "category": "Peripherals",
+    "symptom": "External monitor connected via HDMI shows distorted colors or pink tint",
+    "possible_cause": "Damaged HDMI cable, bent connector pins, or incorrect RGB color format output",
+    "diagnostic_question": "Does swapping the HDMI cable or changing the color output setting to YCbCr eliminate the tint?",
+    "recommended_solution": "Replace HDMI cable and configure GPU driver software to correct RGB full/limited color space settings.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "NVIDIA Support - Display Color Format and Cable Troubleshooting",
+        "type": "Vendor Documentation",
+        "publisher": "NVIDIA",
+        "url": "https://www.nvidia.com/en-us/support"
+      },
+      {
+        "title": "Upgrading and Repairing PCs",
+        "type": "Textbook",
+        "publisher": "Que Publishing"
+      }
+    ]
+  },
+  {
+    "id": "PR012",
+    "category": "Peripherals",
+    "symptom": "Thermal label printer outputs completely blank white labels",
+    "possible_cause": "Direct thermal labels inserted backwards or ribbon installed incorrectly in thermal transfer mode",
+    "diagnostic_question": "Does scratching the label surface with a fingernail leave a dark line (verifying direct thermal paper)?",
+    "recommended_solution": "Verify paper orientation so the heat-sensitive side faces the printhead; ensure correct thermal media mode.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Zebra Technologies Support - Direct Thermal vs Thermal Transfer Printing Diagnostics",
+        "type": "Vendor Documentation",
+        "publisher": "Zebra Technologies",
+        "url": "https://www.zebra.com/us/en/support-downloads.html"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR013",
+    "category": "Peripherals",
+    "symptom": "Virtual Reality (VR) headset displays black screen while headset tracking LED is lit",
+    "possible_cause": "DisplayPort/HDMI tether cable loose at headset connection point or HDCP handshake failure",
+    "diagnostic_question": "Is the cable connector securely clicked into the internal headset port housing?",
+    "recommended_solution": "Reseat tether cable at both PC GPU end and headset internal connector; update graphics card drivers.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Meta Quest / HTC Vive Support - PC VR DisplayPort Cable Connections",
+        "type": "Vendor Documentation",
+        "publisher": "HTC / Meta",
+        "url": "https://www.vive.com/us/support/"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "PR014",
+    "category": "Peripherals",
+    "symptom": "Smart card reader fails to authenticate user credentials in web browser",
+    "possible_cause": "Missing Smart Card Minidriver or stopped PC/SC (Smart Card) operating system service",
+    "diagnostic_question": "Is the 'Smart Card' service (Scardsvr) running in the Windows Services console?",
+    "recommended_solution": "Start and set the Smart Card service to Automatic, and install manufacturer-specific card minidriver.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Smart Card Architecture and Service Troubleshooting",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "PR015",
+    "category": "Peripherals",
+    "symptom": "Mechanical keyboard registers multiple keypresses on a single strike (Key Chatter)",
+    "possible_cause": "Dust, oxidation, or degraded metallic contacts inside the mechanical switch stem",
+    "diagnostic_question": "Does blowing compressed air or dropping contact cleaner into the depressed switch resolve chatter?",
+    "recommended_solution": "Clean mechanical switch housing with electrical contact cleaner, or replace hot-swappable key switch.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Corsair Support - Fixing Key Chatter on Mechanical Keyboards",
+        "type": "Vendor Documentation",
+        "publisher": "Corsair",
+        "url": "https://www.corsair.com/us/en/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR016",
+    "category": "Peripherals",
+    "symptom": "Biometric USB fingerprint reader fails to recognize enrolled fingerprints",
+    "possible_cause": "Dirty scanner glass element or corrupted Windows Hello biometric database",
+    "diagnostic_question": "Does clearing the scanner with isopropyl alcohol or re-enrolling fingers fix the detection?",
+    "recommended_solution": "Clean reader surface, reset Windows Hello biometric data, and register fingerprints again.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Troubleshoot problems with Windows Hello",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "PR017",
+    "category": "Peripherals",
+    "symptom": "USB DAC / Audio Interface produces popping and crackling noises during playback",
+    "possible_cause": "Audio buffer size set too low in DAW/driver settings or USB latency spikes",
+    "diagnostic_question": "Does increasing the audio buffer size (e.g., from 128 to 256/512 samples) stop the audio pops?",
+    "recommended_solution": "Increase buffer size in device control panel and install dedicated manufacturer ASIO drivers.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Focusrite Support - Troubleshooting Audio Clicks and Pops on Windows",
+        "type": "Vendor Documentation",
+        "publisher": "Focusrite",
+        "url": "https://support.focusrite.com"
+      },
+      {
+        "title": "CompTIA A+ Certification All-in-One Exam Guide",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "PR018",
+    "category": "Peripherals",
+    "symptom": "Receipt printer connected via USB repeatedly cuts paper mid-transaction",
+    "possible_cause": "Incorrect auto-cutter commands set in printer driver preferences or damaged cutting blade",
+    "diagnostic_question": "Does printing a native self-test diagnostic print cut paper cleanly at the end?",
+    "recommended_solution": "Adjust POS software driver properties to set page boundaries and 'Cut at end of document' rules.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Epson POS Support - TM-T88 Printer Auto-Cutter Setup",
+        "type": "Vendor Documentation",
+        "publisher": "Epson",
+        "url": "https://epson.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR019",
+    "category": "Peripherals",
+    "symptom": "External KVM switch connected USB keyboard and mouse stop responding after switching ports",
+    "possible_cause": "Lack of USB emulation on KVM port causing OS to drop device enumeration",
+    "diagnostic_question": "Does unplugging and reconnecting the KVM USB cable to the PC restore input control?",
+    "recommended_solution": "Enable USB pass-through/emulation on the KVM or connect to designated keyboard/mouse USB ports.",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "Tripp Lite Support - Troubleshooting KVM Switch Keyboard and Mouse Enumeration",
+        "type": "Vendor Documentation",
+        "publisher": "Eaton / Tripp Lite",
+        "url": "https://tripplite.eaton.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "PR020",
+    "category": "Peripherals",
+    "symptom": "USB game controller analog stick exhibits drift without physical touch",
+    "possible_cause": "Dirty or worn-out potentiometer contacts inside analog thumbstick assembly",
+    "diagnostic_question": "Does recalibrating the controller axis via Windows Game Controllers (joy.cpl) clear the drift?",
+    "recommended_solution": "Recalibrate controller deadzones in OS/game settings, or clean potentiometer with contact cleaner.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Calibrate Your Xbox Wireless Controller in Windows",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.xbox.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR021",
+    "category": "Peripherals",
+    "symptom": "Uninterruptible Power Supply (UPS) USB management interface not detected by OS",
+    "possible_cause": "Proprietary USB RJ45-to-USB cable required instead of standard USB data cable",
+    "diagnostic_question": "Are you using the specialized signaling cable supplied by the UPS vendor?",
+    "recommended_solution": "Replace standard USB cable with the original manufacturer RJ45-to-USB signaling cable.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "APC Support - PowerChute USB Communication and Cable Requirements",
+        "type": "Vendor Documentation",
+        "publisher": "APC by Schneider Electric",
+        "url": "https://www.apc.com/us/en/support/"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR022",
+    "category": "Peripherals",
+    "symptom": "Portable USB flash drive appears as Read-Only and cannot be written to",
+    "possible_cause": "Flash controller triggered write-protection lock due to reaching end-of-life bad block threshold",
+    "diagnostic_question": "Does diskpart fail to clear attributes using the 'attributes disk clear readonly' command?",
+    "recommended_solution": "Back up drive contents immediately and replace the flash drive (controller protection lock is permanent).",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "SanDisk Support - Write Protection Errors on USB Flash Drives",
+        "type": "Vendor Documentation",
+        "publisher": "Western Digital",
+        "url": "https://support-en.wd.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "PR023",
+    "category": "Peripherals",
+    "symptom": "Computer speakers emit a steady 60Hz humming or buzzing sound",
+    "possible_cause": "Ground loop created between audio source and powered speaker AC connections",
+    "diagnostic_question": "Does installing a Ground Loop Noise Isolator on the 3.5mm audio line eliminate the hum?",
+    "recommended_solution": "Install an inline 3.5mm ground loop noise isolator or plug all audio gear into the same outlet strip.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Bose Support - Identifying and Resolving Audio Ground Loops",
+        "type": "Vendor Documentation",
+        "publisher": "Bose",
+        "url": "https://www.bose.com/en_us/support.html"
+      },
+      {
+        "title": "Upgrading and Repairing PCs",
+        "type": "Textbook",
+        "publisher": "Que Publishing"
+      }
+    ]
+  },
+  {
+    "id": "PR024",
+    "category": "Peripherals",
+    "symptom": "Internal SD card reader fails to detect high-capacity SDXC cards",
+    "possible_cause": "Outdated SD host controller driver lacking exFAT file system or SDXC support",
+    "diagnostic_question": "Does an external USB 3.0 card reader read the same SDXC card without error?",
+    "recommended_solution": "Update the host PCI-e/USB SD card reader driver via motherboard vendor support site.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Realtek Support - Card Reader Driver Updates and SDXC Support",
+        "type": "Vendor Documentation",
+        "publisher": "Realtek",
+        "url": "https://www.realtek.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR025",
+    "category": "Peripherals",
+    "symptom": "Interactive whiteboard fails to track touch pointer across display surface",
+    "possible_cause": "Dirty optical sensors along screen bezel or lost touch orientation calibration",
+    "diagnostic_question": "Does running the alignment/calibration utility restore touch tracking accuracy?",
+    "recommended_solution": "Clean frame bezels with microfiber cloth and execute hardware coordinate calibration utility.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "SMART Technologies Support - Troubleshooting Touch Calibration and Sensors",
+        "type": "Vendor Documentation",
+        "publisher": "SMART Technologies",
+        "url": "https://support.smarttech.com"
+      },
+      {
+        "title": "CompTIA A+ Certification All-in-One Exam Guide",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "PR026",
+    "category": "Peripherals",
+    "symptom": "USB Security Dongle (Hardware Key) unlit and software reports 'License Key Not Found'",
+    "possible_cause": "Missing USB dongle runtime driver or port blocked by endpoint protection software",
+    "diagnostic_question": "Is the Sentinel/HASP driver service running in Task Manager?",
+    "recommended_solution": "Install updated HASP/Sentinel driver runtime and whitelist hardware key in endpoint software.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Thales Sentinel Support - HASP Dongle Runtime Drivers",
+        "type": "Vendor Documentation",
+        "publisher": "Thales Group",
+        "url": "https://cpc.sentinel.thales.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "PR027",
+    "category": "Peripherals",
+    "symptom": "External USB capture card renders black screen in recording software",
+    "possible_cause": "HDCP content protection enabled on source input device (e.g., game console)",
+    "diagnostic_question": "Is HDCP protection turned on inside the settings menu of the source console?",
+    "recommended_solution": "Disable HDCP in source console settings or route through an HDCP-compliant signal splitter.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Elgato Support - HDCP Protection and Black Screen Troubleshooting",
+        "type": "Vendor Documentation",
+        "publisher": "Corsair / Elgato",
+        "url": "https://help.elgato.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "PR028",
+    "category": "Peripherals",
+    "symptom": "USB numeric keypad inputs navigation actions (arrows) instead of numbers",
+    "possible_cause": "Num Lock state disabled on external keypad or host system",
+    "diagnostic_question": "Does pressing the Num Lock key light up the status LED on the keypad?",
+    "recommended_solution": "Press the Num Lock key on the peripheral to switch keypad mode to numeric entry.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Lenovo Support - Keyboard Numeric Keypad Functions",
+        "type": "Vendor Documentation",
+        "publisher": "Lenovo",
+        "url": "https://support.lenovo.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PR029",
+    "category": "Peripherals",
+    "symptom": "Overhead document camera outputs blurry image when zooming in",
+    "possible_cause": "Auto-focus locked or dirty camera lens element",
+    "diagnostic_question": "Does triggering the physical 'Focus' or 'Auto-Focus' button on the camera head sharpen the image?",
+    "recommended_solution": "Clean lens element gently and press the manual auto-focus trigger button on the device.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "IPEVO Support - Document Camera Focus Troubleshooting",
+        "type": "Vendor Documentation",
+        "publisher": "IPEVO",
+        "url": "https://www.ipevo.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "PR030",
+    "category": "Peripherals",
+    "symptom": "External USB DVD/Blu-ray burner fails during burning process with 'Buffer Underrun' error",
+    "possible_cause": "Data transfer speed bottleneck on USB bus or background system load interrupting data stream",
+    "diagnostic_question": "Does lowering the write speed setting in burning software prevent underrun errors?",
+    "recommended_solution": "Enable Buffer Underrun Protection in software, reduce burning write speed, and disconnect other USB devices.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Nero Support - Fixing Buffer Underrun Errors During Disc Burning",
+        "type": "Vendor Documentation",
+        "publisher": "Nero AG",
+        "url": "https://www.nero.com/support"
+      },
+      {
+        "title": "Upgrading and Repairing PCs",
+        "type": "Textbook",
+        "publisher": "Que Publishing"
+      }
+    ]
+  }
+]

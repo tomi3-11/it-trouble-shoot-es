@@ -1,0 +1,694 @@
+[
+  {
+    "id": "PF001",
+    "category": "Performance",
+    "symptom": "Computer experiences severe stuttering and slow responsiveness due to 100% CPU utilization",
+    "possible_cause": "Rogue process executing an infinite loop, malware infection, or failing system background task",
+    "diagnostic_question": "Does Task Manager or htop identify a single process consuming over 90% of total CPU resources?",
+    "recommended_solution": "Identify and terminate the high-usage process, update or reinstall the affected software, and run a full malware scan.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - High CPU usage troubleshooting",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PF002",
+    "category": "Performance",
+    "symptom": "System performance gradually degrades over time until restarted (Memory Leak)",
+    "possible_cause": "Application or driver failing to release allocated RAM memory back to the operating system pool",
+    "diagnostic_question": "Does physical memory usage steadily increase over extended uptime even when idle?",
+    "recommended_solution": "Identify the leaking application using RAMMap or Task Manager, install software updates, or schedule routine process restarts.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Sysinternals - RAMMap Documentation",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/rammap"
+      },
+      {
+        "title": "Windows Internals, Part 2",
+        "type": "Textbook",
+        "publisher": "Microsoft Press"
+      }
+    ]
+  },
+  {
+    "id": "PF003",
+    "category": "Performance",
+    "symptom": "Processor clock speed locks at base or sub-1GHz frequency under heavy workload",
+    "possible_cause": "CPU thermal throttling, triggered PROCHOT flag, or broken power plan profile",
+    "diagnostic_question": "Are core temperatures reaching critical limits (90°C+) or is PROCHOT active in diagnostic tools?",
+    "recommended_solution": "Clean CPU cooler heatsink, reapply thermal paste, or reset power management options to Balanced/High Performance.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Intel Support - Troubleshooting Processor Frequency and Throttling Issues",
+        "type": "Vendor Documentation",
+        "publisher": "Intel",
+        "url": "https://www.intel.com/content/www/us/en/support.html"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "PF004",
+    "category": "Performance",
+    "symptom": "Application boot times and file open operations take excessively long",
+    "possible_cause": "High file system fragmentation on mechanical hard drive or degraded SSD TRIM operations",
+    "diagnostic_question": "Is the storage medium a traditional HDD with high fragmentation or an SSD lacking active TRIM?",
+    "recommended_solution": "Run disk defragmentation on HDDs or execute re-trim optimization on SSDs via OS drive optimizer.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Defragment your Windows PC",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PF005",
+    "category": "Performance",
+    "symptom": "3D games and graphics applications exhibit severe frame rate drops (Low FPS)",
+    "possible_cause": "Outdated GPU drivers, active integrated GPU instead of discrete GPU, or excessive VRAM usage",
+    "diagnostic_question": "Is the application configured to run on the high-performance discrete graphics processing unit?",
+    "recommended_solution": "Update GPU display drivers, set high-performance GPU preference in graphics settings, and lower render resolutions.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "NVIDIA Support - Optimizing Graphics Performance and Driver Setup",
+        "type": "Vendor Documentation",
+        "publisher": "NVIDIA",
+        "url": "https://www.nvidia.com/en-us/support"
+      },
+      {
+        "title": "CompTIA A+ Certification All-in-One Exam Guide",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "PF006",
+    "category": "Performance",
+    "symptom": "System freezes for several seconds whenever switching between open applications",
+    "possible_cause": "Excessive disk thrashing caused by low physical RAM forcing heavy Virtual Memory pagefile usage",
+    "diagnostic_question": "Is available physical RAM fully committed, forcing pagefile usage on disk?",
+    "recommended_solution": "Close background applications, increase pagefile size, or install additional physical RAM modules.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Paging File Overview and Performance Impact",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "Windows Internals, Part 1",
+        "type": "Textbook",
+        "publisher": "Microsoft Press"
+      }
+    ]
+  },
+  {
+    "id": "PF007",
+    "category": "Performance",
+    "symptom": "Computer takes several minutes to reach operational desktop after logging in",
+    "possible_cause": "Too many startup applications, third-party services, or corrupted user profile startup scripts",
+    "diagnostic_question": "Does disabling non-essential startup items in Task Manager/System Configuration improve boot speed?",
+    "recommended_solution": "Disable unnecessary startup programs in Task Manager and delay non-critical system services.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Change which apps run automatically at startup in Windows",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PF008",
+    "category": "Performance",
+    "symptom": "Web browser freezes, stutters, and consumes multiple gigabytes of memory",
+    "possible_cause": "Conflicting browser extensions, hardware acceleration glitches, or open tab memory bloat",
+    "diagnostic_question": "Does disabling browser hardware acceleration or running in Incognito/Safe mode resolve freezing?",
+    "recommended_solution": "Disable faulty browser extensions, clear cache/cookies, and toggle hardware acceleration settings.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Google Chrome Help - Fix Chrome execution latency and high resource usage",
+        "type": "Vendor Documentation",
+        "publisher": "Google",
+        "url": "https://support.google.com/chrome"
+      },
+      {
+        "title": "CompTIA A+ Core 2 Guide to Operating Systems and Security",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "PF009",
+    "category": "Performance",
+    "symptom": "High System Interrupts percentage in Task Manager causing mouse input lag",
+    "possible_cause": "Failing hardware device emitting excessive Deferred Procedure Calls (DPCs) or interrupt requests",
+    "diagnostic_question": "Does disabling individual hardware components in Device Manager reduce System Interrupts usage?",
+    "recommended_solution": "Update device drivers, disable non-essential integrated peripherals, or replace failing expansion cards.",
+    "severity": "High",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Analyzing System Interrupts and DPC Behavior",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "Windows Internals, Part 1",
+        "type": "Textbook",
+        "publisher": "Microsoft Press"
+      }
+    ]
+  },
+  {
+    "id": "PF010",
+    "category": "Performance",
+    "symptom": "Virtual Machine runs extremely slow and lags host system",
+    "possible_cause": "Over-allocation of CPU cores/RAM to guest OS or missing VM guest integration tools",
+    "diagnostic_question": "Are VM guest extensions installed, and are resources over-committed past physical host limits?",
+    "recommended_solution": "Install VM Guest Additions/Tools and re-allocate resources within physical host constraints.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "VMware Support - Optimizing Virtual Machine Performance Settings",
+        "type": "Vendor Documentation",
+        "publisher": "Broadcom / VMware",
+        "url": "https://kb.vmware.com"
+      },
+      {
+        "title": "CompTIA Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PF011",
+    "category": "Performance",
+    "symptom": "SSD write performance drops significantly after reaching 80%+ storage capacity",
+    "possible_cause": "Exhaustion of SLC cache space and lack of free blocks for garbage collection",
+    "diagnostic_question": "Is drive storage usage exceeding 80% of total rated capacity?",
+    "recommended_solution": "Delete unneeded files or upgrade to a larger SSD to maintain at least 15-20% free space for garbage collection.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Samsung Semiconductor - SSD Performance and Provisioning Guide",
+        "type": "Vendor Documentation",
+        "publisher": "Samsung",
+        "url": "https://semiconductor.samsung.com"
+      },
+      {
+        "title": "Upgrading and Repairing PCs",
+        "type": "Textbook",
+        "publisher": "Que Publishing"
+      }
+    ]
+  },
+  {
+    "id": "PF012",
+    "category": "Performance",
+    "symptom": "Database queries take significantly longer to return results than baseline",
+    "possible_cause": "Missing database table indexes or outdated query execution plan stats",
+    "diagnostic_question": "Does execution plan analysis show full table scans instead of index seeks?",
+    "recommended_solution": "Rebuild database indexes, update table statistics, and optimize slow query structures.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - SQL Server Query Performance Tuning",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "Database System Concepts",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "PF013",
+    "category": "Performance",
+    "symptom": "Network file copy speed starts fast then drops to zero temporarily",
+    "possible_cause": "RAM write cache filling faster than target disk write throughput capacity",
+    "diagnostic_question": "Does write performance drop precisely when the OS file cache memory buffers fill up?",
+    "recommended_solution": "Enable write caching on destination drive (if supported by power backup) or upgrade target storage controller.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Troubleshooting File Copy Performance",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "PF014",
+    "category": "Performance",
+    "symptom": "Laptop operates sluggishly when running exclusively on battery power",
+    "possible_cause": "Aggressive OS battery-saver profile enforcing CPU frequency limits and bus power downs",
+    "diagnostic_question": "Does connecting the AC adapter immediately restore full processing performance?",
+    "recommended_solution": "Adjust OS power plan settings to 'Best Performance' while on battery power.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Dell Support - Managing Laptop Power Plans and Battery Performance",
+        "type": "Vendor Documentation",
+        "publisher": "Dell Technologies",
+        "url": "https://www.dell.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PF015",
+    "category": "Performance",
+    "symptom": "Antivirus real-time protection causes software compilations or file operations to slow down",
+    "possible_cause": "Real-time file system scanner inspecting every temporary development file creation",
+    "diagnostic_question": "Does adding target build/project directories to the antivirus exclusion list eliminate the delay?",
+    "recommended_solution": "Configure real-time antivirus exclusions for trusted development build directories and process binaries.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Configure Exclusions for Microsoft Defender Antivirus",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "PF016",
+    "category": "Performance",
+    "symptom": "Audio production software drops audio samples and displays DSP overload warnings",
+    "possible_cause": "Audio buffer size set too low for CPU capability or active background DPC latency interruptions",
+    "diagnostic_question": "Does increasing sample buffer latency (e.g., to 512 samples) stabilize audio processing?",
+    "recommended_solution": "Increase audio buffer size and optimize OS power settings for real-time media processing.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Ableton Support - Optimizing Windows for Audio Processing",
+        "type": "Vendor Documentation",
+        "publisher": "Ableton",
+        "url": "https://help.ableton.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "PF017",
+    "category": "Performance",
+    "symptom": "RAM speed running at default JEDEC baseline instead of advertised high speed",
+    "possible_cause": "XMP (Extreme Memory Profile) or EXPO not enabled in motherboard BIOS/UEFI settings",
+    "diagnostic_question": "Does Task Manager or CPU-Z show memory frequency lower than rated stick specifications?",
+    "recommended_solution": "Enter BIOS/UEFI settings and enable the appropriate XMP/EXPO memory profile.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "ASUS Support - How to enable XMP/EXPO in BIOS to reach target RAM speed",
+        "type": "Vendor Documentation",
+        "publisher": "ASUS",
+        "url": "https://www.asus.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PF018",
+    "category": "Performance",
+    "symptom": "Graphics-intensive applications exhibit Micro-Stuttering despite displaying high average FPS",
+    "possible_cause": "Inconsistent 1% and 0.1% low frame times caused by VRAM swapping or background CPU spikes",
+    "diagnostic_question": "Do frame time graphs show irregular spike intervals despite high average frame counts?",
+    "recommended_solution": "Cap maximum frame rates using RTSS/driver controls, enable Frame Sync (G-Sync/FreeSync), and close background tasks.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "AMD Support - Radeon Software Frame Pacing and Smoothness Optimization",
+        "type": "Vendor Documentation",
+        "publisher": "AMD",
+        "url": "https://www.amd.com/en/support"
+      },
+      {
+        "title": "CompTIA A+ Certification All-in-One Exam Guide",
+        "type": "Textbook",
+        "publisher": "McGraw Hill"
+      }
+    ]
+  },
+  {
+    "id": "PF019",
+    "category": "Performance",
+    "symptom": "System performance drops drastically when opening multiple windows due to single-channel memory mode",
+    "possible_cause": "RAM modules installed in improper motherboard DIMM slots, disabling Dual-Channel mode",
+    "diagnostic_question": "Are RAM sticks populated in matching colored slots (e.g., slots 2 and 4) as required for dual-channel operations?",
+    "recommended_solution": "Consult motherboard manual and re-seat memory sticks into recommended dual-channel slot configurations.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "MSI Support - Motherboard RAM Installation and Dual-Channel Configuration",
+        "type": "Vendor Documentation",
+        "publisher": "MSI",
+        "url": "https://www.msi.com/support"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PF020",
+    "category": "Performance",
+    "symptom": "Linux server exhibits sluggish shell responsiveness due to high Load Average despite low CPU usage",
+    "possible_cause": "Multiple processes stuck in Uninterruptible Sleep state (D state) waiting for I/O operations",
+    "diagnostic_question": "Does top/htop show processes marked with 'D' state status?",
+    "recommended_solution": "Troubleshoot hanging NFS mounts or failing storage drives causing blocked I/O threads.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Red Hat Enterprise Linux - Understanding CPU Load Average and Uninterruptible Sleep",
+        "type": "Vendor Documentation",
+        "publisher": "Red Hat",
+        "url": "https://access.redhat.com"
+      },
+      {
+        "title": "UNIX and Linux System Administration Handbook",
+        "type": "Textbook",
+        "publisher": "Addison-Wesley"
+      }
+    ]
+  },
+  {
+    "id": "PF021",
+    "category": "Performance",
+    "symptom": "File compression or video encoding process takes significantly longer than baseline benchmarks",
+    "possible_cause": "Software compiling or rendering using software CPU fallback instead of hardware acceleration",
+    "diagnostic_question": "Is hardware encoder (NVENC/QuickSync/AMF) active in application export settings?",
+    "recommended_solution": "Enable hardware acceleration (NVENC, QuickSync, or AMF) inside processing app configurations.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Adobe Support - GPU and Hardware Acceleration Troubleshooting",
+        "type": "Vendor Documentation",
+        "publisher": "Adobe",
+        "url": "https://helpx.adobe.com/support.html"
+      },
+      {
+        "title": "Upgrading and Repairing PCs",
+        "type": "Textbook",
+        "publisher": "Que Publishing"
+      }
+    ]
+  },
+  {
+    "id": "PF022",
+    "category": "Performance",
+    "symptom": "PCIe 4.0/5.0 NVMe SSD runs at reduced speeds matching PCIe 3.0 benchmarks",
+    "possible_cause": "SSD installed in a motherboard slot wired directly to chipset with lower PCIe generation support",
+    "diagnostic_question": "Is the NVMe SSD installed in the primary M.2 slot connected directly to CPU lanes?",
+    "recommended_solution": "Relocate SSD to primary CPU-attached M.2 slot supporting maximum PCIe generation bandwidth.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Western Digital Support - Verifying PCIe Generation and Bus Speeds",
+        "type": "Vendor Documentation",
+        "publisher": "Western Digital",
+        "url": "https://support-en.wd.com"
+      },
+      {
+        "title": "CompTIA A+ Core 1 (220-1101)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PF023",
+    "category": "Performance",
+    "symptom": "Web page loading lags noticeably on high-spec computer due to bloated DNS client cache",
+    "possible_cause": "Corrupted local DNS resolver cache or slow responding primary DNS resolver server",
+    "diagnostic_question": "Does clearing the OS DNS cache reduce web navigation delay?",
+    "recommended_solution": "Flush local DNS cache and set DNS servers to high-performance public resolvers.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cloudflare Support - Optimizing DNS Resolver Latency",
+        "type": "Vendor Documentation",
+        "publisher": "Cloudflare",
+        "url": "https://developers.cloudflare.com"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "PF024",
+    "category": "Performance",
+    "symptom": "System performance drops significantly after upgrading Windows without clean installation",
+    "possible_cause": "Accumulated legacy system files, old driver residue, or Windows.old directory overhead",
+    "diagnostic_question": "Has a Windows Disk Cleanup run including 'Clean up system files' been executed?",
+    "recommended_solution": "Run Disk Cleanup to remove previous Windows installations and perform driver cleanup.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Disk Cleanup in Windows",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PF025",
+    "category": "Performance",
+    "symptom": "Multi-threaded application performs poorly on hybrid CPU architectures",
+    "possible_cause": "Thread Scheduler placing heavy foreground threads onto Efficiency Cores (E-Cores) instead of Performance Cores (P-Cores)",
+    "diagnostic_question": "Is the OS version updated to support hardware thread scheduling aware of hybrid cores (e.g., Intel Thread Director)?",
+    "recommended_solution": "Update OS to latest build and set application power plan profile to High Performance.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Intel Developer Documentation - Optimizing Applications for Hybrid Architecture",
+        "type": "Vendor Documentation",
+        "publisher": "Intel",
+        "url": "https://www.intel.com"
+      },
+      {
+        "title": "Modern Computer Hardware Architecture",
+        "type": "Textbook",
+        "publisher": "Packt Publishing"
+      }
+    ]
+  },
+  {
+    "id": "PF026",
+    "category": "Performance",
+    "symptom": "System experiences sudden frame drops when recording video via Software Encoding (x264)",
+    "possible_cause": "CPU bottlenecked by simultaneously running game engine and software video encoder",
+    "diagnostic_question": "Does switching encoding mode to Hardware GPU (NVENC/AMF) eliminate frame drops?",
+    "recommended_solution": "Change video recording/streaming encoder setting from software (x264) to hardware GPU encoder.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "OBS Studio Documentation - Encoder Performance Optimization Guide",
+        "type": "Documentation",
+        "publisher": "OBS Project",
+        "url": "https://obsproject.com/wiki/"
+      },
+      {
+        "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+        "type": "Textbook",
+        "publisher": "Cengage Learning"
+      }
+    ]
+  },
+  {
+    "id": "PF027",
+    "category": "Performance",
+    "symptom": "Computer lags when opening folders containing thousands of media files",
+    "possible_cause": "Windows Explorer generating thumbnail previews dynamically on unindexed folders",
+    "diagnostic_question": "Is the folder optimization template set to 'General Items' instead of 'Pictures' or 'Videos'?",
+    "recommended_solution": "Change folder properties optimization to 'General Items' and disable thumbnail caching over network/local drives.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Fix slow folder loading speed in Windows Explorer",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "PF028",
+    "category": "Performance",
+    "symptom": "System performance drops when running background antivirus scans",
+    "possible_cause": "Antivirus scheduled scan set to run at maximum priority without CPU throttling limits",
+    "diagnostic_question": "Is the scheduled scan configured to run during active user operating hours?",
+    "recommended_solution": "Reschedule full scans to off-peak hours and enable CPU usage limits for background tasks.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Schedule scans in Microsoft Defender Antivirus",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "PF029",
+    "category": "Performance",
+    "symptom": "Remote desktop session experiences input lag and screen redraw latency",
+    "possible_cause": "High network round-trip time (RTT), lack of UDP transport protocol support, or high compression load",
+    "diagnostic_question": "Is RDP operating over TCP instead of UDP in the Remote Desktop connection quality bar?",
+    "recommended_solution": "Enable UDP transport for RDP, reduce color depth/visual styles, and optimize network connectivity.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Optimize Remote Desktop Protocol Performance",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "PF030",
+    "category": "Performance",
+    "symptom": "High disk I/O latency observed in Linux system caused by aggressive swappiness parameter",
+    "possible_cause": "Linux kernel swapping memory pages to disk early despite available RAM",
+    "diagnostic_question": "Is the kernel vm.swappiness parameter set to default high values (e.g., 60) on an I/O sensitive machine?",
+    "recommended_solution": "Reduce vm.swappiness value (e.g., to 10) in /etc/sysctl.conf to prefer physical RAM usage.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Red Hat Enterprise Linux - Tuning Virtual Memory Swappiness",
+        "type": "Vendor Documentation",
+        "publisher": "Red Hat",
+        "url": "https://access.redhat.com"
+      },
+      {
+        "title": "UNIX and Linux System Administration Handbook",
+        "type": "Textbook",
+        "publisher": "Addison-Wesley"
+      }
+    ]
+  }
+]
+
+

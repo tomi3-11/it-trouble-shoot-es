@@ -1,0 +1,692 @@
+[
+  {
+    "id": "SEC001",
+    "category": "Security",
+    "symptom": "User files encrypted with unfamiliar extensions and a ransom text file placed on desktop",
+    "possible_cause": "Ransomware infection via malicious email attachment, compromised credentials, or unpatched vulnerability",
+    "diagnostic_question": "Are new file extensions appended to personal files along with a text/html instruction file?",
+    "recommended_solution": "Isolate the host immediately by disconnecting from the network, identify the ransomware strain, and restore files from clean offsite backups.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "CISA - Ransomware Guide and Response Checklist",
+        "type": "Government Security Advisory",
+        "publisher": "Cybersecurity and Infrastructure Security Agency",
+        "url": "https://www.cisa.gov/stopransomware"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC002",
+    "category": "Security",
+    "symptom": "Repeated unauthorized login attempts originating from unknown external IP addresses",
+    "possible_cause": "Brute-force attack or credential stuffing targeting exposed authentication endpoints",
+    "diagnostic_question": "Do security audit logs reflect rapid, repeated authentication failures for single or multiple user accounts?",
+    "recommended_solution": "Implement account lockout policies, block source IP addresses on the firewall, and enforce Multi-Factor Authentication (MFA).",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "NIST Special Publication 800-63B - Digital Identity Guidelines",
+        "type": "Government Security Standard",
+        "publisher": "NIST",
+        "url": "https://pages.nist.gov/800-63-3/"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC003",
+    "category": "Security",
+    "symptom": "Web browser continuously redirects to unwanted search engines and pop-up advertisements",
+    "possible_cause": "Malicious browser extension, ad-injecting trojan, or compromised browser home page setting",
+    "diagnostic_question": "Do redirects persist when starting the browser with all third-party add-ons and extensions disabled?",
+    "recommended_solution": "Remove unrecognized extensions, reset browser settings to default, and run a full antimalware scan.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - Remove adware, pop-ups, and browser hijackers",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "SEC004",
+    "category": "Security",
+    "symptom": "Web browser displays 'Your connection is not private' (NET::ERR_CERT_AUTHORITY_INVALID)",
+    "possible_cause": "Man-in-the-Middle (MitM) inspection proxy, expired SSL/TLS certificate, or incorrect system clock",
+    "diagnostic_question": "Is the system clock accurate, and does the certificate chain show an unknown intermediate CA?",
+    "recommended_solution": "Correct local system time, verify domain certificate validity, or install required corporate root CA certificates.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Google Chrome Enterprise Support - Troubleshoot HTTPS and Certificate Errors",
+        "type": "Vendor Documentation",
+        "publisher": "Google",
+        "url": "https://support.google.com/chrome"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC005",
+    "category": "Security",
+    "symptom": "Security Operations Center (SOC) alerts to outbound connections to known Command and Control (C2) IPs",
+    "possible_cause": "Active Trojan or RAT (Remote Access Trojan) infection establishing outbound beacons",
+    "diagnostic_question": "Does netstat or EDR telemetry show persistent outbound TCP connections to untrusted external IPs?",
+    "recommended_solution": "Disconnect host from network, analyze process memory, terminate malicious parent processes, and re-image the machine.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "MITRE ATT&CK - Command and Control (TA0011)",
+        "type": "Framework Documentation",
+        "publisher": "MITRE Corporation",
+        "url": "https://attack.mitre.org/tactics/TA0011/"
+      },
+      {
+        "title": "Practical Malware Analysis",
+        "type": "Textbook",
+        "publisher": "No Starch Press"
+      }
+    ]
+  },
+  {
+    "id": "SEC006",
+    "category": "Security",
+    "symptom": "User account becomes locked out automatically without user input",
+    "possible_cause": "Stale saved credentials in Windows Credential Manager or a background service running under an old password",
+    "diagnostic_question": "Is the account attempting authentication from a background service, mapped drive, or mobile device?",
+    "recommended_solution": "Clear outdated saved credentials from Credential Manager and update service account credentials.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Troubleshooting Account Lockout Events in Active Directory",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC007",
+    "category": "Security",
+    "symptom": "Antivirus software alerts to unauthorized modification of the system HOSTS file",
+    "possible_cause": "Malware attempting DNS redirection by mapping legitimate domain names to malicious IP addresses",
+    "diagnostic_question": "Does the local HOSTS file contain custom IP mappings for banking or search engine domains?",
+    "recommended_solution": "Reset the HOSTS file to default, scan system for malware, and change stored domain passwords.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Support - How to reset the Hosts file back to the default",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC008",
+    "category": "Security",
+    "symptom": "User receives unexpected Multi-Factor Authentication (MFA) push notifications on mobile device",
+    "possible_cause": "MFA Fatigue Attack (Prompt Bombing) following stolen primary credentials",
+    "diagnostic_question": "Is the user receiving multiple unprompted authentication requests in rapid succession?",
+    "recommended_solution": "Reject the authentication prompts immediately, change the primary user password, and notify security teams.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "CISA - Defending Against MFA Fatigue Attacks",
+        "type": "Government Security Advisory",
+        "publisher": "CISA",
+        "url": "https://www.cisa.gov"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC009",
+    "category": "Security",
+    "symptom": "System diagnostic tools reveal an unauthorized hidden user account with Administrative privileges",
+    "possible_cause": "Persistence mechanism established by an attacker following initial system compromise",
+    "diagnostic_question": "Are unrecognized user accounts listed in local user management (lusrmgr.msc) or Active Directory?",
+    "recommended_solution": "Disable and delete the unauthorized accounts, audit local administrator groups, and initiate incident response.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "MITRE ATT&CK - Local Account Creation for Persistence (T1136.001)",
+        "type": "Framework Documentation",
+        "publisher": "MITRE Corporation",
+        "url": "https://attack.mitre.org/techniques/T1136/001/"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC010",
+    "category": "Security",
+    "symptom": "Web application responds with database error details when single quotes are entered into input forms",
+    "possible_cause": "SQL Injection (SQLi) vulnerability due to improper input sanitization",
+    "diagnostic_question": "Does supplying special characters in input fields cause database syntax error dumps?",
+    "recommended_solution": "Use parameterized queries/prepared statements in backend code and enforce strict input validation.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "OWASP Top 10 - Injection Vulnerabilities",
+        "type": "Documentation",
+        "publisher": "OWASP Foundation",
+        "url": "https://owasp.org/Top10/A03_2021-Injection/"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC011",
+    "category": "Security",
+    "symptom": "Users receive emails claiming to be from executive staff requesting immediate gift card purchases",
+    "possible_cause": "Business Email Compromise (BEC) / CEO Phishing Campaign using domain spoofing",
+    "diagnostic_question": "Does the email sender address mismatch the actual internal corporate domain in header analysis?",
+    "recommended_solution": "Flag email as phishing, enforce SPF, DKIM, and DMARC record verification, and educate employees.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "FBI Internet Crime Complaint Center (IC3) - Business Email Compromise",
+        "type": "Government Security Advisory",
+        "publisher": "FBI",
+        "url": "https://www.ic3.gov"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC012",
+    "category": "Security",
+    "symptom": "Antivirus software alerts to unauthorized LSASS process memory reading",
+    "possible_cause": "Credential dumping attack attempting to extract plain-text passwords or NTLM hashes (e.g., Mimikatz)",
+    "diagnostic_question": "Is an untrusted binary attempting to open a handle to lsass.exe?",
+    "recommended_solution": "Enable Windows Defender Credential Guard, isolate the endpoint, and force user password resets.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Enable Windows Defender Credential Guard",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC013",
+    "category": "Security",
+    "symptom": "Wireless clients connect to a rogue access point broadcasting corporate SSID",
+    "possible_cause": "Evil Twin Access Point deployment designed to intercept encrypted wireless traffic",
+    "diagnostic_question": "Are multiple Access Points broadcasting the same SSID with conflicting BSSID or security configurations?",
+    "recommended_solution": "Deploy Wireless Intrusion Prevention Systems (WIPS) and enforce 802.1X certificate authentication.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Detecting and Mitigating Rogue Access Points",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CWNA: Certified Wireless Network Administrator Study Guide",
+        "type": "Textbook",
+        "publisher": "Sybex"
+      }
+    ]
+  },
+  {
+    "id": "SEC014",
+    "category": "Security",
+    "symptom": "Web application executes arbitrary JavaScript code in visitor browsers when displaying user comments",
+    "possible_cause": "Stored Cross-Site Scripting (XSS) vulnerability due to un-escaped output rendering",
+    "diagnostic_question": "Does inserting script tags (<script>alert(1)</script>) into form inputs render executed JavaScript code?",
+    "recommended_solution": "Implement contextual output encoding, sanitize user input, and set strong Content Security Policy (CSP) headers.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "OWASP Cheat Sheet Series - Cross Site Scripting Prevention",
+        "type": "Documentation",
+        "publisher": "OWASP Foundation",
+        "url": "https://cheatsheetseries.owasp.org"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC015",
+    "category": "Security",
+    "symptom": "Internal host executes high volume of outbound DNS queries to long alphanumeric domains",
+    "possible_cause": "DNS Exfiltration or DNS Tunneling data theft technique in progress",
+    "diagnostic_question": "Do DNS logs show excessive requests for non-existent subdomains under a single root domain?",
+    "recommended_solution": "Block offending domains on DNS firewall, isolate host, and inspect active processes sending packet data.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Palo Alto Networks - Understanding and Detecting DNS Tunneling",
+        "type": "Vendor Documentation",
+        "publisher": "Palo Alto Networks",
+        "url": "https://www.paloaltonetworks.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC016",
+    "category": "Security",
+    "symptom": "Web server stops responding and firewall logs show high volume of SYN packets from random IPs",
+    "possible_cause": "SYN Flood Distributed Denial of Service (DDoS) attack exhausting connection state tables",
+    "diagnostic_question": "Do netstat logs indicate thousands of connections stuck in the SYN_RECV state?",
+    "recommended_solution": "Enable SYN cookies on server, deploy DDoS mitigation services, and apply rate-limiting firewall rules.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cloudflare Learning Center - What is a SYN Flood DDoS Attack?",
+        "type": "Documentation",
+        "publisher": "Cloudflare",
+        "url": "https://www.cloudflare.com/learning/ddos/syn-flood-ddos-attack/"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC017",
+    "category": "Security",
+    "symptom": "User discovers unauthorized application installed via unverified executable run from Downloads",
+    "possible_cause": "Drive-by download or user execution of untrusted third-party software lacking digital signature",
+    "diagnostic_question": "Is the software publisher verified with a valid code-signing certificate?",
+    "recommended_solution": "Uninstall application, run full antimalware scan, and enforce Application Control / AppLocker policies.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Application Control for Windows overview",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC018",
+    "category": "Security",
+    "symptom": "Attacker accesses internal network assets by presenting stolen Kerberos tickets",
+    "possible_cause": "Pass-the-Ticket or Golden Ticket attack via compromised Active Directory Krbtgt account",
+    "diagnostic_question": "Do Event Logs show ticket granting service (TGS) requests with abnormal lifespan or privilege scopes?",
+    "recommended_solution": "Reset the krbtgt account password twice, purge Kerberos tickets, and audit Domain Controller security.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Protecting Active Directory Against Golden Ticket Attacks",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC019",
+    "category": "Security",
+    "symptom": "File integrity monitoring tool flags unauthorized modification of system binary files",
+    "possible_cause": "Rootkit installation attempting to hide deep system compromises or hook system calls",
+    "diagnostic_question": "Do kernel module checksums or system binaries fail SHA256 integrity verification checks?",
+    "recommended_solution": "Perform offline system scan using a bootable clean OS disk or wipe host and restore from verified backup.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "CISA - Rootkit Detection and Prevention Guidelines",
+        "type": "Government Security Advisory",
+        "publisher": "CISA",
+        "url": "https://www.cisa.gov"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC020",
+    "category": "Security",
+    "symptom": "Network traffic captured shows plain-text credentials transmitted over port 80 or 21",
+    "possible_cause": "Use of unencrypted legacy protocols (HTTP, FTP, Telnet) susceptible to packet sniffing",
+    "diagnostic_question": "Does Wireshark packet capture reveal unencrypted passwords in cleartext payloads?",
+    "recommended_solution": "Migrate services to secure encrypted protocols (HTTPS, SFTP, SSH) and enforce TLS encryption.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "NIST SP 800-52 Rev. 2 - Guidelines for the Selection, Configuration, and Use of Transport Layer Security (TLS)",
+        "type": "Government Security Standard",
+        "publisher": "NIST",
+        "url": "https://csrc.nist.gov"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC021",
+    "category": "Security",
+    "symptom": "User desktop displays unauthorized scareware pop-up claiming computer is infected and requesting payment",
+    "possible_cause": "Malicious browser script or tech support scam adware executable running locally",
+    "diagnostic_question": "Is the warning generated by a standard web browser tab operating in fullscreen mode?",
+    "recommended_solution": "Close web browser via Task Manager, clear browser cache, and run antimalware scans.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "FTC Consumer Advice - How To Spot, Avoid, and Report Tech Support Scams",
+        "type": "Government Security Advisory",
+        "publisher": "Federal Trade Commission",
+        "url": "https://consumer.ftc.gov"
+      },
+      {
+        "title": "CompTIA A+ Core 2 (220-1102)",
+        "type": "Textbook",
+        "publisher": "CompTIA"
+      }
+    ]
+  },
+  {
+    "id": "SEC022",
+    "category": "Security",
+    "symptom": "Unknown USB storage device inserted into workstation automatically executes unauthorized PowerShell script",
+    "possible_cause": "BadUSB / Keystroke Injection (Rubber Ducky) hardware device attack",
+    "diagnostic_question": "Did inserting the USB device trigger rapid automatic command-prompt window opening and typing?",
+    "recommended_solution": "Remove USB device immediately, isolate computer, and block unauthorized USB Human Interface Devices (HID).",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "CISA - Removable Media Security Best Practices",
+        "type": "Government Security Advisory",
+        "publisher": "CISA",
+        "url": "https://www.cisa.gov"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC023",
+    "category": "Security",
+    "symptom": "Attacker redirects valid user session to unauthorized profile after victim logs in",
+    "possible_cause": "Session Hijacking via stolen Session Cookie or Cross-Site Request Forgery (CSRF)",
+    "diagnostic_question": "Are HTTP session cookies lacking the 'HttpOnly' and 'SameSite=Strict' security flags?",
+    "recommended_solution": "Configure web application cookies with HttpOnly, Secure, and SameSite attributes, and implement CSRF tokens.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "OWASP Cheat Sheet Series - Session Management Cheat Sheet",
+        "type": "Documentation",
+        "publisher": "OWASP Foundation",
+        "url": "https://cheatsheetseries.owasp.org"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC024",
+    "category": "Security",
+    "symptom": "PowerShell execution logs reveal obfuscated command string with Base64 encoding",
+    "possible_cause": "Fileless malware execution using legitimate living-off-the-land binaries (LOLBins)",
+    "diagnostic_question": "Do PowerShell Event Logs (Event ID 4104) contain encoded commands utilizing -EncodedCommand flags?",
+    "recommended_solution": "Enable PowerShell Script Block Logging, constrain PowerShell execution mode, and terminate malicious child processes.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Practical Recommendations for Securing PowerShell",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC025",
+    "category": "Security",
+    "symptom": "Cloud infrastructure storage bucket exposed publicly containing sensitive customer PII",
+    "possible_cause": "Misconfigured cloud access control list (ACL) or public read access policy",
+    "diagnostic_question": "Does cloud security posture management (CSPM) report public read permissions on the storage container?",
+    "recommended_solution": "Remove public access permissions immediately, enforce 'Block Public Access' policies, and rotate access keys.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "AWS Documentation - Blocking public access to your Amazon S3 storage",
+        "type": "Vendor Documentation",
+        "publisher": "Amazon Web Services",
+        "url": "https://docs.aws.amazon.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC026",
+    "category": "Security",
+    "symptom": "Mobile device suddenly experiences battery drain, high data usage, and unexpected restarts",
+    "possible_cause": "Mobile spyware or unauthorized stalkerware operating in the background",
+    "diagnostic_question": "Do mobile system logs show unknown applications with broad permissions (Accessibility/Device Admin)?",
+    "recommended_solution": "Revoke suspicious app permissions, uninstall unknown applications, or perform a factory system reset.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "CISA - Mobile Device Security Guidance",
+        "type": "Government Security Advisory",
+        "publisher": "CISA",
+        "url": "https://www.cisa.gov"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC027",
+    "category": "Security",
+    "symptom": "Attacker bypasses network access control by cloning the MAC address of an authorized IP printer",
+    "possible_cause": "MAC Address Spoofing on a network port relying solely on unauthenticated MAC filtering",
+    "diagnostic_question": "Does the network switch report link status changes followed by duplicate MAC addresses across different ports?",
+    "recommended_solution": "Implement 802.1X port-based authentication instead of relying exclusively on MAC address whitelist filtering.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - IEEE 802.1X Port-Based Authentication Deployment Guide",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC028",
+    "category": "Security",
+    "symptom": "External security scanner identifies vulnerable Apache Log4j library active in web server environment",
+    "possible_cause": "Unpatched zero-day remote code execution vulnerability (Log4Shell / CVE-2021-44228)",
+    "diagnostic_question": "Does application dependency scanning flag Java archives containing vulnerable Log4j core versions?",
+    "recommended_solution": "Patch Log4j library to latest release or set formatMsgNoLookups JVM flag to true.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "CISA - Apache Log4j Vulnerability Guidance",
+        "type": "Government Security Advisory",
+        "publisher": "CISA",
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/alsa-log4j"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC029",
+    "category": "Security",
+    "symptom": "Developer accidentally pushes hardcoded API secret keys to a public GitHub repository",
+    "possible_cause": "Missing pre-commit secret scanning hooks in development workflow",
+    "diagnostic_question": "Are private API tokens or credentials visible in public version control commit history?",
+    "recommended_solution": "Revoke and rotate the exposed API keys immediately, and purge sensitive commits from git history.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "GitHub Docs - About secret scanning and credential protection",
+        "type": "Vendor Documentation",
+        "publisher": "GitHub",
+        "url": "https://docs.github.com"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "SEC030",
+    "category": "Security",
+    "symptom": "Endpoint security software flags unauthorized changes to system shadow copies via vssadmin",
+    "possible_cause": "Pre-ransomware defense evasion technique attempting to delete Volume Shadow Copies",
+    "diagnostic_question": "Did a process attempt to execute 'vssadmin delete shadows /all /quiet'?",
+    "recommended_solution": "Isolate the endpoint from the network immediately and initiate active incident response procedures.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "MITRE ATT&CK - Inhibit System Recovery (T1490)",
+        "type": "Framework Documentation",
+        "publisher": "MITRE Corporation",
+        "url": "https://attack.mitre.org/techniques/T1490/"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  }
+]

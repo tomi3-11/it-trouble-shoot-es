@@ -1,0 +1,745 @@
+[
+  {
+    "id": "SRC001",
+    "title": "Dell Support - Desktop Does Not Power On",
+    "type": "Vendor Documentation",
+    "publisher": "Dell Technologies",
+    "url": "https://www.dell.com/support",
+    "referenced_ids": ["HW001", "HW013", "HW020", "PR010", "PF014"]
+  },
+  {
+    "id": "SRC002",
+    "title": "CompTIA A+ Core 1 (220-1101)",
+    "type": "Textbook",
+    "publisher": "CompTIA",
+    "url": "https://www.comptia.org/certifications/a",
+    "referenced_ids": [
+      "HW001", "HW004", "HW007", "HW009", "HW012", "HW015", "HW017", "HW020", 
+      "HW022", "HW025", "HW027", "HW030", "PR001", "PR002", "PR005", "PR007", 
+      "PR008", "PR010", "PR012", "PR015", "PR020", "PR021", "PR024", "PR028", 
+      "PF004", "PF014", "PF017", "PF019", "PF022"
+    ]
+  },
+  {
+    "id": "SRC003",
+    "title": "HP Customer Support - Computer Starts but Screen Remains Blank",
+    "type": "Vendor Documentation",
+    "publisher": "HP Inc.",
+    "url": "https://support.hp.com",
+    "referenced_ids": ["HW002", "HW016"]
+  },
+  {
+    "id": "SRC004",
+    "title": "CompTIA A+ Core 1 Guide to Rigging and Troubleshooting Hardware",
+    "type": "Textbook",
+    "publisher": "Cengage Learning",
+    "url": "https://www.cengage.com",
+    "referenced_ids": [
+      "HW002", "HW008", "HW013", "HW019", "HW024", "HW029", "PR003", "PR006", 
+      "PR019", "PR022", "PR027", "PR029", "PF003", "PF016", "PF026"
+    ]
+  },
+  {
+    "id": "SRC005",
+    "title": "Intel Support - Troubleshooting System Boot Issues",
+    "type": "Vendor Documentation",
+    "publisher": "Intel",
+    "url": "https://www.intel.com/content/www/us/en/support.html",
+    "referenced_ids": ["HW003", "HW009", "PR002", "PF003", "PF025"]
+  },
+  {
+    "id": "SRC006",
+    "title": "Upgrading and Repairing PCs",
+    "type": "Textbook",
+    "publisher": "Que Publishing",
+    "url": "https://www.informit.com/imprint/index.aspx?st=61085",
+    "referenced_ids": [
+      "HW003", "HW010", "HW016", "HW023", "HW028", "PR011", "PR023", "PR030", 
+      "PF011", "PF021"
+    ]
+  },
+  {
+    "id": "SRC007",
+    "title": "ASUS Support - Motherboard Diagnostics & Troubleshooting",
+    "type": "Vendor Documentation",
+    "publisher": "ASUS",
+    "url": "https://www.asus.com/support",
+    "referenced_ids": ["HW004", "PF017"]
+  },
+  {
+    "id": "SRC008",
+    "title": "AMD Technical Support - Processor Thermal Guidelines",
+    "type": "Vendor Documentation",
+    "publisher": "AMD",
+    "url": "https://www.amd.com/en/support",
+    "referenced_ids": ["HW005", "PF018"]
+  },
+  {
+    "id": "SRC009",
+    "title": "Modern Computer Hardware Architecture",
+    "type": "Textbook",
+    "publisher": "Packt Publishing",
+    "url": "https://www.packtpub.com",
+    "referenced_ids": ["HW005", "PF025"]
+  },
+  {
+    "id": "SRC010",
+    "title": "Seagate Support - Identifying Noise Drives",
+    "type": "Vendor Documentation",
+    "publisher": "Seagate",
+    "url": "https://www.seagate.com/support",
+    "referenced_ids": ["HW006", "PR005"]
+  },
+  {
+    "id": "SRC011",
+    "title": "CompTIA A+ Certification All-in-One Exam Guide",
+    "type": "Textbook",
+    "publisher": "McGraw Hill",
+    "url": "https://www.mheducation.com",
+    "referenced_ids": [
+      "HW006", "HW011", "HW018", "HW021", "HW026", "PR004", "PR009", "PR017", 
+      "PR025", "PF005", "PF018"
+    ]
+  },
+  {
+    "id": "SRC012",
+    "title": "Lenovo Support - Hardware Diagnostics & Troubleshooting",
+    "type": "Vendor Documentation",
+    "publisher": "Lenovo",
+    "url": "https://support.lenovo.com",
+    "referenced_ids": ["HW007", "PR028"]
+  },
+  {
+    "id": "SRC013",
+    "title": "Microsoft Support - Operating System & Device Diagnostics",
+    "type": "Vendor Documentation",
+    "publisher": "Microsoft",
+    "url": "https://support.microsoft.com",
+    "referenced_ids": [
+      "HW008", "HW010", "HW021", "OS005", "OS008", "OS009", "OS010", "OS019", 
+      "OS023", "OS030", "PR008", "PR016", "PR020", "PF001", "PF004", "PF007", 
+      "PF013", "PF024", "PF027", "SEC003", "SEC007"
+    ]
+  },
+  {
+    "id": "SRC014",
+    "title": "NVIDIA Support - Display & Graphics Troubleshooting",
+    "type": "Vendor Documentation",
+    "publisher": "NVIDIA",
+    "url": "https://www.nvidia.com/en-us/support",
+    "referenced_ids": ["HW011", "PR011", "PF005"]
+  },
+  {
+    "id": "SRC015",
+    "title": "Apple Support - Hardware & macOS Troubleshooting",
+    "type": "Vendor Documentation",
+    "publisher": "Apple Inc.",
+    "url": "https://support.apple.com",
+    "referenced_ids": ["HW012", "OS012", "OS020", "NW029"]
+  },
+  {
+    "id": "SRC016",
+    "title": "Cisco Support - Network Infrastructure Diagnostics",
+    "type": "Vendor Documentation",
+    "publisher": "Cisco Systems",
+    "url": "https://www.cisco.com/c/en/us/support/index.html",
+    "referenced_ids": [
+      "HW014", "NW001", "NW004", "NW006", "NW007", "NW009", "NW010", "NW014", 
+      "NW015", "NW016", "NW018", "NW019", "NW020", "NW022", "NW025", "NW027", 
+      "NW028", "NW030", "SEC013", "SEC027"
+    ]
+  },
+  {
+    "id": "SRC017",
+    "title": "CompTIA Network+ N10-008 Cert Guide",
+    "type": "Textbook",
+    "publisher": "Pearson IT Certification",
+    "url": "https://www.pearsonitcertification.com",
+    "referenced_ids": [
+      "HW014", "NW001", "NW002", "NW004", "NW006", "NW008", "NW011", "NW013", 
+      "NW015", "NW017", "NW020", "NW021", "NW028", "NW029", "PF013", "PF023", 
+      "PF029"
+    ]
+  },
+  {
+    "id": "SRC018",
+    "title": "Realtek Audio & Connectivity Support",
+    "type": "Vendor Documentation",
+    "publisher": "Realtek",
+    "url": "https://www.realtek.com",
+    "referenced_ids": ["HW015", "PR024"]
+  },
+  {
+    "id": "SRC019",
+    "title": "Epson Support - Print Head & Hardware Setup",
+    "type": "Vendor Documentation",
+    "publisher": "Epson",
+    "url": "https://epson.com/support",
+    "referenced_ids": ["HW017", "PR018"]
+  },
+  {
+    "id": "SRC020",
+    "title": "Brother Support - Laser Printing & Hardware Diagnostics",
+    "type": "Vendor Documentation",
+    "publisher": "Brother Industries",
+    "url": "https://support.brother.com",
+    "referenced_ids": ["HW018"]
+  },
+  {
+    "id": "SRC021",
+    "title": "Western Digital Support - Storage Drive Diagnostics",
+    "type": "Vendor Documentation",
+    "publisher": "Western Digital",
+    "url": "https://support-en.wd.com",
+    "referenced_ids": ["HW019", "HW026", "PR022", "PF022"]
+  },
+  {
+    "id": "SRC022",
+    "title": "Schneider Electric / APC Support - Power Systems",
+    "type": "Vendor Documentation",
+    "publisher": "Schneider Electric / APC",
+    "url": "https://www.apc.com/us/en/support/",
+    "referenced_ids": ["HW022", "HW029", "PR021"]
+  },
+  {
+    "id": "SRC023",
+    "title": "Samsung Semiconductor - Consumer Storage Support",
+    "type": "Vendor Documentation",
+    "publisher": "Samsung",
+    "url": "https://semiconductor.samsung.com",
+    "referenced_ids": ["HW023", "PF011"]
+  },
+  {
+    "id": "SRC024",
+    "title": "Corsair Support - Hardware & Peripherals",
+    "type": "Vendor Documentation",
+    "publisher": "Corsair",
+    "url": "https://www.corsair.com/us/en/support",
+    "referenced_ids": ["HW024", "PR015", "PR027"]
+  },
+  {
+    "id": "SRC025",
+    "title": "TP-Link Support - Network Adapters & Expansion Cards",
+    "type": "Vendor Documentation",
+    "publisher": "TP-Link",
+    "url": "https://www.tp-link.com/us/support/",
+    "referenced_ids": ["HW025"]
+  },
+  {
+    "id": "SRC026",
+    "title": "StarTech Support - KVM Switches & Hardware Connectivity",
+    "type": "Vendor Documentation",
+    "publisher": "StarTech.com",
+    "url": "https://www.startech.com/en-us/support",
+    "referenced_ids": ["HW027"]
+  },
+  {
+    "id": "SRC027",
+    "title": "EVGA Technical Support - GPU & PSU Noise Troubleshooting",
+    "type": "Vendor Documentation",
+    "publisher": "EVGA",
+    "url": "https://www.evga.com/support",
+    "referenced_ids": ["HW028"]
+  },
+  {
+    "id": "SRC028",
+    "title": "Logitech Support - Input Devices & Peripherals",
+    "type": "Vendor Documentation",
+    "publisher": "Logitech",
+    "url": "https://support.logi.com",
+    "referenced_ids": ["HW030", "PR001", "PR003", "PR009"]
+  },
+  {
+    "id": "SRC029",
+    "title": "Microsoft Learn - Enterprise Technical Documentation",
+    "type": "Vendor Documentation",
+    "publisher": "Microsoft",
+    "url": "https://learn.microsoft.com",
+    "referenced_ids": [
+      "OS001", "OS006", "OS007", "OS011", "OS014", "OS015", "OS016", "OS018", 
+      "OS021", "OS024", "OS025", "OS026", "OS027", "OS029", "NW002", "NW013", 
+      "PR014", "PF002", "PF006", "PF009", "PF012", "PF015", "PF028", "PF029", 
+      "SEC006", "SEC012", "SEC018", "SEC024"
+    ]
+  },
+  {
+    "id": "SRC030",
+    "title": "CompTIA A+ Core 2 (220-1102)",
+    "type": "Textbook",
+    "publisher": "CompTIA",
+    "url": "https://www.comptia.org/certifications/a",
+    "referenced_ids": [
+      "OS001", "OS003", "OS005", "OS007", "OS009", "OS011", "OS016", "OS019", 
+      "OS025", "OS027", "OS030", "PF001", "PF007", "PF010", "PF024", "PF027", 
+      "SEC003", "SEC021"
+    ]
+  },
+  {
+    "id": "SRC031",
+    "title": "Red Hat Enterprise Linux Technical Documentation",
+    "type": "Vendor Documentation",
+    "publisher": "Red Hat",
+    "url": "https://access.redhat.com",
+    "referenced_ids": ["OS002", "OS013", "OS028", "PF020", "PF030"]
+  },
+  {
+    "id": "SRC032",
+    "title": "Linux Kernel Architecture",
+    "type": "Textbook",
+    "publisher": "Apress",
+    "url": "https://www.apress.com",
+    "referenced_ids": ["OS002"]
+  },
+  {
+    "id": "SRC033",
+    "title": "ArchWiki - UEFI & Linux Documentation",
+    "type": "Documentation",
+    "publisher": "Arch Linux",
+    "url": "https://wiki.archlinux.org",
+    "referenced_ids": ["OS003"]
+  },
+  {
+    "id": "SRC034",
+    "title": "Ubuntu Documentation - System & Service Troubleshooting",
+    "type": "Vendor Documentation",
+    "publisher": "Canonical",
+    "url": "https://help.ubuntu.com",
+    "referenced_ids": ["OS004"]
+  },
+  {
+    "id": "SRC035",
+    "title": "UNIX and Linux System Administration Handbook",
+    "type": "Textbook",
+    "publisher": "Addison-Wesley",
+    "url": "https://www.informit.com",
+    "referenced_ids": [
+      "OS004", "OS013", "OS021", "OS028", "NW026", "PF020", "PF030"
+    ]
+  },
+  {
+    "id": "SRC036",
+    "title": "Windows Internals (Parts 1 & 2)",
+    "type": "Textbook",
+    "publisher": "Microsoft Press",
+    "url": "https://www.microsoftpressstore.com",
+    "referenced_ids": [
+      "OS006", "OS010", "OS014", "OS018", "PF002", "PF006", "PF009"
+    ]
+  },
+  {
+    "id": "SRC037",
+    "title": "CompTIA A+ Core 2 Guide to Operating Systems and Security",
+    "type": "Textbook",
+    "publisher": "Cengage Learning",
+    "url": "https://www.cengage.com",
+    "referenced_ids": ["OS008", "OS026", "PF008"]
+  },
+  {
+    "id": "SRC038",
+    "title": "macOS Support Essentials",
+    "type": "Textbook",
+    "publisher": "Peachpit Press",
+    "url": "https://www.peachpit.com",
+    "referenced_ids": ["OS012", "OS020"]
+  },
+  {
+    "id": "SRC039",
+    "title": "CompTIA Security+ SY0-701 Cert Guide",
+    "type": "Textbook",
+    "publisher": "Pearson IT Certification",
+    "url": "https://www.pearsonitcertification.com",
+    "referenced_ids": [
+      "OS015", "OS023", "OS029", "NW014", "NW022", "PR014", "PR016", "PR026", 
+      "PF015", "PF028", "SEC001", "SEC002", "SEC004", "SEC006", "SEC007", 
+      "SEC008", "SEC009", "SEC010", "SEC011", "SEC012", "SEC014", "SEC015", 
+      "SEC016", "SEC017", "SEC018", "SEC019", "SEC020", "SEC022", "SEC023", 
+      "SEC024", "SEC025", "SEC026", "SEC027", "SEC028", "SEC029", "SEC030"
+    ]
+  },
+  {
+    "id": "SRC040",
+    "title": "Debian Administrator's Handbook",
+    "type": "Documentation",
+    "publisher": "Debian Project",
+    "url": "https://debian-handbook.info",
+    "referenced_ids": ["OS017"]
+  },
+  {
+    "id": "SRC041",
+    "title": "Linux Administration: A Beginner's Guide",
+    "type": "Textbook",
+    "publisher": "McGraw Hill",
+    "url": "https://www.mheducation.com",
+    "referenced_ids": ["OS017"]
+  },
+  {
+    "id": "SRC042",
+    "title": "Kernel.org Documentation - Linux Memory Management",
+    "type": "Documentation",
+    "publisher": "Linux Kernel Organization",
+    "url": "https://www.kernel.org/doc/html/latest/",
+    "referenced_ids": ["OS022"]
+  },
+  {
+    "id": "SRC043",
+    "title": "Understanding the Linux Kernel",
+    "type": "Textbook",
+    "publisher": "O'Reilly Media",
+    "url": "https://www.oreilly.com",
+    "referenced_ids": ["OS022"]
+  },
+  {
+    "id": "SRC044",
+    "title": "Cloudflare Support & Learning Center",
+    "type": "Vendor Documentation",
+    "publisher": "Cloudflare",
+    "url": "https://developers.cloudflare.com",
+    "referenced_ids": ["NW003", "PF023", "SEC016"]
+  },
+  {
+    "id": "SRC045",
+    "title": "Computer Networking: A Top-Down Approach",
+    "type": "Textbook",
+    "publisher": "Pearson",
+    "url": "https://www.pearson.com",
+    "referenced_ids": ["NW003", "NW007", "NW018"]
+  },
+  {
+    "id": "SRC046",
+    "title": "Aruba Networks - WLAN Support & Architecture",
+    "type": "Vendor Documentation",
+    "publisher": "HPE Aruba Networking",
+    "url": "https://www.arubanetworks.com/support-services/",
+    "referenced_ids": ["NW005"]
+  },
+  {
+    "id": "SRC047",
+    "title": "CWNA: Certified Wireless Network Administrator Study Guide",
+    "type": "Textbook",
+    "publisher": "Sybex",
+    "url": "https://www.wiley.com",
+    "referenced_ids": ["NW005", "NW010", "NW012", "SEC013"]
+  },
+  {
+    "id": "SRC048",
+    "title": "Palo Alto Networks Technical Documentation",
+    "type": "Vendor Documentation",
+    "publisher": "Palo Alto Networks",
+    "url": "https://docs.paloaltonetworks.com",
+    "referenced_ids": ["NW008", "SEC015"]
+  },
+  {
+    "id": "SRC049",
+    "title": "TCP/IP Illustrated, Volume 1: The Protocols",
+    "type": "Textbook",
+    "publisher": "Addison-Wesley",
+    "url": "https://www.informit.com",
+    "referenced_ids": ["NW009", "NW024"]
+  },
+  {
+    "id": "SRC050",
+    "title": "NETGEAR Support - Router and Switch Troubleshooting",
+    "type": "Vendor Documentation",
+    "publisher": "NETGEAR",
+    "url": "https://kb.netgear.com",
+    "referenced_ids": ["NW011"]
+  },
+  {
+    "id": "SRC051",
+    "title": "CWNP Technical White Papers",
+    "type": "Documentation",
+    "publisher": "Certified Wireless Network Professional",
+    "url": "https://www.cwnp.com",
+    "referenced_ids": ["NW012"]
+  },
+  {
+    "id": "SRC052",
+    "title": "CCNA 200-301 Official Cert Guide, Volume 1",
+    "type": "Textbook",
+    "publisher": "Cisco Press",
+    "url": "https://www.ciscopress.com",
+    "referenced_ids": ["NW016", "NW027"]
+  },
+  {
+    "id": "SRC053",
+    "title": "Fluke Networks - Cable Testing & TIA Standards",
+    "type": "Vendor Documentation",
+    "publisher": "Fluke Networks",
+    "url": "https://www.flukenetworks.com",
+    "referenced_ids": ["NW017"]
+  },
+  {
+    "id": "SRC054",
+    "title": "Routing TCP/IP, Volume 1",
+    "type": "Textbook",
+    "publisher": "Cisco Press",
+    "url": "https://www.ciscopress.com",
+    "referenced_ids": ["NW019", "NW023"]
+  },
+  {
+    "id": "SRC055",
+    "title": "Finisar White Paper - Optics and Transceiver Compatibility",
+    "type": "Documentation",
+    "publisher": "Coherent Corp / Finisar",
+    "url": "https://www.coherent.com",
+    "referenced_ids": ["NW021"]
+  },
+  {
+    "id": "SRC056",
+    "title": "Juniper Networks Technical Documentation",
+    "type": "Vendor Documentation",
+    "publisher": "Juniper Networks",
+    "url": "https://www.juniper.net/documentation/",
+    "referenced_ids": ["NW023"]
+  },
+  {
+    "id": "SRC057",
+    "title": "Nginx Official Documentation",
+    "type": "Documentation",
+    "publisher": "F5 NGINX",
+    "url": "https://nginx.org/en/docs/",
+    "referenced_ids": ["NW024"]
+  },
+  {
+    "id": "SRC058",
+    "title": "CCNP Security/Enterprise Core Cert Guide",
+    "type": "Textbook",
+    "publisher": "Cisco Press",
+    "url": "https://www.ciscopress.com",
+    "referenced_ids": ["NW025"]
+  },
+  {
+    "id": "SRC059",
+    "title": "OpenBSD OpenSSH Manual",
+    "type": "Documentation",
+    "publisher": "OpenBSD",
+    "url": "https://www.openssh.com/manual.html",
+    "referenced_ids": ["NW026"]
+  },
+  {
+    "id": "SRC060",
+    "title": "Developing IP Multicast Networks, Volume 1",
+    "type": "Textbook",
+    "publisher": "Cisco Press",
+    "url": "https://www.ciscopress.com",
+    "referenced_ids": ["NW030"]
+  },
+  {
+    "id": "SRC061",
+    "title": "Honeywell Scanning & Mobility Support",
+    "type": "Vendor Documentation",
+    "publisher": "Honeywell",
+    "url": "https://sps.honeywell.com/us/en/support",
+    "referenced_ids": ["PR004"]
+  },
+  {
+    "id": "SRC062",
+    "title": "Wacom Support - Digitizer & Driver Diagnostics",
+    "type": "Vendor Documentation",
+    "publisher": "Wacom",
+    "url": "https://www.wacom.com/en-us/support",
+    "referenced_ids": ["PR006"]
+  },
+  {
+    "id": "SRC063",
+    "title": "Fujitsu / Ricoh Scansnap Support",
+    "type": "Vendor Documentation",
+    "publisher": "Ricoh Imaging",
+    "url": "https://pfu-us.ricoh.com/support",
+    "referenced_ids": ["PR007"]
+  },
+  {
+    "id": "SRC064",
+    "title": "Zebra Technologies Support - Thermal Printers",
+    "type": "Vendor Documentation",
+    "publisher": "Zebra Technologies",
+    "url": "https://www.zebra.com/us/en/support-downloads.html",
+    "referenced_ids": ["PR012"]
+  },
+  {
+    "id": "SRC065",
+    "title": "HTC Vive / Meta Quest Hardware Support",
+    "type": "Vendor Documentation",
+    "publisher": "HTC / Meta",
+    "url": "https://www.vive.com/us/support/",
+    "referenced_ids": ["PR013"]
+  },
+  {
+    "id": "SRC066",
+    "title": "Focusrite Support - Professional Audio Interfaces",
+    "type": "Vendor Documentation",
+    "publisher": "Focusrite",
+    "url": "https://support.focusrite.com",
+    "referenced_ids": ["PR017"]
+  },
+  {
+    "id": "SRC067",
+    "title": "Tripp Lite Support - Power & KVM Switches",
+    "type": "Vendor Documentation",
+    "publisher": "Eaton / Tripp Lite",
+    "url": "https://tripplite.eaton.com/support",
+    "referenced_ids": ["PR019"]
+  },
+  {
+    "id": "SRC068",
+    "title": "Bose Support - Audio Equipment Diagnostics",
+    "type": "Vendor Documentation",
+    "publisher": "Bose",
+    "url": "https://www.bose.com/en_us/support.html",
+    "referenced_ids": ["PR023"]
+  },
+  {
+    "id": "SRC069",
+    "title": "SMART Technologies Support - Interactive Displays",
+    "type": "Vendor Documentation",
+    "publisher": "SMART Technologies",
+    "url": "https://support.smarttech.com",
+    "referenced_ids": ["PR025"]
+  },
+  {
+    "id": "SRC070",
+    "title": "Thales Sentinel Support - Hardware Security Keys",
+    "type": "Vendor Documentation",
+    "publisher": "Thales Group",
+    "url": "https://cpc.sentinel.thales.com",
+    "referenced_ids": ["PR026"]
+  },
+  {
+    "id": "SRC071",
+    "title": "IPEVO Support - Document Cameras",
+    "type": "Vendor Documentation",
+    "publisher": "IPEVO",
+    "url": "https://www.ipevo.com/support",
+    "referenced_ids": ["PR029"]
+  },
+  {
+    "id": "SRC072",
+    "title": "Nero Support - Disc Burning Diagnostics",
+    "type": "Vendor Documentation",
+    "publisher": "Nero AG",
+    "url": "https://www.nero.com/support",
+    "referenced_ids": ["PR030"]
+  },
+  {
+    "id": "SRC073",
+    "title": "VMware Knowledge Base - Performance Tuning",
+    "type": "Vendor Documentation",
+    "publisher": "Broadcom / VMware",
+    "url": "https://kb.vmware.com",
+    "referenced_ids": ["PF010"]
+  },
+  {
+    "id": "SRC074",
+    "title": "Database System Concepts",
+    "type": "Textbook",
+    "publisher": "McGraw Hill",
+    "url": "https://www.mheducation.com",
+    "referenced_ids": ["PF012"]
+  },
+  {
+    "id": "SRC075",
+    "title": "Ableton Support - Audio Workstation Tuning",
+    "type": "Vendor Documentation",
+    "publisher": "Ableton",
+    "url": "https://help.ableton.com",
+    "referenced_ids": ["PF016"]
+  },
+  {
+    "id": "SRC076",
+    "title": "MSI Support - Motherboards & Memory",
+    "type": "Vendor Documentation",
+    "publisher": "MSI",
+    "url": "https://www.msi.com/support",
+    "referenced_ids": ["PF019"]
+  },
+  {
+    "id": "SRC077",
+    "title": "Adobe Support - Hardware Acceleration",
+    "type": "Vendor Documentation",
+    "publisher": "Adobe",
+    "url": "https://helpx.adobe.com/support.html",
+    "referenced_ids": ["PF021"]
+  },
+  {
+    "id": "SRC078",
+    "title": "OBS Studio Documentation",
+    "type": "Documentation",
+    "publisher": "OBS Project",
+    "url": "https://obsproject.com/wiki/",
+    "referenced_ids": ["PF026"]
+  },
+  {
+    "id": "SRC079",
+    "title": "CISA Cybersecurity Advisories & Guides",
+    "type": "Government Security Advisory",
+    "publisher": "Cybersecurity and Infrastructure Security Agency",
+    "url": "https://www.cisa.gov",
+    "referenced_ids": [
+      "SEC001", "SEC008", "SEC019", "SEC022", "SEC026", "SEC028"
+    ]
+  },
+  {
+    "id": "SRC080",
+    "title": "NIST Computer Security Resource Center",
+    "type": "Government Security Standard",
+    "publisher": "NIST",
+    "url": "https://csrc.nist.gov",
+    "referenced_ids": ["SEC002", "SEC020"]
+  },
+  {
+    "id": "SRC081",
+    "title": "MITRE ATT&CK Framework",
+    "type": "Framework Documentation",
+    "publisher": "MITRE Corporation",
+    "url": "https://attack.mitre.org",
+    "referenced_ids": ["SEC005", "SEC009", "SEC030"]
+  },
+  {
+    "id": "SRC082",
+    "title": "Practical Malware Analysis",
+    "type": "Textbook",
+    "publisher": "No Starch Press",
+    "url": "https://nostarch.com",
+    "referenced_ids": ["SEC005"]
+  },
+  {
+    "id": "SRC083",
+    "title": "OWASP Top 10 & Cheat Sheet Series",
+    "type": "Documentation",
+    "publisher": "OWASP Foundation",
+    "url": "https://owasp.org",
+    "referenced_ids": ["SEC010", "SEC014", "SEC023"]
+  },
+  {
+    "id": "SRC084",
+    "title": "FBI Internet Crime Complaint Center (IC3)",
+    "type": "Government Security Advisory",
+    "publisher": "FBI",
+    "url": "https://www.ic3.gov",
+    "referenced_ids": ["SEC011"]
+  },
+  {
+    "id": "SRC085",
+    "title": "FTC Consumer Advice - Security & Scams",
+    "type": "Government Security Advisory",
+    "publisher": "Federal Trade Commission",
+    "url": "https://consumer.ftc.gov",
+    "referenced_ids": ["SEC021"]
+  },
+  {
+    "id": "SRC086",
+    "title": "AWS Documentation - Security & Storage",
+    "type": "Vendor Documentation",
+    "publisher": "Amazon Web Services",
+    "url": "https://docs.aws.amazon.com",
+    "referenced_ids": ["SEC025"]
+  },
+  {
+    "id": "SRC087",
+    "title": "GitHub Docs - Security & Secret Scanning",
+    "type": "Vendor Documentation",
+    "publisher": "GitHub",
+    "url": "https://docs.github.com",
+    "referenced_ids": ["SEC029"]
+  }
+]

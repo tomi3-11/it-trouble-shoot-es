@@ -1,0 +1,692 @@
+[
+  {
+    "id": "NW001",
+    "category": "Networking",
+    "symptom": "Device has no IP address assigned and defaults to an APIPA address (169.254.x.x)",
+    "possible_cause": "DHCP server unreachable, exhausted IP address pool, or local network adapter binding failure",
+    "diagnostic_question": "Is the DHCP client service running and able to communicate with the local gateway?",
+    "recommended_solution": "Check physical cabling/Wi-Fi connection, restart DHCP client service, or release/renew IP address via ipconfig /renew.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Troubleshooting Automatic Private IP Addressing (APIPA)",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW002",
+    "category": "Networking",
+    "symptom": "IP address conflict error prompt on operating system",
+    "possible_cause": "Two network devices statically assigned the same IP address on the same local subnet",
+    "diagnostic_question": "Are there multiple devices configured with static IP addresses in the same range?",
+    "recommended_solution": "Reconfigure affected devices to use DHCP or assign a unique static IP address.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Troubleshoot IP address conflict issues",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW003",
+    "category": "Networking",
+    "symptom": "Websites load via IP address but fail to load via domain name",
+    "possible_cause": "Unreachable or misconfigured DNS server, or corrupt local DNS resolver cache",
+    "diagnostic_question": "Does pinging a public IP (e.g., 8.8.8.8) succeed while nslookup fails to resolve hostnames?",
+    "recommended_solution": "Flush local DNS cache (ipconfig /flushdns) and switch DNS server addresses to valid upstream resolvers.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cloudflare Support - Troubleshooting DNS Resolution Issues",
+        "type": "Vendor Documentation",
+        "publisher": "Cloudflare",
+        "url": "https://developers.cloudflare.com/1.1.1.1/troubleshooting/"
+      },
+      {
+        "title": "Computer Networking: A Top-Down Approach",
+        "type": "Textbook",
+        "publisher": "Pearson"
+      }
+    ]
+  },
+  {
+    "id": "NW004",
+    "category": "Networking",
+    "symptom": "Host can ping local gateway but cannot reach external internet targets",
+    "possible_cause": "Upstream router ISP gateway outage, missing default route, or WAN interface failure",
+    "diagnostic_question": "Does a traceroute fail at the first hop past the default gateway address?",
+    "recommended_solution": "Verify WAN interface status on default gateway/router and check ISP connection status.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Troubleshooting Default Gateways and Static Routes",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW005",
+    "category": "Networking",
+    "symptom": "Wi-Fi connection drops frequently when moving around building",
+    "possible_cause": "Insufficient Access Point (AP) signal overlap, rogue AP interference, or misconfigured roaming thresholds",
+    "diagnostic_question": "Does the Received Signal Strength Indicator (RSSI) drop below -75 dBm before handoff occurs?",
+    "recommended_solution": "Adjust AP transmit power levels, enable 802.11r/k/v fast roaming standards, and optimize channel selection.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Aruba Networks - WLAN Roaming Troubleshooting Guide",
+        "type": "Vendor Documentation",
+        "publisher": "HPE Aruba Networking",
+        "url": "https://www.arubanetworks.com/support-services/"
+      },
+      {
+        "title": "CWNA: Certified Wireless Network Administrator Study Guide",
+        "type": "Textbook",
+        "publisher": "Sybex"
+      }
+    ]
+  },
+  {
+    "id": "NW006",
+    "category": "Networking",
+    "symptom": "Excessive latency and packet loss during large data transfers",
+    "possible_cause": "Network interface speed/duplex mismatch or overloaded switch backplane",
+    "diagnostic_question": "Are interface statistics reporting high counts of CRC errors, collisions, or late collisions?",
+    "recommended_solution": "Configure both ends of the Ethernet link to Auto-Negotiation or hardcode matching speed and full-duplex settings.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Configuring and Troubleshooting Ethernet 10/100/1000Mb Auto-Negotiation",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW007",
+    "category": "Networking",
+    "symptom": "Entire network switch slows to a crawl and link lights flash rapidly in sync",
+    "possible_cause": "Broadcast storm caused by a physical switching loop without Spanning Tree Protocol (STP)",
+    "diagnostic_question": "Is Spanning Tree Protocol (STP) enabled on all managed switches in the topology?",
+    "recommended_solution": "Enable STP (802.1D / 802.1w) on all switches and disconnect redundant unmanaged loops.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Understanding and Configuring Spanning Tree Protocol (STP)",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "Computer Networking: A Top-Down Approach",
+        "type": "Textbook",
+        "publisher": "Pearson"
+      }
+    ]
+  },
+  {
+    "id": "NW008",
+    "category": "Networking",
+    "symptom": "VPN client connects successfully but cannot reach internal subnet resources",
+    "possible_cause": "Missing split-tunnel routing entries or firewall blocking IPsec/SSL VPN traffic",
+    "diagnostic_question": "Are internal subnets routed through the virtual network adapter interface in the client route table?",
+    "recommended_solution": "Update VPN gateway configuration to push corporate route tables to connecting clients.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Palo Alto Networks - Troubleshooting GlobalProtect Remote Access VPN",
+        "type": "Vendor Documentation",
+        "publisher": "Palo Alto Networks",
+        "url": "https://docs.paloaltonetworks.com"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW009",
+    "category": "Networking",
+    "symptom": "High packet fragmentation and failure to reach specific websites with large payloads",
+    "possible_cause": "Maximum Transmission Unit (MTU) size misconfiguration along path",
+    "diagnostic_question": "Does pinging with the 'Do Not Fragment' bit set (ping -f -l 1472) fail across the path?",
+    "recommended_solution": "Adjust network interface MTU size or enable Path MTU Discovery (PMTUD) on intermediate routers.",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "title": "Cisco Support - Resolve IP Fragmentation, MTU, MSS, and PMTUD Issues",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "TCP/IP Illustrated, Volume 1: The Protocols",
+        "type": "Textbook",
+        "publisher": "Addison-Wesley"
+      }
+    ]
+  },
+  {
+    "id": "NW010",
+    "category": "Networking",
+    "symptom": "Wi-Fi network visible but clients fail authentication repeatedly",
+    "possible_cause": "RADIUS server certificate expiration, shared key mismatch, or 802.1X EAP configuration failure",
+    "diagnostic_question": "Are RADIUS authentication logs showing access-reject packets for the connecting client identity?",
+    "recommended_solution": "Renew RADIUS server SSL/TLS certificates and re-align client EAP settings.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco ISE Troubleshooting Guide - 802.1X Authentication Failures",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CWNA: Certified Wireless Network Administrator Study Guide",
+        "type": "Textbook",
+        "publisher": "Sybex"
+      }
+    ]
+  },
+  {
+    "id": "NW011",
+    "category": "Networking",
+    "symptom": "Internal host cannot be accessed from public internet via port forwarding",
+    "possible_cause": "Double NAT situation, firewall blocking destination port, or missing NAT forwarding rule",
+    "diagnostic_question": "Is the WAN IP address on the primary edge router a publicly routable IP address?",
+    "recommended_solution": "Remove secondary NAT router or set ISP modem to Bridge Mode, and confirm port forwarding rules.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "NETGEAR Support - How to Fix Double NAT on Your Network",
+        "type": "Vendor Documentation",
+        "publisher": "NETGEAR",
+        "url": "https://kb.netgear.com"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW012",
+    "category": "Networking",
+    "symptom": "Slow wireless network performance in high-density deployment area",
+    "possible_cause": "Co-Channel Interference (CCI) on overlapping 2.4GHz channels",
+    "diagnostic_question": "Are multiple Access Points operating on non-standard overlapping 2.4GHz channels (other than 1, 6, 11)?",
+    "recommended_solution": "Migrate clients to 5GHz/6GHz bands and enforce channel plan restricted to non-overlapping channels.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "CWNP White Paper - Co-Channel Interference and Channel Management",
+        "type": "Documentation",
+        "publisher": "Certified Wireless Network Professional",
+        "url": "https://www.cwnp.com"
+      },
+      {
+        "title": "CWNA: Certified Wireless Network Administrator Study Guide",
+        "type": "Textbook",
+        "publisher": "Sybex"
+      }
+    ]
+  },
+  {
+    "id": "NW013",
+    "category": "Networking",
+    "symptom": "Network connection active but unable to resolve names via local active directory domain",
+    "possible_cause": "Primary DNS client setting pointing to external DNS (e.g., 8.8.8.8) instead of internal Domain Controller",
+    "diagnostic_question": "Is the local NIC's primary DNS address set to the local Active Directory DNS server?",
+    "recommended_solution": "Reconfigure client DNS settings to point exclusively to internal Domain Controller DNS servers.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Microsoft Learn - Guidelines for DNS client settings in Windows Server",
+        "type": "Vendor Documentation",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW014",
+    "category": "Networking",
+    "symptom": "Security scanner flags vulnerability due to unencrypted telnet/http traffic across WAN",
+    "possible_cause": "Insecure management protocols enabled on network infrastructure hardware",
+    "diagnostic_question": "Are TCP ports 23 (Telnet) or 80 (HTTP) open on network switch management interfaces?",
+    "recommended_solution": "Disable Telnet and HTTP, and enforce SSHv2 and HTTPS for device administration.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Security Advisory - Securing Switch Management Interfaces",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW015",
+    "category": "Networking",
+    "symptom": "Power over Ethernet (PoE) IP Phone or Security Camera fails to power on",
+    "possible_cause": "PoE power budget exceeded on switch port or mismatched PoE standard (802.3af vs 802.3at)",
+    "diagnostic_question": "Is the switch port reporting a PoE inline power allocation error or over-subscription status?",
+    "recommended_solution": "Verify switch total power budget, upgrade to an 802.3at (PoE+) port, or add a dedicated PoE injector.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Troubleshooting Power over Ethernet (PoE)",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW016",
+    "category": "Networking",
+    "symptom": "Devices on VLAN 10 cannot communicate with devices on VLAN 20",
+    "possible_cause": "Missing Inter-VLAN routing configuration or trunk link misconfigured on router/switch",
+    "diagnostic_question": "Is an SVI (Switch Virtual Interface) or Router-on-a-Stick sub-interface configured for both VLANs?",
+    "recommended_solution": "Configure Inter-VLAN routing on Layer 3 switch or router, and ensure 802.1Q trunking is allowed across switches.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Configuring Inter-VLAN Routing",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CCNA 200-301 Official Cert Guide, Volume 1",
+        "type": "Textbook",
+        "publisher": "Cisco Press"
+      }
+    ]
+  },
+  {
+    "id": "NW017",
+    "category": "Networking",
+    "symptom": "Intermittent packet drops across structured Ethernet cable runs over long distances",
+    "possible_cause": "Ethernet cable run exceeds 100-meter (328 ft) Category 5e/6 distance limitation",
+    "diagnostic_question": "Does a Time-Domain Reflectometer (TDR) test report cable length exceeding maximum specifications?",
+    "recommended_solution": "Install an intermediate network switch, signal repeater, or replace long copper run with fiber optic cabling.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Fluke Networks - Testing Twisted Pair Cabling to ANSI/TIA-568 Standards",
+        "type": "Vendor Documentation",
+        "publisher": "Fluke Networks",
+        "url": "https://www.flukenetworks.com"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW018",
+    "category": "Networking",
+    "symptom": "VoIP calls exhibit jitter, robotic audio quality, and dropped sentences",
+    "possible_cause": "Lack of Quality of Service (QoS) prioritization causing RTP packet queuing delays",
+    "diagnostic_question": "Are DSCP/CoS priority tags (EF/CS5) stripped or ignored on the egress router interfaces?",
+    "recommended_solution": "Implement QoS policy mapping (Low Latency Queuing) to prioritize voice traffic (RTP) over data traffic.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Quality of Service (QoS) Voice Architecture Design Guide",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "Computer Networking: A Top-Down Approach",
+        "type": "Textbook",
+        "publisher": "Pearson"
+      }
+    ]
+  },
+  {
+    "id": "NW019",
+    "category": "Networking",
+    "symptom": "BGP routing table instability causes entire site internet circuit to flap",
+    "possible_cause": "BGP Keepalive timer expiration or unstable WAN physical circuit link",
+    "diagnostic_question": "Do router system logs show 'BGP Neighbor Down: Peer Hold Timer Expired' error messages?",
+    "recommended_solution": "Stabilize physical WAN line, clear flapping routes, or adjust BGP holddown and keepalive timers.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Troubleshooting BGP Neighbor Connection Issues",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "Routing TCP/IP, Volume 1",
+        "type": "Textbook",
+        "publisher": "Cisco Press"
+      }
+    ]
+  },
+  {
+    "id": "NW020",
+    "category": "Networking",
+    "symptom": "Network administrator cannot manage remote switch, console cable shows garbage characters",
+    "possible_cause": "Baud rate mismatch between terminal emulator software and serial port interface",
+    "diagnostic_question": "Is the serial terminal software set to 9600 Baud, 8 Data Bits, No Parity, 1 Stop Bit (9600-8-N-1)?",
+    "recommended_solution": "Adjust terminal emulator serial connection settings to match switch console specifications.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Terminal Settings for Console Port Access",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW021",
+    "category": "Networking",
+    "symptom": "Fiber optic link fails to initiate light link status between two switches",
+    "possible_cause": "Tx/Rx optical strand reversal or mismatched SFP transceiver types (Single-Mode vs Multi-Mode)",
+    "diagnostic_question": "Are the transmitter (Tx) and receiver (Rx) fiber connectors crossed properly on one end?",
+    "recommended_solution": "Swap Tx and Rx fiber connectors on one patch cable end and verify matching SFP optical wavelengths.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Finisar White Paper - Optics and Transceiver Compatibility Guide",
+        "type": "Documentation",
+        "publisher": "Coherent Corp / Finisar",
+        "url": "https://www.coherent.com"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW022",
+    "category": "Networking",
+    "symptom": "Hosts on network experience sudden loss of connectivity and traffic is redirected through an unknown MAC address",
+    "possible_cause": "ARP Poisoning / ARP Spoofing attack on the local subnet broadcast domain",
+    "diagnostic_question": "Does the local ARP table show duplicate MAC addresses mapped to different IP addresses?",
+    "recommended_solution": "Enable Dynamic ARP Inspection (DAI) and DHCP Snooping on local managed network switches.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Configuring Dynamic ARP Inspection (DAI)",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CompTIA Security+ SY0-701 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW023",
+    "category": "Networking",
+    "symptom": "Network monitoring tool alerts to high latency due to asymmetrical routing",
+    "possible_cause": "Traffic taking one path to destination and returning via a completely different path",
+    "diagnostic_question": "Do outbound and inbound packet traceroutes show differing path hops across intermediate routers?",
+    "recommended_solution": "Re-align IGP metrics (OSPF/EIGRP) or BGP local preference attributes to force symmetric pathing.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Juniper Networks Technical Documentation - Asymmetric Routing Resolution",
+        "type": "Vendor Documentation",
+        "publisher": "Juniper Networks",
+        "url": "https://www.juniper.net/documentation/"
+      },
+      {
+        "title": "Routing TCP/IP, Volume 1",
+        "type": "Textbook",
+        "publisher": "Cisco Press"
+      }
+    ]
+  },
+  {
+    "id": "NW024",
+    "category": "Networking",
+    "symptom": "Web browser returns 'ERR_TOO_MANY_REDIRECTS' when accessing web application",
+    "possible_cause": "Infinite HTTP to HTTPS redirection loop caused by SSL offloading misconfiguration on load balancer",
+    "diagnostic_question": "Is the reverse proxy or load balancer stripping the X-Forwarded-Proto header before passing traffic to backend?",
+    "recommended_solution": "Configure load balancer to pass X-Forwarded-Proto headers and update application host redirection rules.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Nginx Documentation - Configuring HTTPS and Reverse Proxy Headers",
+        "type": "Documentation",
+        "publisher": "F5 NGINX",
+        "url": "https://nginx.org/en/docs/"
+      },
+      {
+        "title": "TCP/IP Illustrated, Volume 1: The Protocols",
+        "type": "Textbook",
+        "publisher": "Addison-Wesley"
+      }
+    ]
+  },
+  {
+    "id": "NW025",
+    "category": "Networking",
+    "symptom": "Dynamic routing protocols fail to establish neighbor relationships across point-to-point link",
+    "possible_cause": "OSPF Hello/Dead interval mismatch or MTU mismatch between adjacent router interfaces",
+    "diagnostic_question": "Do the interface OSPF settings show identical Hello and Dead timer values on both ends?",
+    "recommended_solution": "Align OSPF Hello/Dead intervals and interface MTU settings on adjacent router interfaces.",
+    "severity": "High",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Troubleshooting OSPF Neighbor States",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CCNP Security/Enterprise Core Cert Guide",
+        "type": "Textbook",
+        "publisher": "Cisco Press"
+      }
+    ]
+  },
+  {
+    "id": "NW026",
+    "category": "Networking",
+    "symptom": "Remote SSH session drops after a few minutes of inactivity",
+    "possible_cause": "Stateful firewall or NAT gateway dropping idle TCP session state mappings",
+    "diagnostic_question": "Does adding ServerAliveInterval configuration parameters to SSH client prevent disconnections?",
+    "recommended_solution": "Configure ClientAliveInterval on SSH daemon or ServerAliveInterval in SSH client configuration.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "OpenBSD OpenSSH Manual - Client Configuration Settings",
+        "type": "Documentation",
+        "publisher": "OpenBSD",
+        "url": "https://www.openssh.com/manual.html"
+      },
+      {
+        "title": "UNIX and Linux System Administration Handbook",
+        "type": "Textbook",
+        "publisher": "Addison-Wesley"
+      }
+    ]
+  },
+  {
+    "id": "NW027",
+    "category": "Networking",
+    "symptom": "Switch trunk link fails to carry traffic for newly created VLANs",
+    "possible_cause": "VLAN not added to trunk allowed list or missing creation in global switch VLAN database",
+    "diagnostic_question": "Is the new VLAN ID listed in the output of 'show interfaces trunk' under allowed VLANs?",
+    "recommended_solution": "Create the VLAN in the global switch database and add the VLAN ID to the trunk allowed list.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Troubleshooting VLAN Trunking Protocol (VTP) and Trunks",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CCNA 200-301 Official Cert Guide, Volume 1",
+        "type": "Textbook",
+        "publisher": "Cisco Press"
+      }
+    ]
+  },
+  {
+    "id": "NW028",
+    "category": "Networking",
+    "symptom": "SNMP network monitoring software reports missing performance telemetry from edge router",
+    "possible_cause": "SNMP community string mismatch, ACL blocking UDP port 161, or wrong SNMP version configured",
+    "diagnostic_question": "Is UDP port 161 open and allowed from the SNMP polling server IP in the router ACL?",
+    "recommended_solution": "Update SNMP community string/credentials and update access control lists on target device.",
+    "severity": "Low",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Configuring SNMP Community Strings and Access Lists",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW029",
+    "category": "Networking",
+    "symptom": "Network device fails to acquire IP address via MAC-based static DHCP reservation",
+    "possible_cause": "Client MAC address misconfigured on DHCP server reservation table or client using randomized MAC address",
+    "diagnostic_question": "Is the client device OS configured to use a Private/Randomized MAC address for connection?",
+    "recommended_solution": "Disable Private/Randomized MAC address setting on client or update DHCP reservation entry.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Apple Support - Use private Wi-Fi addresses on Apple devices",
+        "type": "Vendor Documentation",
+        "publisher": "Apple Inc.",
+        "url": "https://support.apple.com"
+      },
+      {
+        "title": "CompTIA Network+ N10-008 Cert Guide",
+        "type": "Textbook",
+        "publisher": "Pearson IT Certification"
+      }
+    ]
+  },
+  {
+    "id": "NW030",
+    "category": "Networking",
+    "symptom": "Multicast video stream drops or fails to distribute past local switch port",
+    "possible_cause": "IGMP Snooping enabled on switch without an active IGMP querier on the subnet",
+    "diagnostic_question": "Is an IGMP querier configured on the Layer 3 switch or router interface for the VLAN?",
+    "recommended_solution": "Enable IGMP Querier functionality on the subnet router/switch or configure static multicast joins.",
+    "severity": "Medium",
+    "confidence": "High",
+    "sources": [
+      {
+        "title": "Cisco Support - Understanding IGMP Snooping and IGMP Queriers",
+        "type": "Vendor Documentation",
+        "publisher": "Cisco Systems",
+        "url": "https://www.cisco.com/c/en/us/support/index.html"
+      },
+      {
+        "title": "Developing IP Multicast Networks, Volume 1",
+        "type": "Textbook",
+        "publisher": "Cisco Press"
+      }
+    ]
+  }
+]
