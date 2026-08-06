@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Troubleshooting Expert System</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .header p {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .symptom-btn {
+            padding: 10px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            text-align: left;
+        }
+        .symptom-btn:hover {
+            border-color: #3b82f6;
+            background: #f8fafc;
+        }
+        .symptom-btn.selected {
+            border-color: #3b82f6;
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+        .btn-success {
+            background: #22c55e;
+            color: white;
+        }
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #d1d5db;
+            color: #334155;
+        }
+        .result-box {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .result-box .disease {
+            font-size: 20px;
+            font-weight: 700;
+            color: #166534;
+        }
+        .result-box .confidence {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .result-box .confidence.high {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .result-box .confidence.medium {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+        .result-box .confidence.low {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .explanation-box {
+            background: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 16px;
+            margin-top: 12px;
+            border-radius: 4px;
+        }
+        .selected-symptoms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 0;
+        }
+        .selected-symptoms .tag {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .stat {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat .number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .stat .label {
+            font-size: 13px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🛠️ IT Troubleshooting Expert System</h1>
+            <p>Select your symptoms to get a diagnosis</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats" id="statsArea">
+            <div class="stat">
+                <div class="number" id="symptomCount">0</div>
+                <div class="label">Symptoms Selected</div>
+            </div>
+            <div class="stat">
+                <div class="number" id="ruleCount">0</div>
+                <div class="label">Rules Available</div>
+            </div>
+            <div class="stat">
+                <div class="number" id="diagnosisCount">0</div>
+                <div class="label">Diagnoses Run</div>
+            </div>
+        </div>
+
+        <!-- Symptom Selection -->
+        <div class="card">
+            <h2>📍 Select Your Symptoms</h2>
+            <div class="symptom-grid" id="symptomGrid">
+                <!-- Symptoms will be populated by JavaScript -->
+            </div>
+            <div class="selected-symptoms" id="selectedSymptoms">
+                <span style="color:#94a3b8; font-size:14px;">No symptoms selected</span>
+            </div>
+            <div style="display: flex; gap: 12px; margin-top: 16px;">
+                <button class="btn btn-primary" onclick="runDiagnosis()">🔍 Diagnose</button>
+                <button class="btn btn-outline" onclick="clearSymptoms()">Clear All</button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultArea"></div>
+
+        <!-- Explanation -->
+        <div id="explanationArea"></div>
+
+        <!-- History -->
+        <div class="card" id="historyCard">
+            <h2>📋 Diagnosis History</h2>
+            <div id="historyList">
+                <p style="color:#94a3b8;">No diagnoses yet</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== KNOWLEDGE BASE =====
+        const SYMPTOMS = [
+            'Fever', 'Headache', 'Chills', 'Sweating', 'Fatigue',
+            'Muscle Pain', 'Nausea', 'Vomiting', 'Diarrhea', 
+            'Abdominal Pain', 'Cough', 'Runny Nose', 'Sneezing',
+            'Sore Throat', 'Loss of Appetite', 'Rash', 'Joint Pain',
+            'Confusion', 'Bleeding', 'Yellow Skin'
+        ];
+
+        const RULES = [
+            {
+                id: 'R-MAL-001',
+                disease: 'Malaria',
+                confidence: 'High',
+                conditions: ['Fever', 'Headache', 'Chills', 'Sweating', 'Fatigue'],
+                explanation: 'Classic malaria presentation with fever, chills, and sweating',
+                treatment: 'Antimalarial medication (Artemisinin-based combination therapy)',
+                referral: 'Immediate medical consultation required'
+            },
+            {
+                id: 'R-MAL-002',
+                disease: 'Malaria',
+                confidence: 'Medium',
+                conditions: ['Fever', 'Chills', 'Sweating', 'Muscle Pain'],
+                explanation: 'Malaria with prominent muscle pain and fever',
+                treatment: 'Antimalarial medication and supportive care',
+                referral: 'Medical consultation recommended'
+            },
+            {
+                id: 'R-TYPH-001',
+                disease: 'Typhoid Fever',
+                confidence: 'High',
+                conditions: ['Fever', 'Headache', 'Abdominal Pain', 'Loss of Appetite', 'Constipation'],
+                explanation: 'Classic typhoid presentation with fever and abdominal symptoms',
+                treatment: 'Antibiotics (Azithromycin or Ceftriaxone)',
+                referral: 'Medical consultation required'
+            },
+            {
+                id: 'R-TYPH-002',
+                disease: 'Typhoid Fever',
+                confidence: 'Medium',
+                conditions: ['Fever', 'Headache', 'Fatigue', 'Diarrhea'],
+                explanation: 'Atypical typhoid with diarrheal presentation',
+                treatment: 'Antibiotics and supportive care',
+                referral: 'Medical consultation recommended'
+            },
+            {
+                id: 'R-COL-001',
+                disease: 'Common Cold',
+                confidence: 'High',
+                conditions: ['Runny Nose', 'Sneezing', 'Cough', 'Sore Throat'],
+                explanation: 'Classic viral upper respiratory infection',
+                treatment: 'Rest, hydration, symptomatic relief',
+                referral: 'Self-care; seek care if symptoms worsen'
+            },
+            {
+                id: 'R-COL-002',
+                disease: 'Common Cold',
+                confidence: 'High',
+                conditions: ['Runny Nose', 'Sneezing', 'Cough', 'Headache'],
+                explanation: 'Upper respiratory infection with mild systemic symptoms',
+                treatment: 'Rest, hydration, over-the-counter medication',
+                referral: 'Self-care'
+            },
+            {
+                id: 'R-DIFF-001',
+                disease: 'Viral Infection (Unspecified)',
+                confidence: 'Medium',
+                conditions: ['Fever', 'Fatigue', 'Muscle Pain'],
+                explanation: 'Non-specific viral syndrome',
+                treatment: 'Rest, hydration, symptomatic relief',
+                referral: 'Monitor symptoms; consult if worsens'
+            }
+        ];
+
+        // ===== STATE =====
+        let selectedSymptoms = [];
+        let diagnosisHistory = [];
+        let diagnosisCount = 0;
+
+        // ===== INIT =====
+        function init() {
+            renderSymptoms();
+            updateStats();
+            document.getElementById('ruleCount').textContent = RULES.length;
+        }
+
+        // ===== RENDER SYMPTOMS =====
+        function renderSymptoms() {
+            const grid = document.getElementById('symptomGrid');
+            grid.innerHTML = '';
+            SYMPTOMS.forEach(symptom => {
+                const btn = document.createElement('button');
+                btn.className = 'symptom-btn';
+                btn.textContent = symptom;
+                btn.dataset.symptom = symptom;
+                btn.onclick = () => toggleSymptom(symptom, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        // ===== TOGGLE SYMPTOM =====
+        function toggleSymptom(symptom, btn) {
+            const index = selectedSymptoms.indexOf(symptom);
+            if (index === -1) {
+                selectedSymptoms.push(symptom);
+                btn.classList.add('selected');
+            } else {
+                selectedSymptoms.splice(index, 1);
+                btn.classList.remove('selected');
+            }
+            updateSelectedSymptoms();
+            updateStats();
+        }
+
+        // ===== UPDATE SELECTED SYMPTOMS DISPLAY =====
+        function updateSelectedSymptoms() {
+            const container = document.getElementById('selectedSymptoms');
+            if (selectedSymptoms.length === 0) {
+                container.innerHTML = '<span style="color:#94a3b8; font-size:14px;">No symptoms selected</span>';
+                return;
+            }
+            container.innerHTML = selectedSymptoms.map(s => 
+                `<span class="tag">${s}</span>`
+            ).join('');
+        }
+
+        // ===== UPDATE STATS =====
+        function updateStats() {
+            document.getElementById('symptomCount').textContent = selectedSymptoms.length;
+        }
+
+        // ===== CLEAR SYMPTOMS =====
+        function clearSymptoms() {
+            selectedSymptoms = [];
+            document.querySelectorAll('.symptom-btn').forEach(btn => btn.classList.remove('selected'));
+            updateSelectedSymptoms();
+            updateStats();
+            document.getElementById('resultArea').innerHTML = '';
+            document.getElementById('explanationArea').innerHTML = '';
+        }
+
+        // ===== RUN DIAGNOSIS =====
+        function runDiagnosis() {
+            if (selectedSymptoms.length === 0) {
+                document.getElementById('resultArea').innerHTML = `
+                    <div class="card" style="border-color: #f59e0b;">
+                        <p style="color: #92400e;">⚠️ Please select at least one symptom.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const results = diagnose(selectedSymptoms);
+            displayResults(results);
+            addToHistory(selectedSymptoms, results);
+            diagnosisCount++;
+            document.getElementById('diagnosisCount').textContent = diagnosisCount;
+        }
+
+        // ===== DIAGNOSE ENGINE =====
+        function diagnose(symptoms) {
+            const results = [];
+            const symptomSet = new Set(symptoms);
+
+            RULES.forEach(rule => {
+                const conditions = rule.conditions;
+                const matched = conditions.filter(c => symptomSet.has(c));
+                const matchCount = matched.length;
+                const total = conditions.length;
+                
+                if (matchCount >= 1) {
+                    const confidence = Math.round((matchCount / total) * 100);
+                    results.push({
+                        ...rule,
+                        matchedSymptoms: matched,
+                        matchCount: matchCount,
+                        totalConditions: total,
+                        confidenceScore: Math.min(confidence, 100)
+                    });
+                }
+            });
+
+            // Sort by confidence score
+            results.sort((a, b) => b.confidenceScore - a.confidenceScore);
+            return results;
+        }
+
+        // ===== DISPLAY RESULTS =====
+        function displayResults(results) {
+            const area = document.getElementById('resultArea');
+            
+            if (results.length === 0) {
+                area.innerHTML = `
+                    <div class="card">
+                        <p>No matching diagnosis found. Please consult a healthcare professional.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Show top 3 results
+            const topResults = results.slice(0, 3);
+            let html = '';
+            
+            topResults.forEach((result, index) => {
+                const confidenceClass = result.confidenceScore >= 70 ? 'high' : 
+                                       result.confidenceScore >= 40 ? 'medium' : 'low';
+                const isPrimary = index === 0;
+                
+                html += `
+                    <div class="result-box" style="${isPrimary ? 'border-color: #22c55e;' : ''}">
+                        ${isPrimary ? '<span style="color: #22c55e; font-weight: 700;">🏆 Primary Diagnosis</span>' : ''}
+                        <div class="disease">${result.disease}</div>
+                        <span class="confidence ${confidenceClass}">${result.confidenceScore}% Confidence</span>
+                        <p style="margin-top: 12px;"><strong>Matched Symptoms:</strong> ${result.matchedSymptoms.join(', ')}</p>
+                        <p><strong>Explanation:</strong> ${result.explanation}</p>
+                        <p><strong>Treatment:</strong> ${result.treatment}</p>
+                        <p><strong>Referral:</strong> ${result.referral}</p>
+                        <button class="btn btn-outline btn-sm" onclick="showExplanation('${result.id}')" style="margin-top: 8px;">
+                            💡 Explain This Diagnosis
+                        </button>
+                    </div>
+                `;
+            });
+
+            area.innerHTML = html;
+        }
+
+        // ===== SHOW EXPLANATION =====
+        function showExplanation(ruleId) {
+            const rule = RULES.find(r => r.id === ruleId);
+            if (!rule) return;
+
+            const area = document.getElementById('explanationArea');
+            area.innerHTML = `
+                <div class="card">
+                    <h3>💡 How This Diagnosis Was Reached</h3>
+                    <div class="explanation-box">
+                        <p><strong>Rule:</strong> ${rule.id}</p>
+                        <p><strong>Disease:</strong> ${rule.disease}</p>
+                        <p><strong>Why this diagnosis?</strong> ${rule.explanation}</p>
+                        <p><strong>How it was determined:</strong> The system matched your symptoms (${selectedSymptoms.join(', ')}) against our knowledge base and found that ${rule.conditions.join(', ')} are characteristic of ${rule.disease}.</p>
+                        <p><strong>Confidence:</strong> ${rule.confidence} (${rule.confidenceScore || 'N/A'}%)</p>
+                        <p><strong>Treatment:</strong> ${rule.treatment}</p>
+                        <p><strong>Sources:</strong> WHO Guidelines, CDC Resources, Medical Textbooks</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="document.getElementById('explanationArea').innerHTML = ''">
+                        Close Explanation
+                    </button>
+                </div>
+            `;
+        }
+
+        // ===== ADD TO HISTORY =====
+        function addToHistory(symptoms, results) {
+            const top = results[0];
+            const historyItem = {
+                id: `D${String(diagnosisCount + 1).padStart(3, '0')}`,
+                date: new Date().toLocaleString(),
+                symptoms: symptoms.join(', '),
+                diagnosis: top ? top.disease : 'No diagnosis',
+                confidence: top ? `${top.confidenceScore}%` : 'N/A',
+                status: top && top.confidenceScore >= 70 ? 'Resolved' : 'Pending'
+            };
+            diagnosisHistory.push(historyItem);
+            renderHistory();
+        }
+
+        // ===== RENDER HISTORY =====
+        function renderHistory() {
+            const container = document.getElementById('historyList');
+            if (diagnosisHistory.length === 0) {
+                container.innerHTML = '<p style="color:#94a3b8;">No diagnoses yet</p>';
+                return;
+            }
+            
+            container.innerHTML = diagnosisHistory.map(item => `
+                <div style="padding: 12px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong>${item.id}</strong> - ${item.diagnosis}
+                        <span style="font-size: 13px; color: #64748b; margin-left: 12px;">${item.symptoms}</span>
+                    </div>
+                    <div>
+                        <span style="font-size: 13px; color: #64748b;">${item.confidence}</span>
+                        <span style="margin-left: 12px; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; background: ${item.status === 'Resolved' ? '#dcfce7' : '#fef9c3'}; color: ${item.status === 'Resolved' ? '#166534' : '#854d0e'};">${item.status}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== INIT ON LOAD =====
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Troubleshooting Expert System</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .header p {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .symptom-btn {
+            padding: 10px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            text-align: left;
+        }
+        .symptom-btn:hover {
+            border-color: #3b82f6;
+            background: #f8fafc;
+        }
+        .symptom-btn.selected {
+            border-color: #3b82f6;
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+        .btn-success {
+            background: #22c55e;
+            color: white;
+        }
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #d1d5db;
+            color: #334155;
+        }
+        .result-box {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .result-box .disease {
+            font-size: 20px;
+            font-weight: 700;
+            color: #166534;
+        }
+        .result-box .confidence {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .result-box .confidence.high {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .result-box .confidence.medium {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+        .result-box .confidence.low {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .explanation-box {
+            background: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 16px;
+            margin-top: 12px;
+            border-radius: 4px;
+        }
+        .selected-symptoms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 0;
+        }
+        .selected-symptoms .tag {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .stat {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat .number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .stat .label {
+            font-size: 13px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🛠️ IT Troubleshooting Expert System</h1>
+            <p>Select your symptoms to get a diagnosis</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats" id="statsArea">
+            <div class="stat">
+                <div class="number" id="symptomCount">0</div>
+                <div class="label">Symptoms Selected</div>
+            </div>
+            <div class="stat">
+                <div class="number" id="ruleCount">0</div>
+                <div class="label">Rules Available</div>
+            </div>
+            <div class="stat">
+                <div class="number" id="diagnosisCount">0</div>
+                <div class="label">Diagnoses Run</div>
+            </div>
+        </div>
+
+        <!-- Symptom Selection -->
+        <div class="card">
+            <h2>📍 Select Your Symptoms</h2>
+            <div class="symptom-grid" id="symptomGrid">
+                <!-- Symptoms will be populated by JavaScript -->
+            </div>
+            <div class="selected-symptoms" id="selectedSymptoms">
+                <span style="color:#94a3b8; font-size:14px;">No symptoms selected</span>
+            </div>
+            <div style="display: flex; gap: 12px; margin-top: 16px;">
+                <button class="btn btn-primary" onclick="runDiagnosis()">🔍 Diagnose</button>
+                <button class="btn btn-outline" onclick="clearSymptoms()">Clear All</button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultArea"></div>
+
+        <!-- Explanation -->
+        <div id="explanationArea"></div>
+
+        <!-- History -->
+        <div class="card" id="historyCard">
+            <h2>📋 Diagnosis History</h2>
+            <div id="historyList">
+                <p style="color:#94a3b8;">No diagnoses yet</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== KNOWLEDGE BASE =====
+        const SYMPTOMS = [
+            'Fever', 'Headache', 'Chills', 'Sweating', 'Fatigue',
+            'Muscle Pain', 'Nausea', 'Vomiting', 'Diarrhea', 
+            'Abdominal Pain', 'Cough', 'Runny Nose', 'Sneezing',
+            'Sore Throat', 'Loss of Appetite', 'Rash', 'Joint Pain',
+            'Confusion', 'Bleeding', 'Yellow Skin'
+        ];
+
+        const RULES = [
+            {
+                id: 'R-MAL-001',
+                disease: 'Malaria',
+                confidence: 'High',
+                conditions: ['Fever', 'Headache', 'Chills', 'Sweating', 'Fatigue'],
+                explanation: 'Classic malaria presentation with fever, chills, and sweating',
+                treatment: 'Antimalarial medication (Artemisinin-based combination therapy)',
+                referral: 'Immediate medical consultation required'
+            },
+            {
+                id: 'R-MAL-002',
+                disease: 'Malaria',
+                confidence: 'Medium',
+                conditions: ['Fever', 'Chills', 'Sweating', 'Muscle Pain'],
+                explanation: 'Malaria with prominent muscle pain and fever',
+                treatment: 'Antimalarial medication and supportive care',
+                referral: 'Medical consultation recommended'
+            },
+            {
+                id: 'R-TYPH-001',
+                disease: 'Typhoid Fever',
+                confidence: 'High',
+                conditions: ['Fever', 'Headache', 'Abdominal Pain', 'Loss of Appetite', 'Constipation'],
+                explanation: 'Classic typhoid presentation with fever and abdominal symptoms',
+                treatment: 'Antibiotics (Azithromycin or Ceftriaxone)',
+                referral: 'Medical consultation required'
+            },
+            {
+                id: 'R-TYPH-002',
+                disease: 'Typhoid Fever',
+                confidence: 'Medium',
+                conditions: ['Fever', 'Headache', 'Fatigue', 'Diarrhea'],
+                explanation: 'Atypical typhoid with diarrheal presentation',
+                treatment: 'Antibiotics and supportive care',
+                referral: 'Medical consultation recommended'
+            },
+            {
+                id: 'R-COL-001',
+                disease: 'Common Cold',
+                confidence: 'High',
+                conditions: ['Runny Nose', 'Sneezing', 'Cough', 'Sore Throat'],
+                explanation: 'Classic viral upper respiratory infection',
+                treatment: 'Rest, hydration, symptomatic relief',
+                referral: 'Self-care; seek care if symptoms worsen'
+            },
+            {
+                id: 'R-COL-002',
+                disease: 'Common Cold',
+                confidence: 'High',
+                conditions: ['Runny Nose', 'Sneezing', 'Cough', 'Headache'],
+                explanation: 'Upper respiratory infection with mild systemic symptoms',
+                treatment: 'Rest, hydration, over-the-counter medication',
+                referral: 'Self-care'
+            },
+            {
+                id: 'R-DIFF-001',
+                disease: 'Viral Infection (Unspecified)',
+                confidence: 'Medium',
+                conditions: ['Fever', 'Fatigue', 'Muscle Pain'],
+                explanation: 'Non-specific viral syndrome',
+                treatment: 'Rest, hydration, symptomatic relief',
+                referral: 'Monitor symptoms; consult if worsens'
+            }
+        ];
+
+        // ===== STATE =====
+        let selectedSymptoms = [];
+        let diagnosisHistory = [];
+        let diagnosisCount = 0;
+
+        // ===== INIT =====
+        function init() {
+            renderSymptoms();
+            updateStats();
+            document.getElementById('ruleCount').textContent = RULES.length;
+        }
+
+        // ===== RENDER SYMPTOMS =====
+        function renderSymptoms() {
+            const grid = document.getElementById('symptomGrid');
+            grid.innerHTML = '';
+            SYMPTOMS.forEach(symptom => {
+                const btn = document.createElement('button');
+                btn.className = 'symptom-btn';
+                btn.textContent = symptom;
+                btn.dataset.symptom = symptom;
+                btn.onclick = () => toggleSymptom(symptom, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        // ===== TOGGLE SYMPTOM =====
+        function toggleSymptom(symptom, btn) {
+            const index = selectedSymptoms.indexOf(symptom);
+            if (index === -1) {
+                selectedSymptoms.push(symptom);
+                btn.classList.add('selected');
+            } else {
+                selectedSymptoms.splice(index, 1);
+                btn.classList.remove('selected');
+            }
+            updateSelectedSymptoms();
+            updateStats();
+        }
+
+        // ===== UPDATE SELECTED SYMPTOMS DISPLAY =====
+        function updateSelectedSymptoms() {
+            const container = document.getElementById('selectedSymptoms');
+            if (selectedSymptoms.length === 0) {
+                container.innerHTML = '<span style="color:#94a3b8; font-size:14px;">No symptoms selected</span>';
+                return;
+            }
+            container.innerHTML = selectedSymptoms.map(s => 
+                `<span class="tag">${s}</span>`
+            ).join('');
+        }
+
+        // ===== UPDATE STATS =====
+        function updateStats() {
+            document.getElementById('symptomCount').textContent = selectedSymptoms.length;
+        }
+
+        // ===== CLEAR SYMPTOMS =====
+        function clearSymptoms() {
+            selectedSymptoms = [];
+            document.querySelectorAll('.symptom-btn').forEach(btn => btn.classList.remove('selected'));
+            updateSelectedSymptoms();
+            updateStats();
+            document.getElementById('resultArea').innerHTML = '';
+            document.getElementById('explanationArea').innerHTML = '';
+        }
+
+        // ===== RUN DIAGNOSIS =====
+        function runDiagnosis() {
+            if (selectedSymptoms.length === 0) {
+                document.getElementById('resultArea').innerHTML = `
+                    <div class="card" style="border-color: #f59e0b;">
+                        <p style="color: #92400e;">⚠️ Please select at least one symptom.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const results = diagnose(selectedSymptoms);
+            displayResults(results);
+            addToHistory(selectedSymptoms, results);
+            diagnosisCount++;
+            document.getElementById('diagnosisCount').textContent = diagnosisCount;
+        }
+
+        // ===== DIAGNOSE ENGINE =====
+        function diagnose(symptoms) {
+            const results = [];
+            const symptomSet = new Set(symptoms);
+
+            RULES.forEach(rule => {
+                const conditions = rule.conditions;
+                const matched = conditions.filter(c => symptomSet.has(c));
+                const matchCount = matched.length;
+                const total = conditions.length;
+                
+                if (matchCount >= 1) {
+                    const confidence = Math.round((matchCount / total) * 100);
+                    results.push({
+                        ...rule,
+                        matchedSymptoms: matched,
+                        matchCount: matchCount,
+                        totalConditions: total,
+                        confidenceScore: Math.min(confidence, 100)
+                    });
+                }
+            });
+
+            // Sort by confidence score
+            results.sort((a, b) => b.confidenceScore - a.confidenceScore);
+            return results;
+        }
+
+        // ===== DISPLAY RESULTS =====
+        function displayResults(results) {
+            const area = document.getElementById('resultArea');
+            
+            if (results.length === 0) {
+                area.innerHTML = `
+                    <div class="card">
+                        <p>No matching diagnosis found. Please consult a healthcare professional.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Show top 3 results
+            const topResults = results.slice(0, 3);
+            let html = '';
+            
+            topResults.forEach((result, index) => {
+                const confidenceClass = result.confidenceScore >= 70 ? 'high' : 
+                                       result.confidenceScore >= 40 ? 'medium' : 'low';
+                const isPrimary = index === 0;
+                
+                html += `
+                    <div class="result-box" style="${isPrimary ? 'border-color: #22c55e;' : ''}">
+                        ${isPrimary ? '<span style="color: #22c55e; font-weight: 700;">🏆 Primary Diagnosis</span>' : ''}
+                        <div class="disease">${result.disease}</div>
+                        <span class="confidence ${confidenceClass}">${result.confidenceScore}% Confidence</span>
+                        <p style="margin-top: 12px;"><strong>Matched Symptoms:</strong> ${result.matchedSymptoms.join(', ')}</p>
+                        <p><strong>Explanation:</strong> ${result.explanation}</p>
+                        <p><strong>Treatment:</strong> ${result.treatment}</p>
+                        <p><strong>Referral:</strong> ${result.referral}</p>
+                        <button class="btn btn-outline btn-sm" onclick="showExplanation('${result.id}')" style="margin-top: 8px;">
+                            💡 Explain This Diagnosis
+                        </button>
+                    </div>
+                `;
+            });
+
+            area.innerHTML = html;
+        }
+
+        // ===== SHOW EXPLANATION =====
+        function showExplanation(ruleId) {
+            const rule = RULES.find(r => r.id === ruleId);
+            if (!rule) return;
+
+            const area = document.getElementById('explanationArea');
+            area.innerHTML = `
+                <div class="card">
+                    <h3>💡 How This Diagnosis Was Reached</h3>
+                    <div class="explanation-box">
+                        <p><strong>Rule:</strong> ${rule.id}</p>
+                        <p><strong>Disease:</strong> ${rule.disease}</p>
+                        <p><strong>Why this diagnosis?</strong> ${rule.explanation}</p>
+                        <p><strong>How it was determined:</strong> The system matched your symptoms (${selectedSymptoms.join(', ')}) against our knowledge base and found that ${rule.conditions.join(', ')} are characteristic of ${rule.disease}.</p>
+                        <p><strong>Confidence:</strong> ${rule.confidence} (${rule.confidenceScore || 'N/A'}%)</p>
+                        <p><strong>Treatment:</strong> ${rule.treatment}</p>
+                        <p><strong>Sources:</strong> WHO Guidelines, CDC Resources, Medical Textbooks</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="document.getElementById('explanationArea').innerHTML = ''">
+                        Close Explanation
+                    </button>
+                </div>
+            `;
+        }
+
+        // ===== ADD TO HISTORY =====
+        function addToHistory(symptoms, results) {
+            const top = results[0];
+            const historyItem = {
+                id: `D${String(diagnosisCount + 1).padStart(3, '0')}`,
+                date: new Date().toLocaleString(),
+                symptoms: symptoms.join(', '),
+                diagnosis: top ? top.disease : 'No diagnosis',
+                confidence: top ? `${top.confidenceScore}%` : 'N/A',
+                status: top && top.confidenceScore >= 70 ? 'Resolved' : 'Pending'
+            };
+            diagnosisHistory.push(historyItem);
+            renderHistory();
+        }
+
+        // ===== RENDER HISTORY =====
+        function renderHistory() {
+            const container = document.getElementById('historyList');
+            if (diagnosisHistory.length === 0) {
+                container.innerHTML = '<p style="color:#94a3b8;">No diagnoses yet</p>';
+                return;
+            }
+            
+            container.innerHTML = diagnosisHistory.map(item => `
+                <div style="padding: 12px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong>${item.id}</strong> - ${item.diagnosis}
+                        <span style="font-size: 13px; color: #64748b; margin-left: 12px;">${item.symptoms}</span>
+                    </div>
+                    <div>
+                        <span style="font-size: 13px; color: #64748b;">${item.confidence}</span>
+                        <span style="margin-left: 12px; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; background: ${item.status === 'Resolved' ? '#dcfce7' : '#fef9c3'}; color: ${item.status === 'Resolved' ? '#166534' : '#854d0e'};">${item.status}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== INIT ON LOAD =====
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
