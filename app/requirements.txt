@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+kanren
+jinja2
+pydantic
