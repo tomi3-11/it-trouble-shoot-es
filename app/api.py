@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware  # ← ADD THIS IMPORT
 from pydantic import BaseModel
 
 from app.engine import ExpertSystem
@@ -13,6 +14,13 @@ class DiagnosisRequest(BaseModel):
 app = FastAPI(
     title="IT Troubleshooting Expert System",
     version="1.0.0"
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins (for development)
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all methods (GET, POST, etc.)
+    allow_headers=["*"],  # Allows all headers
 )
 
 CATEGORY_MAP = {
