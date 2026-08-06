@@ -1,1 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Troubleshooting Expert System</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
 
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .header p {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .stat {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        .stat .number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .stat .label {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        /* ===== SYMPTOM GRID ===== */
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .symptom-btn {
+            padding: 10px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            text-align: left;
+        }
+        .symptom-btn:hover {
+            border-color: #3b82f6;
+            background: #f8fafc;
+        }
+        .symptom-btn.selected {
+            border-color: #3b82f6;
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .symptom-btn .icon {
+            margin-right: 8px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+        .btn-success {
+            background: #22c55e;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #16a34a;
+        }
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #d1d5db;
+            color: #334155;
+        }
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+
+        /* ===== SELECTED SYMPTOMS ===== */
+        .selected-symptoms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 0;
+            min-height: 40px;
+        }
+        .tag {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tag .remove {
+            cursor: pointer;
+            font-weight: 700;
+            color: #ef4444;
+        }
+        .tag .remove:hover {
+            color: #dc2626;
+        }
+
+        /* ===== RESULT BOX ===== */
+        .result-box {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 16px;
+        }
+        .result-box.primary {
+            border-color: #22c55e;
+            border-width: 2px;
+            background: #f0fdf4;
+        }
+        .result-box .diagnosis-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #166534;
+        }
+        .result-box .confidence {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .result-box .confidence.high {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .result-box .confidence.medium {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+        .result-box .confidence.low {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .result-box .detail {
+            margin-top: 12px;
+        }
+        .result-box .detail strong {
+            color: #0f172a;
+        }
+
+        /* ===== EXPLANATION BOX ===== */
+        .explanation-box {
+            background: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 16px;
+            margin-top: 12px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .explanation-box .step {
+            padding: 6px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .explanation-box .step:last-child {
+            border-bottom: none;
+        }
+
+        /* ===== HISTORY ===== */
+        .history-item {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        .history-item .info {
+            flex: 1;
+        }
+        .history-item .info .title {
+            font-weight: 500;
+        }
+        .history-item .info .sub {
+            font-size: 13px;
+            color: #64748b;
+        }
+        .status-badge {
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .status-badge.resolved {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .status-badge.pending {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal .close {
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #94a3b8;
+        }
+        .modal .close:hover {
+            color: #1e293b;
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-weight: 500;
+            color: #64748b;
+            border-bottom: 2px solid transparent;
+        }
+        .tab.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+        .tab:hover {
+            color: #0f172a;
+        }
+
+        /* ===== CATEGORY FILTER ===== */
+        .category-filter {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .category-filter .filter-btn {
+            padding: 6px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .category-filter .filter-btn.active {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .symptom-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .history-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        @media (max-width: 480px) {
+            .symptom-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .modal {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h1>🛠️ IT Troubleshooting Expert System</h1>
+            <p>Select your computer problems to get a diagnosis and troubleshooting steps</p>
+        </div>
+
+        <!-- ===== STATS ===== -->
+        <div class="stats">
+            <div class="stat">
+                <div class="number" id="symptomCount">0</div>
+                <div class="label">Problems Selected</div>
+            </div>
+            <div class="stat">
+                <div class="number" id="ruleCount">0</div>
+                <div class="label">Rules Available</div>
+            </div>
+            <div class="stat">
+                <div class="number" id="diagnosisCount">0</div>
+                <div class="label">Diagnoses Run</div>
+            </div>
+        </div>
+
+        <!-- ===== TABS ===== -->
+        <div class="tabs">
+            <button class="tab active" data-tab="diagnosis" onclick="switchTab('diagnosis')">🔍 Diagnosis</button>
+            <button class="tab" data-tab="history" onclick="switchTab('history')">📋 History</button>
+            <button class="tab" data-tab="rules" onclick="switchTab('rules')">⚙️ Rules</button>
+            <button class="tab" data-tab="explain" onclick="switchTab('explain')">💡 How It Works</button>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 1: DIAGNOSIS                                               -->
+        <!-- ============================================================== -->
+        <div id="tab-diagnosis" class="tab-content active">
+            <div class="card">
+                <h2>📍 Select Your Computer Problems</h2>
+                <p style="color: #64748b; margin-bottom: 16px; font-size: 14px;">
+                    Click on the problems you're experiencing. Select all that apply.
+                </p>
+
+                <div class="category-filter" id="categoryFilter">
+                    <button class="filter-btn active" data-category="all" onclick="filterSymptoms('all')">All</button>
+                    <button class="filter-btn" data-category="hardware" onclick="filterSymptoms('hardware')">🖥️ Hardware</button>
+                    <button class="filter-btn" data-category="software" onclick="filterSymptoms('software')">💻 Software</button>
+                    <button class="filter-btn" data-category="network" onclick="filterSymptoms('network')">🌐 Network</button>
+                    <button class="filter-btn" data-category="peripheral" onclick="filterSymptoms('peripheral')">🖨️ Peripheral</button>
+                </div>
+
+                <div class="symptom-grid" id="symptomGrid">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <div class="selected-symptoms" id="selectedSymptoms">
+                    <span style="color:#94a3b8; font-size:14px;">No problems selected. Click on the symptoms above.</span>
+                </div>
+
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+                    <button class="btn btn-primary" onclick="runDiagnosis()">🔍 Diagnose</button>
+                    <button class="btn btn-outline" onclick="clearSymptoms()">Clear All</button>
+                    <button class="btn btn-outline" onclick="showAllSymptoms()">Show All Symptoms</button>
+                </div>
+            </div>
+
+            <!-- Result Area -->
+            <div id="resultArea"></div>
+
+            <!-- Explanation Area -->
+            <div id="explanationArea"></div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 2: HISTORY                                                 -->
+        <!-- ============================================================== -->
+        <div id="tab-history" class="tab-content">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                    <h2>📋 Diagnosis History</h2>
+                    <button class="btn btn-danger btn-sm" onclick="clearHistory()">Clear All</button>
+                </div>
+                <div id="historyList">
+                    <p style="color:#94a3b8; padding:20px 0;">No diagnoses yet. Run a diagnosis first!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 3: RULES                                                   -->
+        <!-- ============================================================== -->
+        <div id="tab-rules" class="tab-content">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                    <h2>⚙️ Troubleshooting Rules</h2>
+                    <button class="btn btn-success btn-sm" onclick="showAddRuleModal()">+ Add Rule</button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table style="width:100%; border-collapse: collapse; font-size:14px; margin-top:12px;">
+                        <thead>
+                            <tr style="background:#f8fafc; text-align:left;">
+                                <th style="padding:10px 12px;">ID</th>
+                                <th style="padding:10px 12px;">Category</th>
+                                <th style="padding:10px 12px;">Problem</th>
+                                <th style="padding:10px 12px;">Conditions</th>
+                                <th style="padding:10px 12px;">Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rulesTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 4: HOW IT WORKS                                            -->
+        <!-- ============================================================== -->
+        <div id="tab-explain" class="tab-content">
+            <div class="card">
+                <h2>💡 How the IT Troubleshooting Expert System Works</h2>
+                <div style="margin-top: 16px; font-size: 15px; line-height: 1.8;">
+                    <p><strong>Rule-Based Inference Engine</strong></p>
+                    <p style="color: #64748b;">
+                        The system uses <strong>forward chaining</strong> to match your computer problems
+                        against a knowledge base of IT troubleshooting rules.
+                    </p>
+                    
+                    <div style="background: #f8fafc; padding: 16px; border-radius: 8px; margin: 12px 0;">
+                        <strong>🔹 Step 1:</strong> You select your computer problems<br/>
+                        <strong>🔹 Step 2:</strong> The engine matches problems against rules<br/>
+                        <strong>🔹 Step 3:</strong> Rules are ranked by confidence score<br/>
+                        <strong>🔹 Step 4:</strong> The best diagnosis is presented with explanation<br/>
+                        <strong>🔹 Step 5:</strong> You can see why each recommendation was made
+                    </div>
+
+                    <p><strong>Knowledge Base contains:</strong></p>
+                    <ul style="padding-left: 20px; color: #475569;">
+                        <li>Hardware problems (power, display, RAM, storage, etc.)</li>
+                        <li>Software problems (OS, application, updates, etc.)</li>
+                        <li>Network problems (connectivity, Wi-Fi, etc.)</li>
+                        <li>Peripheral problems (printer, keyboard, mouse, etc.)</li>
+                    </ul>
+
+                    <p style="margin-top: 12px;">
+                        <strong>Confidence Levels:</strong>
+                        <span style="display:inline-block; padding:2px 12px; background:#dcfce7; color:#166534; border-radius:12px; font-size:12px; font-weight:600;">High</span>
+                        <span style="display:inline-block; padding:2px 12px; background:#fef9c3; color:#854d0e; border-radius:12px; font-size:12px; font-weight:600;">Medium</span>
+                        <span style="display:inline-block; padding:2px 12px; background:#fee2e2; color:#991b1b; border-radius:12px; font-size:12px; font-weight:600;">Low</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📚 Sample Rule Explanation</h3>
+                <div style="background: #f8fafc; border-left: 4px solid #3b82f6; padding: 16px; border-radius: 4px; font-size: 14px;">
+                    <p><strong>Rule: R-HW-001</strong> — Computer does not power on</p>
+                    <p style="margin-top: 8px; color: #475569;">
+                        <strong>Why this rule matches:</strong> When a computer doesn't power on AND there's no LED light, the most likely cause is a power cable issue or faulty power supply.
+                    </p>
+                    <p style="color: #475569;">
+                        <strong>Confidence:</strong> High — This is a common and well-documented failure mode.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- MODAL: Add Rule                                                 -->
+    <!-- ============================================================== -->
+    <div class="modal-overlay" id="addRuleModal">
+        <div class="modal">
+            <button class="close" onclick="closeModal('addRuleModal')">✕</button>
+            <h2 style="margin-bottom: 16px;">➕ Add New Rule</h2>
+            <form onsubmit="addRule(event)">
+                <div style="margin-bottom: 12px;">
+                    <label style="display:block; font-weight:500; font-size:14px; margin-bottom:4px;">Rule ID</label>
+                    <input type="text" id="newRuleId" placeholder="e.g., R-HW-101" style="width:100%; padding:8px 12px; border:1px solid #d1d5db; border-radius:6px; font-size:14px;">
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <label style="display:block; font-weight:500; font-size:14px; margin-bottom:4px;">Category</label>
+                    <select id="newRuleCategory" style="width:100%; padding:8px 12px; border:1px solid #d1d5db; border-radius:6px; font-size:14px;">
+                        <option value="hardware">Hardware</option>
+                        <option value="software">Software</option>
+                        <option value="network">Network</option>
+                        <option value="peripheral">Peripheral</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <label style="display:block; font-weight:500; font-size:14px; margin-bottom:4px;">Problem/Diagnosis</label>
+                    <input type="text" id="newRuleProblem" placeholder="e.g., Power Supply Failure" style="width:100%; padding:8px 12px; border:1px solid #d1d5db; border-radius:6px; font-size:14px;">
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <label style="display:block; font-weight:500; font-size:14px; margin-bottom:4px;">Conditions (comma-separated)</label>
+                    <input type="text" id="newRuleConditions" placeholder="e.g., no_power, no_led_light, power_cable_loose" style="width:100%; padding:8px 12px; border:1px solid #d1d5db; border-radius:6px; font-size:14px;">
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <label style="display:block; font-weight:500; font-size:14px; margin-bottom:4px;">Solution/Recommendation</label>
+                    <input type="text" id="newRuleSolution" placeholder="e.g., Check power cable connections and test with another outlet" style="width:100%; padding:8px 12px; border:1px solid #d1d5db; border-radius:6px; font-size:14px;">
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <label style="display:block; font-weight:500; font-size:14px; margin-bottom:4px;">Confidence</label>
+                    <select id="newRuleConfidence" style="width:100%; padding:8px 12px; border:1px solid #d1d5db; border-radius:6px; font-size:14px;">
+                        <option value="High">High</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success" style="width:100%; justify-content:center;">Add Rule</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- JAVASCRIPT                                                      -->
+    <!-- ============================================================== -->
+    <script>
+        // ================================================================
+        // KNOWLEDGE BASE - IT Troubleshooting Rules
+        // ================================================================
+
+        const SYMPTOMS = [
+            // Hardware Problems
+            { id: 'no_power', label: '💡 No Power', category: 'hardware' },
+            { id: 'no_led_light', label: '🔴 No LED Light', category: 'hardware' },
+            { id: 'power_cable_loose', label: '🔌 Power Cable Loose', category: 'hardware' },
+            { id: 'blank_screen', label: '🖥️ Blank Screen', category: 'hardware' },
+            { id: 'display_cable_loose', label: '📺 Display Cable Loose', category: 'hardware' },
+            { id: 'beep_sound', label: '🔊 Beep Sound on Startup', category: 'hardware' },
+            { id: 'unexpected_shutdown', label: '⏻ Unexpected Shutdown', category: 'hardware' },
+            { id: 'cpu_overheating', label: '🌡️ CPU Overheating', category: 'hardware' },
+            { id: 'loud_noise', label: '🔊 Loud Noise from PC', category: 'hardware' },
+            { id: 'no_boot_device', label: '💾 No Boot Device Found', category: 'hardware' },
+            { id: 'bsod', label: '💀 Blue Screen of Death (BSOD)', category: 'hardware' },
+            { id: 'usb_not_working', label: '🔌 USB Port Not Working', category: 'hardware' },
+            { id: 'gpu_artifacts', label: '🎨 Screen Artifacts/Glitches', category: 'hardware' },
+            { id: 'battery_not_charging', label: '🔋 Battery Not Charging', category: 'hardware' },
+
+            // Software Problems
+            { id: 'slow_performance', label: '🐌 Slow Performance', category: 'software' },
+            { id: 'high_cpu_usage', label: '📊 High CPU Usage', category: 'software' },
+            { id: 'memory_leak', label: '🧠 Memory Leak (RAM)', category: 'software' },
+            { id: 'application_crash', label: '💥 Application Crash', category: 'software' },
+            { id: 'os_update_failed', label: '🔄 OS Update Failed', category: 'software' },
+            { id: 'driver_issue', label: '📦 Driver Issue', category: 'software' },
+            { id: 'antivirus_slow', label: '🛡️ Antivirus Slowing System', category: 'software' },
+            { id: 'file_corruption', label: '📁 File Corruption', category: 'software' },
+
+            // Network Problems
+            { id: 'no_internet', label: '🌐 No Internet Connection', category: 'network' },
+            { id: 'wifi_disconnected', label: '📶 WiFi Disconnected', category: 'network' },
+            { id: 'slow_network', label: '🐢 Slow Network Speed', category: 'network' },
+            { id: 'dns_issue', label: '🔍 DNS Resolution Failed', category: 'network' },
+            { id: 'ip_conflict', label: '📡 IP Address Conflict', category: 'network' },
+            { id: 'ethernet_not_working', label: '🔌 Ethernet Not Working', category: 'network' },
+
+            // Peripheral Problems
+            { id: 'printer_not_working', label: '🖨️ Printer Not Working', category: 'peripheral' },
+            { id: 'printer_blank_pages', label: '📄 Printer Prints Blank Pages', category: 'peripheral' },
+            { id: 'keyboard_not_working', label: '⌨️ Keyboard Not Working', category: 'peripheral' },
+            { id: 'mouse_not_working', label: '🖱️ Mouse Not Working', category: 'peripheral' },
+            { id: 'scanner_not_working', label: '📠 Scanner Not Working', category: 'peripheral' },
+        ];
+
+        const RULES = [
+            // HARDWARE RULES
+            {
+                id: 'R-HW-001',
+                category: 'hardware',
+                problem: 'Power Supply Failure',
+                conditions: ['no_power', 'no_led_light'],
+                solution: 'Check power cable connections. Test with a known working outlet. If still no power, the power supply unit (PSU) may need replacement.',
+                confidence: 'High',
+                explanation: 'When the computer shows no signs of power (no LED, no fan noise), the most likely cause is a power delivery issue.',
+                reference: 'CompTIA A+ Hardware Guide'
+            },
+            {
+                id: 'R-HW-002',
+                category: 'hardware',
+                problem: 'Loose Power Cable',
+                conditions: ['no_power', 'power_cable_loose'],
+                solution: 'Ensure the power cable is firmly connected to both the computer and the wall outlet. Try a different outlet.',
+                confidence: 'High',
+                explanation: 'A loose power cable is a common cause of power issues.',
+                reference: 'CompTIA A+ Hardware Guide'
+            },
+            {
+                id: 'R-HW-003',
+                category: 'hardware',
+                problem: 'Display/Graphics Issue',
+                conditions: ['blank_screen', 'display_cable_loose'],
+                solution: 'Check video cable connections. Ensure monitor is on and set to the correct input source.',
+                confidence: 'High',
+                explanation: 'Blank screen with loose cables indicates a display connection problem.',
+                reference: 'CompTIA A+ Hardware Guide'
+            },
+            {
+                id: 'R-HW-004',
+                category: 'hardware',
+                problem: 'RAM or Motherboard Issue',
+                conditions: ['beep_sound', 'blank_screen'],
+                solution: 'Listen to beep code pattern. Reseat RAM modules. Consult motherboard manual for beep code meanings.',
+                confidence: 'Medium',
+                explanation: 'Beep sounds during POST (Power-On Self-Test) usually indicate hardware failure, often RAM.',
+                reference: 'CompTIA A+ Hardware Guide'
+            },
+            {
+                id: 'R-HW-005',
+                category: 'hardware',
+                problem: 'CPU Overheating',
+                conditions: ['unexpected_shutdown', 'cpu_overheating'],
+                solution: 'Clean dust from CPU heatsink, reapply thermal paste, ensure CPU fan is working properly.',
+                confidence: 'High',
+                explanation: 'Unexpected shutdowns during heavy use are often caused by thermal throttling.',
+                reference: 'CompTIA A+ Hardware Guide'
+            },
+            {
+                id: 'R-HW-006',
+                category: 'hardware',
+                problem: 'Failing Storage Drive',
+                conditions: ['no_boot_device', 'loud_noise'],
+                solution: 'Check SATA/NVMe connections. Boot from recovery media. If clicking noise, drive may be failing - back up data immediately.',
+                confidence: 'High',
+                explanation: 'Clicking sounds from HDD indicate mechanical failure. No boot device suggests drive failure.',
+                reference: 'CompTIA A+ Hardware Guide'
+            },
+            {
+                id: 'R-HW-007',
+                category: 'hardware',
+                problem: 'BSOD - Hardware Issue',
+                conditions: ['bsod', 'unexpected_shutdown'],
+                solution: 'Check hardware compatibility. Run memory diagnostic. Update drivers. Check for overheating.',
+                confidence: 'Medium',
+                explanation: 'Blue Screen of Death can be caused by failing hardware or incompatible drivers.',
+                reference: 'Microsoft Support'
+            },
+            {
+                id: 'R-HW-008',
+                category: 'hardware',
+                problem: 'GPU Failure',
+                conditions: ['gpu_artifacts', 'blank_screen'],
+                solution: 'Re-seat GPU. Clean fans. Test with integrated graphics if available. GPU may need replacement.',
+                confidence: 'Medium',
+                explanation: 'Screen artifacts often indicate GPU or VRAM issues.',
+                reference: 'CompTIA A+ Hardware Guide'
+            },
+            {
+                id: 'R-HW-009',
+                category: 'hardware',
+                problem: 'USB Port Issue',
+                conditions: ['usb_not_working', 'no_power'],
+                solution: 'Check USB drivers. Test with different devices. Enable USB in BIOS. USB controller may be faulty.',
+                confidence: 'Medium',
+                explanation: 'USB port failures can be due to driver issues or physical damage.',
+                reference: 'CompTIA A+ Hardware Guide'
+            },
+            {
+                id: 'R-HW-010',
+                category: 'hardware',
+                problem: 'Battery/Charging Issue',
+                conditions: ['battery_not_charging', 'no_power'],
+                solution: 'Check AC adapter connection. Test with a different charger. Battery may need replacement.',
+                confidence: 'High',
+                explanation: 'Laptop batteries degrade over time and may need replacement.',
+                reference: 'CompTIA A+ Hardware Guide'
+            },
+
+            // SOFTWARE RULES
+            {
+                id: 'R-SW-001',
+                category: 'software',
+                problem: 'High CPU Usage - Background Processes',
+                conditions: ['slow_performance', 'high_cpu_usage'],
+                solution: 'Check Task Manager for high-usage processes. Kill unnecessary processes. Scan for malware.',
+                confidence: 'High',
+                explanation: 'High CPU usage often indicates a rogue process or malware.',
+                reference: 'Microsoft Support'
+            },
+            {
+                id: 'R-SW-002',
+                category: 'software',
+                problem: 'Memory Leak',
+                conditions: ['slow_performance', 'memory_leak'],
+                solution: 'Restart the system. Update applications. Use RAMMap to identify leaking applications.',
+                confidence: 'Medium',
+                explanation: 'Memory leaks cause gradual performance degradation over time.',
+                reference: 'Microsoft Sysinternals'
+            },
+            {
+                id: 'R-SW-003',
+                category: 'software',
+                problem: 'Application Crash - Driver Issue',
+                conditions: ['application_crash', 'driver_issue'],
+                solution: 'Update drivers. Reinstall the application. Check event logs for error details.',
+                confidence: 'Medium',
+                explanation: 'Application crashes are often caused by outdated or corrupt drivers.',
+                reference: 'Microsoft Support'
+            },
+            {
+                id: 'R-SW-004',
+                category: 'software',
+                problem: 'Failed OS Update',
+                conditions: ['os_update_failed', 'slow_performance'],
+                solution: 'Restart and retry update. Run Windows Update Troubleshooter. Check disk space.',
+                confidence: 'Medium',
+                explanation: 'Failed updates can leave the system in an inconsistent state.',
+                reference: 'Microsoft Support'
+            },
+            {
+                id: 'R-SW-005',
+                category: 'software',
+                problem: 'Antivirus Slowing System',
+                conditions: ['slow_performance', 'antivirus_slow'],
+                solution: 'Configure exclusions for trusted files. Schedule scans during off-peak hours.',
+                confidence: 'High',
+                explanation: 'Real-time antivirus scanning can significantly impact performance.',
+                reference: 'CompTIA Security+ Guide'
+            },
+            {
+                id: 'R-SW-006',
+                category: 'software',
+                problem: 'File Corruption',
+                conditions: ['file_corruption', 'application_crash'],
+                solution: 'Run CHKDSK. Use System File Checker (SFC /scannow). Restore from backup.',
+                confidence: 'Medium',
+                explanation: 'File corruption can cause application failures and system instability.',
+                reference: 'Microsoft Support'
+            },
+
+            // NETWORK RULES
+            {
+                id: 'R-NW-001',
+                category: 'network',
+                problem: 'WiFi Connection Issue',
+                conditions: ['no_internet', 'wifi_disconnected'],
+                solution: 'Restart router. Check WiFi password. Move closer to router. Update WiFi drivers.',
+                confidence: 'High',
+                explanation: 'WiFi connectivity issues are often resolved by restarting network equipment.',
+                reference: 'CompTIA Network+ Guide'
+            },
+            {
+                id: 'R-NW-002',
+                category: 'network',
+                problem: 'DNS Resolution Issue',
+                conditions: ['no_internet', 'dns_issue'],
+                solution: 'Flush DNS cache (ipconfig /flushdns). Use public DNS (8.8.8.8, 1.1.1.1).',
+                confidence: 'Medium',
+                explanation: 'DNS failures prevent websites from loading but may allow IP-based access.',
+                reference: 'CompTIA Network+ Guide'
+            },
+            {
+                id: 'R-NW-003',
+                category: 'network',
+                problem: 'IP Address Conflict',
+                conditions: ['no_internet', 'ip_conflict'],
+                solution: 'Release and renew IP (ipconfig /release, ipconfig /renew). Restart router.',
+                confidence: 'Medium',
+                explanation: 'IP conflicts occur when two devices have the same IP address.',
+                reference: 'CompTIA Network+ Guide'
+            },
+            {
+                id: 'R-NW-004',
+                category: 'network',
+                problem: 'Ethernet Not Working',
+                conditions: ['no_internet', 'ethernet_not_working'],
+                solution: 'Check Ethernet cable. Update network drivers. Check router ports.',
+                confidence: 'High',
+                explanation: 'Ethernet failures are often due to bad cables or drivers.',
+                reference: 'CompTIA Network+ Guide'
+            },
+            {
+                id: 'R-NW-005',
+                category: 'network',
+                problem: 'Slow Network Speed',
+                conditions: ['slow_network', 'no_internet'],
+                solution: 'Check network usage. Restart router. Move closer to WiFi source.',
+                confidence: 'Medium',
+                explanation: 'Network slowdowns can be caused by bandwidth saturation.',
+                reference: 'CompTIA Network+ Guide'
+            },
+
+            // PERIPHERAL RULES
+            {
+                id: 'R-PR-001',
+                category: 'peripheral',
+                problem: 'Printer Not Responding',
+                conditions: ['printer_not_working', 'no_power'],
+                solution: 'Check printer power. Connect via USB. Restart print spooler service.',
+                confidence: 'High',
+                explanation: 'Printers may fail to respond due to power or connection issues.',
+                reference: 'Printer Manufacturer Documentation'
+            },
+            {
+                id: 'R-PR-002',
+                category: 'peripheral',
+                problem: 'Printer Prints Blank Pages',
+                conditions: ['printer_blank_pages', 'printer_not_working'],
+                solution: 'Check ink/toner levels. Clean print heads. Run printer self-test.',
+                confidence: 'Medium',
+                explanation: 'Blank pages often indicate empty ink cartridges or clogged print heads.',
+                reference: 'Printer Manufacturer Documentation'
+            },
+            {
+                id: 'R-PR-003',
+                category: 'peripheral',
+                problem: 'Keyboard Not Working',
+                conditions: ['keyboard_not_working', 'usb_not_working'],
+                solution: 'Check USB connection. Try different port. Update drivers. Replace keyboard if needed.',
+                confidence: 'High',
+                explanation: 'Keyboard failures can be due to USB port or driver issues.',
+                reference: 'CompTIA A+ Hardware Guide'
+            },
+            {
+                id: 'R-PR-004',
+                category: 'peripheral',
+                problem: 'Mouse Not Working',
+                conditions: ['mouse_not_working', 'usb_not_working'],
+                solution: 'Check USB connection. Try different port. Update drivers. Replace mouse if needed.',
+                confidence: 'High',
+                explanation: 'Mouse failures can be due to USB port or driver issues.',
+                reference: 'CompTIA A+ Hardware Guide'
+            },
+        ];
+
+        // ================================================================
+        // STATE MANAGEMENT
+        // ================================================================
+
+        let selectedSymptoms = [];
+        let diagnosisHistory = [];
+        let diagnosisCount = 0;
+        let currentFilter = 'all';
+
+        // ================================================================
+        // INITIALIZATION
+        // ================================================================
+
+        function init() {
+            renderSymptoms(SYMPTOMS);
+            updateStats();
+            renderHistory();
+            renderRules();
+            document.getElementById('ruleCount').textContent = RULES.length;
+        }
+
+        // ================================================================
+        // SYMPTOM RENDERING
+        // ================================================================
+
+        function renderSymptoms(symptoms) {
+            const grid = document.getElementById('symptomGrid');
+            grid.innerHTML = '';
+            symptoms.forEach(symptom => {
+                const btn = document.createElement('button');
+                btn.className = 'symptom-btn';
+                btn.textContent = symptom.label;
+                btn.dataset.id = symptom.id;
+                btn.dataset.category = symptom.category;
+                btn.onclick = () => toggleSymptom(symptom.id, btn);
+                if (selectedSymptoms.includes(symptom.id)) {
+                    btn.classList.add('selected');
+                }
+                grid.appendChild(btn);
+            });
+        }
+
+        function filterSymptoms(category) {
+            currentFilter = category;
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.category === category);
+            });
+            
+            let filtered = SYMPTOMS;
+            if (category !== 'all') {
+                filtered = SYMPTOMS.filter(s => s.category === category);
+            }
+            renderSymptoms(filtered);
+        }
+
+        function showAllSymptoms() {
+            filterSymptoms('all');
+        }
+
+        // ================================================================
+        // SYMPTOM SELECTION
+        // ================================================================
+
+        function toggleSymptom(id, btn) {
+            const index = selectedSymptoms.indexOf(id);
+            if (index === -1) {
+                selectedSymptoms.push(id);
+                btn.classList.add('selected');
+            } else {
+                selectedSymptoms.splice(index, 1);
+                btn.classList.remove('selected');
+            }
+            updateSelectedSymptoms();
+            updateStats();
+        }
+
+        function updateSelectedSymptoms() {
+            const container = document.getElementById('selectedSymptoms');
+            if (selectedSymptoms.length === 0) {
+                container.innerHTML = '<span style="color:#94a3b8; font-size:14px;">No problems selected. Click on the symptoms above.</span>';
+                return;
+            }
+            container.innerHTML = selectedSymptoms.map(id => {
+                const symptom = SYMPTOMS.find(s => s.id === id);
+                return `<span class="tag">${symptom ? symptom.label : id} <span class="remove" onclick="removeSymptom('${id}')">✕</span></span>`;
+            }).join('');
+        }
+
+        function removeSymptom(id) {
+            selectedSymptoms = selectedSymptoms.filter(s => s !== id);
+            document.querySelectorAll('.symptom-btn').forEach(btn => {
+                if (btn.dataset.id === id) btn.classList.remove('selected');
+            });
+            updateSelectedSymptoms();
+            updateStats();
+        }
+
+        function clearSymptoms() {
+            selectedSymptoms = [];
+            document.querySelectorAll('.symptom-btn').forEach(btn => btn.classList.remove('selected'));
+            updateSelectedSymptoms();
+            updateStats();
+            document.getElementById('resultArea').innerHTML = '';
+            document.getElementById('explanationArea').innerHTML = '';
+        }
+
+        // ================================================================
+        // STATS
+        // ================================================================
+
+        function updateStats() {
+            document.getElementById('symptomCount').textContent = selectedSymptoms.length;
+        }
+
+        // ================================================================
+        // DIAGNOSIS ENGINE
+        // ================================================================
+
+        function runDiagnosis() {
+            if (selectedSymptoms.length === 0) {
+                document.getElementById('resultArea').innerHTML = `
+                    <div class="card" style="border-color: #f59e0b;">
+                        <p style="color: #92400e;">⚠️ Please select at least one computer problem.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const results = diagnose(selectedSymptoms);
+            displayResults(results);
+            addToHistory(selectedSymptoms, results);
+            diagnosisCount++;
+            document.getElementById('diagnosisCount').textContent = diagnosisCount;
+        }
+
+        function diagnose(symptoms) {
+            const results = [];
+            const symptomSet = new Set(symptoms);
+
+            RULES.forEach(rule => {
+                const conditions = rule.conditions;
+                const matched = conditions.filter(c => symptomSet.has(c));
+                const matchCount = matched.length;
+                const total = conditions.length;
+                
+                if (matchCount >= 1) {
+                    let confidenceScore = Math.round((matchCount / total) * 100);
+                    // Boost confidence if multiple conditions match
+                    if (matchCount >= 2 && total >= 2) {
+                        confidenceScore = Math.min(confidenceScore + 15, 95);
+                    }
+                    results.push({
+                        ...rule,
+                        matchedSymptoms: matched,
+                        matchCount: matchCount,
+                        totalConditions: total,
+                        confidenceScore: confidenceScore,
+                        confidenceLevel: confidenceScore >= 80 ? 'High' : confidenceScore >= 50 ? 'Medium' : 'Low'
+                    });
+                }
+            });
+
+            // Sort by confidence score
+            results.sort((a, b) => b.confidenceScore - a.confidenceScore);
+            return results;
+        }
+
+        // ================================================================
+        // DISPLAY RESULTS
+        // ================================================================
+
+        function displayResults(results) {
+            const area = document.getElementById('resultArea');
+            
+            if (results.length === 0) {
+                area.innerHTML = `
+                    <div class="card">
+                        <p>No matching diagnosis found. Please consult an IT professional.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const topResults = results.slice(0, 3);
+            let html = '<div class="card"><h3>🔍 Diagnosis Results</h3>';
+            
+            topResults.forEach((result, index) => {
+                const isPrimary = index === 0;
+                const confidenceClass = result.confidenceLevel.toLowerCase();
+                
+                html += `
+                    <div class="result-box ${isPrimary ? 'primary' : ''}">
+                        ${isPrimary ? '<span style="color: #22c55e; font-weight: 700;">🏆 Recommended Diagnosis</span>' : ''}
+                        <div class="diagnosis-title">${result.problem}</div>
+                        <span class="confidence ${confidenceClass}">${result.confidenceScore}% Confidence (${result.confidenceLevel})</span>
+                        <div class="detail">
+                            <p><strong>🔧 Solution:</strong> ${result.solution}</p>
+                            <p><strong>📖 Explanation:</strong> ${result.explanation}</p>
+                            <p><strong>📚 Source:</strong> ${result.reference || 'IT Knowledge Base'}</p>
+                            <p><strong>✅ Matched Symptoms:</strong> ${result.matchedSymptoms.map(s => {
+                                const sym = SYMPTOMS.find(sym => sym.id === s);
+                                return sym ? sym.label : s;
+                            }).join(', ')}</p>
+                            <button class="btn btn-outline btn-sm" onclick="showExplanation('${result.id}')" style="margin-top: 8px;">
+                                💡 Explain This Diagnosis
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            area.innerHTML = html;
+        }
+
+        // ================================================================
+        // EXPLANATION FACILITY
+        // ================================================================
+
+        function showExplanation(ruleId) {
+            const rule = RULES.find(r => r.id === ruleId);
+            if (!rule) return;
+
+            const area = document.getElementById('explanationArea');
+            const symptomLabels = selectedSymptoms.map(id => {
+                const s = SYMPTOMS.find(sym => sym.id === id);
+                return s ? s.label : id;
+            });
+
+            area.innerHTML = `
+                <div class="card">
+                    <h3>💡 How This Diagnosis Was Reached</h3>
+                    <div class="explanation-box">
+                        <div class="step"><strong>Rule:</strong> ${rule.id}</div>
+                        <div class="step"><strong>Problem:</strong> ${rule.problem}</div>
+                        <div class="step"><strong>Category:</strong> ${rule.category.charAt(0).toUpperCase() + rule.category.slice(1)}</div>
+                        <div class="step"><strong>Why this diagnosis?</strong> ${rule.explanation}</div>
+                        <div class="step"><strong>How it was determined:</strong> The system matched your selected problems (${symptomLabels.join(', ')}) against our knowledge base and found that ${rule.conditions.map(c => {
+                            const s = SYMPTOMS.find(sym => sym.id === c);
+                            return s ? s.label : c;
+                        }).join(', ')} are characteristic of ${rule.problem}.</div>
+                        <div class="step"><strong>Confidence:</strong> ${rule.confidence} (${rule.confidenceScore || 'N/A'}%)</div>
+                        <div class="step"><strong>Recommended Solution:</strong> ${rule.solution}</div>
+                        <div class="step"><strong>Source:</strong> ${rule.reference || 'IT Knowledge Base'}</div>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="document.getElementById('explanationArea').innerHTML = ''">
+                        Close Explanation
+                    </button>
+                </div>
+            `;
+        }
+
+        // ================================================================
+        // HISTORY
+        // ================================================================
+
+        function addToHistory(symptoms, results) {
+            const top = results[0];
+            const symptomLabels = symptoms.map(id => {
+                const s = SYMPTOMS.find(sym => sym.id === id);
+                return s ? s.label : id;
+            });
+            const historyItem = {
+                id: `D${String(diagnosisCount + 1).padStart(3, '0')}`,
+                date: new Date().toLocaleString(),
+                symptoms: symptomLabels.join(', '),
+                diagnosis: top ? top.problem : 'No diagnosis',
+                confidence: top ? `${top.confidenceScore}%` : 'N/A',
+                status: top && top.confidenceScore >= 70 ? 'Resolved' : 'Pending'
+            };
+            diagnosisHistory.push(historyItem);
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('historyList');
+            if (diagnosisHistory.length === 0) {
+                container.innerHTML = '<p style="color:#94a3b8; padding:20px 0;">No diagnoses yet. Run a diagnosis first!</p>';
+                return;
+            }
+            
+            container.innerHTML = diagnosisHistory.map(item => `
+                <div class="history-item">
+                    <div class="info">
+                        <div class="title">${item.id} - ${item.diagnosis}</div>
+                        <div class="sub">${item.symptoms}</div>
+                    </div>
+                    <div>
+                        <span style="font-size:13px; color:#64748b; margin-right:12px;">${item.confidence}</span>
+                        <span class="status-badge ${item.status === 'Resolved' ? 'resolved' : 'pending'}">${item.status}</span>
+                        <span style="font-size:12px; color:#94a3b8; margin-left:12px;">${item.date}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function clearHistory() {
+            if (confirm('Are you sure you want to clear all history?')) {
+                diagnosisHistory = [];
+                renderHistory();
+            }
+        }
+
+        // ================================================================
+        // RULES MANAGEMENT
+        // ================================================================
+
+        function renderRules() {
+            const tbody = document.getElementById('rulesTableBody');
+            tbody.innerHTML = RULES.map(rule => `
+                <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td style="padding:10px 12px;"><code>${rule.id}</code></td>
+                    <td style="padding:10px 12px;">${rule.category}</td>
+                    <td style="padding:10px 12px;">${rule.problem}</td>
+                    <td style="padding:10px 12px; font-size:12px;">${rule.conditions.join(', ')}</td>
+                    <td style="padding:10px 12px;"><span class="status-badge ${rule.confidence === 'High' ? 'resolved' : rule.confidence === 'Medium' ? 'pending' : ''}">${rule.confidence}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function showAddRuleModal() {
+            document.getElementById('addRuleModal').classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function addRule(event) {
+            event.preventDefault();
+            
+            const id = document.getElementById('newRuleId').value.trim();
+            const category = document.getElementById('newRuleCategory').value;
+            const problem = document.getElementById('newRuleProblem').value.trim();
+            const conditionsStr = document.getElementById('newRuleConditions').value.trim();
+            const solution = document.getElementById('newRuleSolution').value.trim();
+            const confidence = document.getElementById('newRuleConfidence').value;
+
+            if (!id || !problem || !conditionsStr || !solution) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const conditions = conditionsStr.split(',').map(c => c.trim()).filter(c => c);
+
+            const newRule = {
+                id: id,
+                category: category,
+                problem: problem,
+                conditions: conditions,
+                solution: solution,
+                confidence: confidence,
+                explanation: 'Custom rule added by user',
+                reference: 'User Added'
+            };
+
+            RULES.push(newRule);
+            renderRules();
+            document.getElementById('ruleCount').textContent = RULES.length;
+            closeModal('addRuleModal');
+            
+            // Clear form
+            document.getElementById('newRuleId').value = '';
+            document.getElementById('newRuleProblem').value = '';
+            document.getElementById('newRuleConditions').value = '';
+            document.getElementById('newRuleSolution').value = '';
+
+            alert(`✅ Rule ${id} added successfully!`);
+        }
+
+        // ================================================================
+        // TABS
+        // ================================================================
+
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.tab === tabName);
+            });
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.toggle('active', content.id === `tab-${tabName}`);
+            });
+        }
+
+        // ================================================================
+        // KEYBOARD SHORTCUTS
+        // ================================================================
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+
+        // ================================================================
+        // INIT
+        // ================================================================
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
