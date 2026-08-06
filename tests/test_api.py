@@ -86,7 +86,7 @@ def test_diagnose_answer_no_includes_cause_condition():
     assert data[0]["recommendation"] == "Enable the adapter in settings"
     assert data[0]["confidence"] == 0.9
  
- 
+ #Test diagnosos answer
 def test_diagnose_answer_yes_only_first_condition():
     response = client.post(
         "/diagnose",
@@ -94,7 +94,7 @@ def test_diagnose_answer_yes_only_first_condition():
     )
     assert response.status_code == 200
  
- 
+  #Test diagnosos answer if invalid
 def test_diagnose_invalid_symptom():
     response = client.post(
         "/diagnose",
