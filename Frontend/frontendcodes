@@ -257,9 +257,45 @@
         }
         .result-box .recommendation {
             margin-top: 12px;
-            padding: 12px;
+            padding: 16px;
             background: #f8fafc;
             border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+        .result-box .recommendation p {
+            margin-top: 8px;
+            font-size: 15px;
+            color: #1e293b;
+        }
+        .result-box .confidence {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .result-box .confidence.high {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .result-box .confidence.medium {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+        .result-box .confidence.low {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .result-box .matched-conditions {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+        }
+        .result-box .matched-conditions ul {
+            margin-top: 4px;
+            padding-left: 20px;
+            color: #475569;
         }
 
         /* ===== LOADING SPINNER ===== */
@@ -497,7 +533,7 @@
         // 🔧 CONFIGURATION - FASTAPI BACKEND
         // ================================================================
         
-        const API_BASE_URL = 'http://localhost:8000';  // ← FastAPI runs on port 8000
+        const API_BASE_URL = 'http://localhost:8000';
         
         // ================================================================
         // 📊 STATE MANAGEMENT
@@ -515,7 +551,7 @@
         };
         
         // ================================================================
-        // 🔌 API SERVICE - Matches FastAPI Endpoints
+        // 🔌 API SERVICE
         // ================================================================
         
         const API = {
@@ -691,7 +727,7 @@
         }
         
         // ================================================================
-        // 💬 SUBMIT ANSWER
+        // 💬 SUBMIT ANSWER - UPDATED
         // ================================================================
         
         async function submitAnswer(answer) {
@@ -699,17 +735,28 @@
             document.getElementById('questionLoading').style.display = 'block';
             
             try {
+                console.log('Submitting answer:', answer);
+                console.log('Category:', state.currentCategory);
+                console.log('Symptom ID:', state.currentSymptom);
+                
                 const result = await API.diagnose(
                     state.currentCategory,
                     state.currentSymptom,
                     answer
                 );
                 
-                displayDiagnosis(result);
-                addToHistory(result);
+                console.log('=== DIAGNOSIS RESPONSE ===');
+                console.log('Raw response:', JSON.stringify(result, null, 2));
                 
-                state.diagnosisCount++;
-                document.getElementById('diagnosisCount').textContent = state.diagnosisCount;
+                if (result) {
+                    displayDiagnosis(result);
+                    addToHistory(result);
+                    
+                    state.diagnosisCount++;
+                    document.getElementById('diagnosisCount').textContent = state.diagnosisCount;
+                } else {
+                    throw new Error('No diagnosis received from backend');
+                }
                 
             } catch (error) {
                 console.error('Diagnosis error:', error);
@@ -728,21 +775,79 @@
         }
         
         // ================================================================
-        // 📊 DISPLAY DIAGNOSIS
+        // 📊 DISPLAY DIAGNOSIS - UPDATED
         // ================================================================
         
         function displayDiagnosis(result) {
             const area = document.getElementById('resultArea');
-            const diagnosis = result.diagnosis || result;
-            const recommendation = result.recommendation || '';
             
-            area.innerHTML = `
+            console.log('=== DISPLAY DIAGNOSIS ===');
+            console.log('Result type:', typeof result);
+            console.log('Is array?', Array.isArray(result));
+            console.log('Result:', result);
+            
+            // Handle different response formats
+            let diagnosis = 'No diagnosis found';
+            let recommendation = 'Please try with different symptoms or consult an IT professional.';
+            let confidence = 'N/A';
+            let matchedConditions = [];
+            
+            // If result is an array (multiple diagnoses)
+            if (Array.isArray(result)) {
+                console.log('Result is an array with length:', result.length);
+                if (result.length > 0) {
+                    const first = result[0];
+                    diagnosis = first.cause || first.diagnosis || 'Diagnosis found';
+                    recommendation = first.recommendation || 'No recommendation available';
+                    confidence = first.confidence || 'N/A';
+                    matchedConditions = first.matched_conditions || [];
+                }
+            } 
+            // If result is a single object
+            else if (typeof result === 'object' && result !== null) {
+                console.log('Result is an object');
+                diagnosis = result.cause || result.diagnosis || 'Diagnosis found';
+                recommendation = result.recommendation || 'No recommendation available';
+                confidence = result.confidence || 'N/A';
+                matchedConditions = result.matched_conditions || [];
+            }
+            // If result is a string
+            else if (typeof result === 'string') {
+                console.log('Result is a string:', result);
+                diagnosis = result;
+                recommendation = 'Please consult an IT professional.';
+            }
+            
+            console.log('Extracted diagnosis:', diagnosis);
+            console.log('Extracted recommendation:', recommendation);
+            console.log('Confidence:', confidence);
+            
+            // Build the HTML
+            let html = `
                 <div class="result-box">
                     <div class="diagnosis-title">🔍 Diagnosis: ${diagnosis}</div>
+                    <div style="margin-top: 8px;">
+                        <span class="confidence ${confidence.toLowerCase()}">${confidence} Confidence</span>
+                    </div>
                     <div class="recommendation">
                         <strong>📋 Recommendation:</strong>
-                        <p style="margin-top: 4px;">${recommendation}</p>
+                        <p>${recommendation}</p>
                     </div>
+            `;
+            
+            // Add matched conditions if they exist
+            if (matchedConditions && matchedConditions.length > 0) {
+                html += `
+                    <div class="matched-conditions">
+                        <strong>✅ Matched Conditions:</strong>
+                        <ul>
+                            ${matchedConditions.map(c => `<li>${c}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            html += `
                     <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
                         <button class="btn btn-primary" onclick="resetDiagnosis()">🔄 Start New Diagnosis</button>
                         <button class="btn btn-outline" onclick="window.scrollTo(0, 0)">⬆️ Back to Top</button>
@@ -750,6 +855,7 @@
                 </div>
             `;
             
+            area.innerHTML = html;
             state.step = 'result';
         }
         
@@ -790,11 +896,20 @@
         }
         
         // ================================================================
-        // 📋 HISTORY
+        // 📋 HISTORY - UPDATED
         // ================================================================
         
         function addToHistory(result) {
-            const diagnosis = result.diagnosis || result;
+            let diagnosis = '';
+            
+            if (Array.isArray(result) && result.length > 0) {
+                diagnosis = result[0].cause || result[0].diagnosis || 'Unknown';
+            } else if (typeof result === 'object') {
+                diagnosis = result.cause || result.diagnosis || 'Unknown';
+            } else {
+                diagnosis = String(result);
+            }
+            
             const historyItem = {
                 id: `D${String(state.diagnosisCount + 1).padStart(3, '0')}`,
                 date: new Date().toLocaleString(),
