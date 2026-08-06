@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 RULES_DIR = BASE_DIR / "knowledge" / "representation"
 KNOWLEDGE_DIR = BASE_DIR / "knowledge" / "aquisition"
 
-
+#Define loader rules and knowledge functions well
 def load_rules(category: str):
     path = RULES_DIR / f"{category}_rules.json"
 
