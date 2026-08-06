@@ -494,10 +494,10 @@
     ================================================================ -->
     <script>
         // ================================================================
-        // 🔧 CONFIGURATION
+        // 🔧 CONFIGURATION - FASTAPI BACKEND
         // ================================================================
         
-        const API_BASE_URL = 'http://localhost:8000';
+        const API_BASE_URL = 'http://localhost:8000';  // ← FastAPI runs on port 8000
         
         // ================================================================
         // 📊 STATE MANAGEMENT
@@ -511,11 +511,11 @@
             currentQuestion: null,
             diagnosisHistory: [],
             diagnosisCount: 0,
-            step: 'categories' // 'categories' | 'symptoms' | 'question' | 'result'
+            step: 'categories'
         };
         
         // ================================================================
-        // 🔌 API SERVICE
+        // 🔌 API SERVICE - Matches FastAPI Endpoints
         // ================================================================
         
         const API = {
@@ -577,18 +577,14 @@
             statusEl.className = 'status loading';
             
             try {
-                // Try to fetch categories as a health check
                 await API.getCategories();
-                statusEl.textContent = '✅ Connected to Backend';
+                statusEl.textContent = '✅ Connected to FastAPI Backend';
                 statusEl.className = 'status online';
-                console.log('✅ Connected to backend at:', API_BASE_URL);
+                console.log('✅ Connected to FastAPI backend at:', API_BASE_URL);
             } catch (error) {
-                statusEl.textContent = '❌ Connection Failed - Make sure backend is running';
+                statusEl.textContent = '❌ Connection Failed - Make sure backend is running on port 8000';
                 statusEl.className = 'status offline';
                 console.error('❌ Connection error:', error);
-                
-                // Show fallback categories for demo
-                showFallbackCategories();
             }
         }
         
@@ -604,7 +600,6 @@
                 renderCategories(categories);
             } catch (error) {
                 console.error('Error loading categories:', error);
-                showFallbackCategories();
             }
         }
         
@@ -622,18 +617,6 @@
             });
         }
         
-        function showFallbackCategories() {
-            const fallbackCategories = [
-                { id: 'hardware', name: '🖥️ Hardware' },
-                { id: 'networking', name: '🌐 Networking' },
-                { id: 'operating_system', name: '💻 Operating System' },
-                { id: 'performance', name: '⚡ Performance' },
-                { id: 'peripheral', name: '🖨️ Peripheral' },
-                { id: 'security', name: '🔒 Security' }
-            ];
-            renderCategories(fallbackCategories);
-        }
-        
         // ================================================================
         // 🔄 SELECT CATEGORY
         // ================================================================
@@ -641,24 +624,20 @@
         async function selectCategory(categoryId) {
             state.currentCategory = categoryId;
             
-            // Update UI
             document.querySelectorAll('.category-btn').forEach(btn => {
                 btn.classList.toggle('selected', btn.dataset.id === categoryId);
             });
             
-            // Show symptoms step
             document.getElementById('step-categories').style.display = 'none';
             document.getElementById('step-symptoms').style.display = 'block';
             state.step = 'symptoms';
             
-            // Load symptoms
             try {
                 const symptoms = await API.getSymptoms(categoryId);
                 state.symptoms = symptoms;
                 renderSymptoms(symptoms);
             } catch (error) {
                 console.error('Error loading symptoms:', error);
-                showFallbackSymptoms(categoryId);
             }
         }
         
@@ -681,16 +660,6 @@
             });
         }
         
-        function showFallbackSymptoms(categoryId) {
-            const fallbackSymptoms = [
-                { id: 'HW001', symptom: 'Computer won\'t power on' },
-                { id: 'HW002', symptom: 'Laptop overheats' },
-                { id: 'HW003', symptom: 'Blue screen appears during startup' },
-                { id: 'HW004', symptom: 'Computer freezes randomly' }
-            ];
-            renderSymptoms(fallbackSymptoms);
-        }
-        
         // ================================================================
         // 🔄 SELECT SYMPTOM
         // ================================================================
@@ -698,12 +667,10 @@
         async function selectSymptom(symptomId) {
             state.currentSymptom = symptomId;
             
-            // Update UI
             document.querySelectorAll('.symptom-btn').forEach(btn => {
                 btn.classList.toggle('selected', btn.dataset.id === symptomId);
             });
             
-            // Show question step
             document.getElementById('step-symptoms').style.display = 'none';
             document.getElementById('step-question').style.display = 'block';
             state.step = 'question';
@@ -714,7 +681,6 @@
                 displayQuestion(questionData);
             } catch (error) {
                 console.error('Error loading question:', error);
-                showFallbackQuestion(symptomId);
             }
         }
         
@@ -724,17 +690,11 @@
             document.getElementById('questionLoading').style.display = 'none';
         }
         
-        function showFallbackQuestion(symptomId) {
-            document.getElementById('questionSymptom').textContent = `Symptom: ${symptomId}`;
-            document.getElementById('questionText').textContent = 'Is this issue occurring consistently?';
-        }
-        
         // ================================================================
         // 💬 SUBMIT ANSWER
         // ================================================================
         
         async function submitAnswer(answer) {
-            // Disable buttons during loading
             document.querySelectorAll('.answer-buttons .btn').forEach(btn => btn.disabled = true);
             document.getElementById('questionLoading').style.display = 'block';
             
@@ -745,13 +705,9 @@
                     answer
                 );
                 
-                // Display diagnosis
                 displayDiagnosis(result);
-                
-                // Add to history
                 addToHistory(result);
                 
-                // Update stats
                 state.diagnosisCount++;
                 document.getElementById('diagnosisCount').textContent = state.diagnosisCount;
                 
@@ -760,9 +716,6 @@
                 document.getElementById('resultArea').innerHTML = `
                     <div class="card" style="border-color: #ef4444;">
                         <p style="color: #991b1b;">❌ Error: ${error.message}</p>
-                        <p style="color: #64748b; font-size: 14px; margin-top: 8px;">
-                            Please try again or select a different symptom.
-                        </p>
                         <button class="btn btn-outline btn-sm" onclick="resetDiagnosis()" style="margin-top:12px;">
                             Start Over
                         </button>
@@ -780,12 +733,15 @@
         
         function displayDiagnosis(result) {
             const area = document.getElementById('resultArea');
+            const diagnosis = result.diagnosis || result;
+            const recommendation = result.recommendation || '';
+            
             area.innerHTML = `
                 <div class="result-box">
-                    <div class="diagnosis-title">🔍 Diagnosis: ${result.diagnosis}</div>
+                    <div class="diagnosis-title">🔍 Diagnosis: ${diagnosis}</div>
                     <div class="recommendation">
                         <strong>📋 Recommendation:</strong>
-                        <p style="margin-top: 4px;">${result.recommendation}</p>
+                        <p style="margin-top: 4px;">${recommendation}</p>
                     </div>
                     <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
                         <button class="btn btn-primary" onclick="resetDiagnosis()">🔄 Start New Diagnosis</button>
@@ -794,7 +750,6 @@
                 </div>
             `;
             
-            // Update step
             state.step = 'result';
         }
         
@@ -839,13 +794,13 @@
         // ================================================================
         
         function addToHistory(result) {
+            const diagnosis = result.diagnosis || result;
             const historyItem = {
                 id: `D${String(state.diagnosisCount + 1).padStart(3, '0')}`,
                 date: new Date().toLocaleString(),
                 category: state.currentCategory,
                 symptom: state.currentSymptom,
-                diagnosis: result.diagnosis,
-                recommendation: result.recommendation
+                diagnosis: diagnosis
             };
             state.diagnosisHistory.unshift(historyItem);
             renderHistory();
@@ -860,13 +815,11 @@
             
             container.innerHTML = state.diagnosisHistory.map(item => `
                 <div class="history-item">
-                    <div class="info">
-                        <div class="title"><strong>${item.id}</strong> - ${item.diagnosis}</div>
-                        <div class="sub" style="font-size:13px; color:#64748b;">${item.category} → ${item.symptom}</div>
-                    </div>
                     <div>
-                        <span style="font-size:12px; color:#94a3b8;">${item.date}</span>
+                        <strong>${item.id}</strong> - ${item.diagnosis}
+                        <div style="font-size:13px; color:#64748b;">${item.category} → ${item.symptom}</div>
                     </div>
+                    <span style="font-size:12px; color:#94a3b8;">${item.date}</span>
                 </div>
             `).join('');
         }
@@ -883,9 +836,8 @@
         // ================================================================
         
         function updateStats() {
-            document.getElementById('stepCount').textContent = state.step === 'categories' ? '1' : 
-                                                               state.step === 'symptoms' ? '2' : 
-                                                               state.step === 'question' ? '3' : '4';
+            const stepMap = { 'categories': 1, 'symptoms': 2, 'question': 3, 'result': 4 };
+            document.getElementById('stepCount').textContent = stepMap[state.step] || 0;
             document.getElementById('diagnosisCount').textContent = state.diagnosisCount;
         }
         
