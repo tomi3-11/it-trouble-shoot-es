@@ -1,6 +1,6 @@
-from loader import load_rules, load_knowledge
 from consultation import Consultation
 from engine import ExpertSystem
+from loader import load_knowledge, load_rules
 
 CATEGORIES = {
     "1": "hardware",

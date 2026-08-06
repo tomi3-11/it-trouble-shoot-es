@@ -1,5 +1,5 @@
-from pathlib import Path
 import json
+from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 RULES_DIR = BASE_DIR / "knowledge" / "representation"

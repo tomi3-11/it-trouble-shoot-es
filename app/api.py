@@ -1,8 +1,9 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from app.loader import load_knowledge, load_rules
 from app.engine import ExpertSystem
+from app.loader import load_knowledge, load_rules
+
 
 class DiagnosisRequest(BaseModel):
     category: str
