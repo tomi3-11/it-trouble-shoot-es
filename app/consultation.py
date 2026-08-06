@@ -1,3 +1,4 @@
+#Create the class consultation
 class Consultation:
 
     def __init__(self, knowledge, rules):
